@@ -1,7 +1,7 @@
 """Component-nested YAML configuration loader for Percuss (ADR 0009 / D7).
 
-Loads bundled ``percuss.yaml`` defaults, deep-merges an optional ``--config``
-override file, rejects unknown sections or keys, and exposes plain frozen
+Loads bundled ``percuss.yaml`` defaults, deep-merges ``./percuss.yaml`` and an
+optional ``--config`` override file, rejects unknown sections or keys, and exposes plain frozen
 dataclasses. Real blast-radius safety ceilings remain strictly in ``safety.py``.
 """
 
@@ -297,19 +297,22 @@ def _read_mapping_file(path: Path) -> dict[str, Any]:
 
 
 def default_config_path() -> Path:
-    """Locate bundled ``percuss.yaml`` in cwd or repository root."""
-    cwd_path = Path("percuss.yaml")
-    if cwd_path.is_file():
-        return cwd_path
-    return Path(__file__).resolve().parent.parent.parent / "percuss.yaml"
+    """Return the ``percuss.yaml`` shipped inside the package."""
+    return Path(__file__).resolve().parent / "defaults" / "percuss.yaml"
+
+
+def local_config_path() -> Path | None:
+    """Return ``./percuss.yaml`` if the current folder has one."""
+    path = Path("percuss.yaml")
+    return path if path.is_file() else None
 
 
 def load_config(path: str | Path | None = None) -> PercussConfig:
-    """Load bundled ``percuss.yaml`` defaults and deep-merge an optional override file."""
-    base_data = PercussConfig().to_dict()
-    bundled = default_config_path()
-    if bundled.is_file():
-        base_data = _deep_merge(base_data, _read_mapping_file(bundled))
+    """Layer configs: bundled defaults, then ``./percuss.yaml``, then ``path`` (ADR 0022)."""
+    base_data = _deep_merge(PercussConfig().to_dict(), _read_mapping_file(default_config_path()))
+    local = local_config_path()
+    if local is not None:
+        base_data = _deep_merge(base_data, _read_mapping_file(local))
     if path is not None:
         override_path = Path(path)
         if not override_path.is_file():

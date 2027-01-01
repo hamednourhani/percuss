@@ -10,7 +10,7 @@ The [Evaluation](#evaluation) is kept in full as it was given; read it together 
 
 | ID | Item | Needed for | Status | Decision |
 | --- | --- | --- | --- | --- |
-| RR-1 | Fix the install: ship `patterns.yaml` and `percuss.yaml` in the package | Alpha | To discuss | |
+| RR-1 | Fix the install: ship `patterns.yaml` and `percuss.yaml` in the package | Alpha | Fixed | [ADR 0022](../decisions/0022-bundled-defaults-and-local-config.md) |
 | RR-2 | Add a licence | Alpha | To discuss | |
 | RR-3 | Add CI | Alpha | To discuss | |
 | RR-4 | 5-minute demo with a small broken service and no AI key | Alpha | To discuss | |

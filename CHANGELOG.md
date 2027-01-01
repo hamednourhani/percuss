@@ -4,6 +4,7 @@ All notable changes to `percuss` are documented in this file.
 
 ## [Unreleased]
 
+- Fixed: an installed `percuss` crashed because `patterns.yaml` and `percuss.yaml` were not in the package. A `percuss.yaml` in the current folder now only overrides the defaults; `./patterns.yaml` is no longer picked up ([ADR 0022](docs/decisions/0022-bundled-defaults-and-local-config.md)).
 - Repository renamed to `percuss` (`src/percuss`, `percuss.yaml`), documentation overhauled for onboarding (`install.md`, `quickstart.md`, `GLOSSARY.md`), and CI/release workflows plus repository hardening added.
 
 ## [0.1.0] - 2027-01-01

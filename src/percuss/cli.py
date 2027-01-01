@@ -12,7 +12,7 @@ import time
 from pathlib import Path
 from typing import Any, Sequence
 
-from percuss.config import PercussConfig, load_config
+from percuss.config import PercussConfig, load_config, local_config_path
 from percuss.events import EventStream, utc_now_iso
 from percuss.judge import check_limit_break
 from percuss.ledger import Ledger
@@ -120,6 +120,12 @@ def _resolve_ai_client(
     )
 
 
+def _note_local_config(stream: Any = None) -> None:
+    local = local_config_path()
+    if local is not None:
+        print(f"Using config overrides from {local.resolve()}", file=stream or sys.stderr, flush=True)
+
+
 def execute_run(
     args: argparse.Namespace,
     *,
@@ -199,11 +205,10 @@ def execute_run(
                 reset_cmd = getattr(args, "reset", None) or str(saved_settings.get("reset_cmd", ""))
                 planner = str(saved_settings.get("planner") or meta.get("planner") or "rules")
                 saved_cfg_data = saved_settings.get("config")
-                cfg = (
-                    PercussConfig.from_dict(saved_cfg_data)
-                    if isinstance(saved_cfg_data, dict) and not cfg_arg
-                    else base_cfg
-                )
+                use_saved_cfg = isinstance(saved_cfg_data, dict) and not cfg_arg
+                cfg = PercussConfig.from_dict(saved_cfg_data) if use_saved_cfg else base_cfg
+                if not use_saved_cfg:
+                    _note_local_config(stderr_stream)
                 policy_name = str(
                     saved_settings.get("deepen_policy")
                     or cfg.deepening.policy
@@ -280,6 +285,7 @@ def execute_run(
                 reset_cmd = str(args.reset)
                 planner = getattr(args, "planner", None) or "rules"
                 cfg = base_cfg
+                _note_local_config(stderr_stream)
                 raw_max_rounds = getattr(args, "max_rounds", None)
                 if raw_max_rounds is None:
                     max_rounds = (

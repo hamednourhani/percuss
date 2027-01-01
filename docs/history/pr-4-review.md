@@ -1,6 +1,6 @@
 # Review of PR #4: does the code follow the decisions?
 
-31 December 2026. Review of [PR #4](https://github.com/hamednourhani/percuss/pull/4) at commit `44ad6b1`, checked against the Decided items in [eval-2-discussion.md](eval-2-discussion.md) and [ADR 0005](../decisions/0005-resumable-scored-engine.md). The decisions themselves are taken as given. This is a review, not live spec.
+31 December 2026. Review of PR #4 (pre-rename history) at commit `44ad6b1`, checked against the Decided items in [eval-2-discussion.md](eval-2-discussion.md) and [ADR 0005](../decisions/0005-resumable-scored-engine.md). The decisions themselves are taken as given. This is a review, not live spec.
 
 ## 1. Verdict
 

@@ -10,5 +10,4 @@
 /scripts/check.sh @hamednourhani
 /scripts/check_docs.py @hamednourhani
 /docs/decisions/ @hamednourhani
-/percuss.yaml @hamednourhani
-/patterns.yaml @hamednourhani
+/src/percuss/defaults/ @hamednourhani
