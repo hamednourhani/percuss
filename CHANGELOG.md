@@ -4,6 +4,10 @@ All notable changes to `percuss` are documented in this file.
 
 ## [Unreleased]
 
+## [0.1.0a2] - 2027-01-01
+
+- The package summary and README now describe Percuss as a service behavior explorer, and separate what works today from what is planned. No change in behavior.
+
 ## [0.1.0a1] - 2027-01-01
 
 First public alpha.

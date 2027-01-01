@@ -5,24 +5,33 @@
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://github.com/hamednourhani/percuss/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/hamednourhani/percuss/blob/main/LICENSE)
 
-**Tap the surface. Learn what's inside.**
+**How does your service actually behave under valid stress?**
 
-Percuss sends valid requests to a running HTTP API and finds the ones that make it **crash, hang, return `5xx` or get slow**. Every confirmed finding comes with a file you can replay.
+Percuss is a service behavior explorer. It uses a running service the way ordinary clients would, then pushes size, concurrency, repetition and order. It shows where the service holds, where it gets slow, fails or hangs, and saves a way to replay it. Fixed rules do the routine work; AI, when you enable it, helps think past them.
 
-> **Alpha.** Run it only against a local service you can throw away. It sends heavy load and runs your reset command.
+The name is the method: tap the surface and learn what is inside.
 
-## Why
+> **Alpha.** Use it only on a throwaway service on your own machine. It sends heavy load and runs your reset command.
 
-A request can follow your API schema exactly and still break the service: an array of 10,000 items, a wide date range with a small step, two writes at the same moment, the same action repeated 200 times. Percuss looks for those.
+## Today and where it is going
 
-It needs no source code, only:
+| Stage | What it means | Status |
+| --- | --- | --- |
+| **Find the behavior** | Probe a service and confirm what is slow, failing or hanging | **Works today** |
+| **Reach more services** | gRPC, GraphQL, message queues, APIs that are only partly known | Planned |
+| **Match signals with telemetry** | Connect each finding with metrics, logs and traces | Planned |
+| **Explain and advise** | Likely causes and what to improve first | Planned |
+
+**What the alpha needs:** an HTTP API with an OpenAPI schema, running on `localhost` or `127.0.0.1`. That is the first connector, not the limit of the idea.
 
 | You give it | What it is |
 | --- | --- |
-| `openapi.json` | Your API schema |
+| `openapi.json` | The API schema |
 | `LIMITS.md` | What counts as broken, for example "slower than 1 second" |
-| `--url` | The running service, on `localhost` or `127.0.0.1` |
-| `--reset` | A shell command that puts the service back into a clean state |
+| `--url` | The running service |
+| `--reset` | A shell command that puts it back into a clean state |
+
+No source code is needed.
 
 ## Install
 
@@ -50,7 +59,7 @@ No service at hand? The [5-minute quick start](https://github.com/hamednourhani/
 
 ## What you get
 
-`runs/first/report.md` lists the confirmed failures. From the quick start:
+`runs/first/report.md` summarizes the run and lists what was confirmed. From the quick start:
 
 | Finding | Endpoint | Family | Stress axis |
 | --- | --- | --- | --- |
@@ -62,31 +71,31 @@ Replaying its reproducer against a fresh service:
 REPRODUCED (slow): slow: median of 5 sends was 0.164s (> 0.120s)
 ```
 
-The run folder also holds the full record of what was tried, including what did **not** break and within which bounds. An interrupted run can be resumed.
+The run folder also records everything that was tried: status counts, response times, and what did **not** break, with the bounds tested. An interrupted run can be resumed.
 
-## How it works
+## How a run works
 
-1. **Check** each endpoint with one normal request.
-2. **Plan** tests from rules over your schema and a catalog of known failure patterns, plus AI ideas if enabled.
-3. **Run** them: single requests, growing sizes, parallel bursts, ordered sequences, mixed reads and writes, and sustained load.
-4. **Confirm** a failure again before resetting, so leaks and state bugs do not disappear.
-5. **Report**, with one replayable reproducer per confirmed failure.
+1. **Baseline:** one normal call per route.
+2. **Cheap checks first:** light probes from rules over your schema and a list of known failure patterns.
+3. **Then heavier ideas,** one at a time, including AI ideas if enabled.
+4. **Confirm, then reset:** a suspected problem is retested before state is wiped, so leaks and state bugs survive their own check.
 
-Plain code sends every request and decides every verdict. The AI only suggests what to try, and its suggestions are validated first.
+Probes come in seven shapes: single request, growing size, burst, ordered sequence, mixed reads and writes, sustained load, and several clients with their own scripts. Plain code sends every request and gives every verdict; AI suggestions are validated before they run.
 
-## What it does not do
+## What it does not do yet
 
-- It is not a load tester for production, and not a security scanner.
+- It does not explain *why* something is slow, or say what to change.
+- It reads no logs, metrics or traces.
+- It speaks HTTP only, and needs the schema.
 - It does not contact remote hosts or follow redirects.
-- It does not explain *why* something is slow: it sees the service from outside only.
-- It does not check whether responses are correct, only whether the service breaks a limit.
-- A run with no findings does not prove there are no bugs.
+- It is not for production or shared systems, and it is not a security scanner.
+- A quiet run means no limit broke within what was tried, not that there is no problem.
 
-## How well does it work?
+## What has been measured
 
-Percuss was developed against [parcel-shipping](https://github.com/hamednourhani/percuss-targets), a service with 13 planted faults. With an AI planner it went from 7 to 13 of them found, over several rounds of changes driven by what it had missed. The last run reported 18 findings for those 13 faults, none of them false.
+On [parcel-shipping](https://github.com/hamednourhani/percuss-targets), a service with 13 planted faults, Percuss found **7 on its first, blind run** and **13 after 5 general iterations on the same service**. The final run used an AI model and reported 18 findings, 5 of them duplicates, none false.
 
-That shows what it can reach on a service it has been tuned for, **not what to expect on yours**. Testing on services it has never seen is the next step, and reports of misses are very welcome.
+This is **not** proof that it does as well on your service. The next test is a service it has never seen.
 
 ## Documentation
 
