@@ -1,110 +1,114 @@
-# Percuss
+# percuss
 
-Percuss tests a live local HTTP service to find **valid inputs and conditions** that break it (`crash`, `hang`, `5xx`, or `slow`). Load generators and fuzzers already exist; Percuss focuses on deciding where to look, enforcing hard safety limits in code, and keeping an honest, replayable record of what was tried.
+[![CI](https://github.com/hamednourhani/percuss/actions/workflows/ci.yml/badge.svg)](https://github.com/hamednourhani/percuss/actions/workflows/ci.yml)
+[![PyPI](https://img.shields.io/pypi/v/percuss?cacheSeconds=3600)](https://pypi.org/project/percuss/)
+[![Python](https://img.shields.io/pypi/pyversions/percuss)](https://pypi.org/project/percuss/)
+[![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Last commit](https://img.shields.io/github/last-commit/hamednourhani/percuss)](https://github.com/hamednourhani/percuss/commits/main)
+[![Docs](https://img.shields.io/badge/docs-read-blue)](docs/README.md)
 
-**Current status:** ADRs [0001](docs/decisions/0001-stage-1-foundation.md)–[0018](docs/decisions/0018-eval3-iteration-3-remaining-faults.md) are implemented and tested locally against mocks, stubs, `tests/sample_service.py`, and the 12-pair `tests/benchmark_service.py` harness (`12/12` planted bugs detected, `0` healthy-twin false positives), with component-nested `percuss.yaml` configuration, 17 YAML-configurable built-in rules, and `percuss report` crash recovery. Deferred items live in the [Backlog](docs/roadmap/backlog.md).
+**Find the valid HTTP requests and conditions that break your API.**
+
+`percuss` is a hypothesis-driven failure finder for local HTTP services. It reads your OpenAPI contract and a plain-text latency/error contract (`LIMITS.md`), plans targeted stress probes (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload`), confirms suspected breaks *before* resetting state, and writes an honest SQLite-backed report with standalone JSON reproducers.
+
+Load generators blindly bombard one endpoint and fuzzers look for invalid input `500`s. Percuss focuses on **valid schema-conforming requests and realistic workflows** — resource leaks, quadratic array scaling, concurrency races, deadlocks, wildcard backtracking, and state-machine bugs — while enforcing hard blast-radius safety caps in code.
+
+**[Install](docs/start/install.md)** | **[Quick start: a free run in 5 minutes](docs/start/quickstart.md)** | **[All docs](docs/README.md)**
+
+> [!WARNING]
+> **Disposable local targets only.** Percuss sends heavy load, oversized valid arrays, concurrent bursts, and calls your `--reset` shell command after confirmed failures and between hypotheses. Run it strictly against local throwaway instances (`localhost` / `127.0.0.1`), never production or shared staging environments.
+
+## The question it answers
+
+*Does a normal client following my OpenAPI spec trigger a crash, hang, `5xx`, or latency SLA violation under scale, concurrency, workflow order, or repeated use?*
+
+```mermaid
+flowchart LR
+    IN["openapi.json + LIMITS.md<br/>+ local --url + --reset"] --> PF["Preflight (D6)<br/>1 normal request per route"]
+    PF --> RULES["17 YAML Rules + patterns.yaml<br/>protected cheap sweep first"]
+    PF -.-> AI["Optional LLM Planner<br/>broad plan & bisection"]
+    RULES --> RUN["Score, run &amp; confirm<br/>before reset (D16)"]
+    AI -.-> RUN
+    RUN --> OUT["report.md + reproducers/*.json<br/>+ resumable run.sqlite"]
+```
 
 ## How it works
 
-1. **Preflight & plan:** sends one unmodified baseline request per endpoint (`D6`), optionally runs a single-batch AI fixture repair (`fixture-repair-v1`, [ADR 0008](docs/decisions/0008-d6-ai-fixture-repair.md)) for `4xx` preflight failures, generates protected cheap checks from 17 YAML-configurable rules in `rules/` and `patterns.yaml`, and optionally adds Round 1 AI ideas (saving full prompt/response traces immediately, `D3`).
-2. **Score & run:** runs cheap checks first in breadth-first order (`D14`), then picks waiting ideas one at a time via plain-code `ScoreRegistry` (`chance + cost + newness`, `D8`/`D12`/`D13`), skipping settled content-hashed `case_id`s (`D17`). Executes 7 probe kinds (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload` with `setup`, `save_collect`, and `{j}` element indexing — [ADR 0011](docs/decisions/0011-d10-unified-probe-language.md)) under hard safety caps.
-3. **Judge & confirm:** plain code evaluates limits. Any failure is re-tested immediately **without reset first** (`D16`); compatible breaks become `confirmed` (disclosed as `without reset`), then the service resets before the next test. Pluggable deepening policies (`never`, `fixed_depth`, `ai_decides`, `D21`) explore or narrow down confirmed bugs.
-4. **Persist, resume & report:** commits every transition to per-run `run.sqlite` (`PRAGMA synchronous=FULL`, `D19`, [ADR 0014](docs/decisions/0014-runtime-durability-and-recovery.md)) inside an immutable, locked folder (`D23`), streams `events.jsonl` and `stderr`, resumes cleanly via `--resume` (guarded by input, config, and code SHA-256 fingerprints), exports JSONL/CSV via `percuss export`, rebuilds reports after crashes via `percuss report <run-dir>`, and renders `report.md` (with exact-match grouped findings per [ADR 0010](docs/decisions/0010-d9-finding-grouping.md) and root-to-leaf bug paths), `details.md`, and `ledger.jsonl` strictly from `run.sqlite`.
-
-See [Architecture Overview](docs/architecture/overview.md) for the full diagram and module isolation map.
-
-## How to use
-
-> **Note:** Run `make setup` once to install dependencies with `uv`, then invoke `uv run percuss ...` (or the `make` wrappers below). Full flag list lives in [CLI Reference](docs/reference/cli.md).
-
-### 1. Setup & verify
-
-```bash
-make setup        # install dependencies with uv
-make test         # run tests against mocks/stubs and tests/sample_service.py
-make benchmark    # run 5-run 12-pair planted-bug recall benchmark (tests/benchmark_service.py)
-make check-docs   # verify Markdown links, heading anchors, and CLAUDE.md symlink
-make help         # list all Makefile helper targets
+```mermaid
+flowchart TB
+    subgraph inputs["You provide"]
+        SC["openapi.json: endpoints &amp; schemas"]
+        LM["LIMITS.md: crash / hang / error / slow thresholds"]
+        RS["--url + --reset: local service &amp; clean-state hook"]
+    end
+    SC --> ST["percuss run<br/>preflight + protected cheap checks + scored queue"]
+    LM --> ST
+    RS --> ST
+    ST --> EX["Execute probe -> confirm WITHOUT reset -> reset"]
+    EX --> RP["report.md + details.md + ledger.jsonl + reproducers/"]
+    RP --> RF["percuss replay<br/>re-verify any saved reproducer on a fresh server"]
 ```
 
-### 2. Run the non-AI baseline (`--planner rules`)
+1. **Preflight & plan:** sends one unmodified normal request per endpoint (`D6`), optionally runs a single-batch AI fixture repair for `4xx` preflight items, generates protected cheap checks from 17 YAML-configurable rules in `rules/` and `patterns.yaml`, and optionally adds Round 1 AI hypotheses.
+2. **Score & run:** runs cheap checks first in breadth-first order (`D14`), then picks heavier ideas one at a time via `ScoreRegistry` (`chance + cost + newness`), skipping settled content-hashed `case_id`s (`D17`).
+3. **Confirm before resetting:** plain code evaluates `LIMITS.md` (`crash > hang > error > slow`). Any suspected break is re-tested immediately **without resetting** (`D16`) so cumulative leaks and stateful bugs confirm accurately before `--reset` runs.
+4. **Persist, resume & replay:** commits every attempt, score, and AI trace immediately to `run.sqlite` (`PRAGMA synchronous=FULL`), supports safe `--resume` across interrupted runs, groups refinement children cleanly in `report.md`, and emits replayable `reproducers/*.json` files.
 
-```bash
-percuss run \
-  --schema openapi.json \
-  --limits LIMITS.md \
-  --url http://localhost:8000 \
-  --reset "curl -fsS -X POST http://localhost:8000/reset" \
-  --reset-timeout 60 \
-  --planner rules \
-  --out runs/001
+## What happens to each hypothesis
+
+```mermaid
+flowchart LR
+    Q["Queued Hypothesis"] --> DED{"case_id<br/>already settled?"}
+    DED -- "Yes" --> SK["Skipped (duplicate)"]
+    DED -- "No" --> EX["Run Probe<br/>(single/ramp/burst/seq/mixed/soak/workload)"]
+    EX --> LIM{"LIMITS.md<br/>broken?"}
+    LIM -- "No" --> OK["no_bug_found / refuted<br/>(unclear retried up to 3x)"]
+    LIM -- "Yes" --> CONF["Confirm WITHOUT reset<br/>(D16)"]
+    CONF --> RES{"Same or compatible<br/>failure?"}
+    RES -- "Yes" --> YES["CONFIRMED + reproducer.json<br/>then reset target"]
+    RES -- "No" --> NO["flaky / not_confirmed<br/>then reset target"]
+    YES --> POL["DeepeningPolicy<br/>(never | fixed_depth | ai_decides)"]
 ```
 
-### 3. Run with an OpenAI-compatible AI (`--planner rules+ai`)
+## What you get
 
-Export your API key in your shell and pass the **environment variable name** with `--api-key-env` (keys are never written to outputs):
+- **Valid-input failure discovery.** Probes unbounded arrays/strings, nested lower boundaries & enum combos, `from == to` equal pairs, chained lifecycle transitions, AB/BA lock ordering deadlocks, wildcard regex backtracking, and bounded sub-resource exhaustion.
+- **Confirm-before-reset (`D16`).** Never clears server state until a suspected failure is verified, preventing stateful leaks and cumulative exhaustion from disappearing mid-verification.
+- **Strict safety & blind code separation.** AI outputs and server response snippets are treated as untrusted data; `localhost`/`127.0.0.1` allowlist, `follow_redirects=False`, 5 MB payload cap, request count, parallelism, soak duration, and wall-clock ceilings stay in Python (`src/percuss/safety.py`).
+- **Two planners, one core.** Run non-AI baseline checks free via `--planner rules`, or add any OpenAI-compatible model (`DeepSeek`, `Gemini`, `OpenRouter`, local endpoints) via `--planner rules+ai` with keys kept strictly in your shell.
+- **Resumable SQLite ledger & dual reports.** Crash-safe `run.sqlite`, live streaming `events.jsonl`, deduplicated `report.md` bug paths, full `details.md` audit trail, CSV/JSONL `percuss export`, and standalone `percuss replay`.
 
-```bash
-export DEEPSEEK_API_KEY="your-key"
+## What Percuss does not do
 
-percuss run \
-  --schema openapi.json \
-  --limits LIMITS.md \
-  --url http://localhost:8000 \
-  --reset "curl -fsS -X POST http://localhost:8000/reset" \
-  --reset-timeout 60 \
-  --planner rules+ai \
-  --api-base-url https://api.deepseek.com/v1 \
-  --api-key-env DEEPSEEK_API_KEY \
-  --model deepseek-flash \
-  --out runs/002
-```
+- **Not a production load tester or security vulnerability scanner.** It enforces strict local safety caps (`127.0.0.1`/`localhost`, max 2,000 requests/probe, 50 max parallel sends) and does not perform auth brute-forcing, injection exploitation, or distributed load generation.
+- **Does not target remote hosts.** URLs outside `localhost` / `127.0.0.1` and HTTP redirects are refused in `safety.py`.
+- **Does not prove absence of bugs.** Passing all generated probes shows no limit broke within tested bounds — not formal verification of your service.
 
-For **Gemini**, **OpenRouter**, env var fallbacks (`PERCUSS_API_BASE_URL`, `PERCUSS_API_KEY_ENV`, `PERCUSS_MODEL`), and `make run-rules` / `make run-ai` wrappers, see [Run Stage 1](docs/how-to/run-stage-1.md).
+## The parts
 
-### 4. Watch live & inspect outputs
+| Part | What it is | Where it lives |
+| --- | --- | --- |
+| **Inputs** | OpenAPI spec, `LIMITS.md`, local URL & `--reset` command | Passed to `percuss run` |
+| **Config & rules** | Component-nested defaults & 17 toggleable built-in rules | [`percuss.yaml`](percuss.yaml), [`patterns.yaml`](patterns.yaml), [`src/percuss/rules/`](src/percuss/rules) |
+| **Core engine** | Safety gate, deterministic judge, 7-kind probe runner, SQLite store | [`src/percuss/`](src/percuss) |
+| **AI layer** | Optional fixture repair, Round 1 broad plan & deepening reviewer | [`ai_contract.py`](src/percuss/ai_contract.py), [`policy/`](src/percuss/policy) |
+| **Artifacts** | Resumable DB, events stream, dual markdown reports, JSON reproducers | `--out` directory (default `runs/<id>`) |
 
-Stream structured events during a run:
+For module isolation and where AI sits inside the architecture, see [Architecture Overview](docs/architecture/overview.md).
 
-```bash
-tail -f runs/002/events.jsonl
-```
+## Start here
 
-Output directory layout (`--out`, or `<out>/<name>-<n>` when `--name` is set; never overwrites existing runs):
-
-- `run.sqlite` / `run.lock` — single source of truth for state, scores, traces & resume (plus single-process lock)
-- `inputs/` — snapshot of `openapi.json`, `LIMITS.md`, `patterns.yaml`, `percuss.yaml`, and optional `scoring.yaml` (never API keys)
-- `events.jsonl` — live, line-flushed telemetry for every preflight, reset, probe step, confirmation, and verdict
-- `ledger.jsonl` — readable ledger rendered from `run.sqlite` (includes `disposition` records)
-- `report.md` — concise summary with exact-match grouped confirmed findings, root-to-leaf bug path trees, and confirmed reproducers (rebuildable via `percuss report <run-dir>`)
-- `details.md` — full analysis report (time split, all idea dispositions/scores, policy decisions, AI traces)
-- `reproducers/hyp-*.json` — one standalone reproducer file per `confirmed` failure
-- `exports/` — JSONL + CSV exports written by `percuss export <run-dir>`
-
-### 5. Replay a reproducer on a fresh service
-
-```bash
-percuss replay \
-  --url http://localhost:8000 \
-  --limits LIMITS.md \
-  --reproducer runs/002/reproducers/hyp-001.json
-```
-
-## Safety
-
-Percuss enforces all safety limits in code (never only in prompts): `localhost` / `127.0.0.1` only, `follow_redirects=False`, and hard caps on payload size, request count, concurrency, sequence length, and total run time. Planning volume (`max_hypotheses`) is configurable in `percuss.yaml` under `planning.max_hypotheses` ([ADR 0009](docs/decisions/0009-d7-component-config-yaml.md)). Exact limits and verdict rules live in [Judge & Safety](docs/reference/judge-and-safety.md).
-
-## Documentation
-
-Start at [`docs/README.md`](docs/README.md):
-
-| Section | Links |
+| | |
 | --- | --- |
-| **Architecture** | [Overview](docs/architecture/overview.md) · [Stage 1 Blueprint](docs/architecture/stage-1.md) · [Stage 2 Blueprint](docs/architecture/stage-2.md) |
-| **Decisions** | [ADRs (0001–0018)](docs/decisions/README.md) · [0001](docs/decisions/0001-stage-1-foundation.md) · [0005](docs/decisions/0005-resumable-scored-engine.md) · [0009](docs/decisions/0009-d7-component-config-yaml.md) · [0011](docs/decisions/0011-d10-unified-probe-language.md) · [0013](docs/decisions/0013-coverage-probe-upgrades-and-m1.md) · [0017](docs/decisions/0017-setup-attribution-and-grouping-fixes.md) · [0018](docs/decisions/0018-eval3-iteration-3-remaining-faults.md) |
-| **Roadmap** | [Staged Plan](docs/roadmap/staged-plan.md) · [Backlog](docs/roadmap/backlog.md) |
-| **Reference** | [CLI](docs/reference/cli.md) · [Formats & Schemas](docs/reference/formats.md) · [Judge & Safety](docs/reference/judge-and-safety.md) |
-| **How-to** | [Run Stage 1](docs/how-to/run-stage-1.md) · [Develop & Test](docs/how-to/develop-and-test.md) |
-| **History** | [`docs/history/`](docs/history/) |
+| **Get started** | [Install](docs/start/install.md) · [Quick start (5 min, free)](docs/start/quickstart.md) |
+| **How-to guides** | [Run with AI or replay](docs/how-to/run-stage-1.md) · [Develop & test](docs/how-to/develop-and-test.md) |
+| **Reference** | [CLI & outputs](docs/reference/cli.md) · [Formats, DSL & rules](docs/reference/formats.md) · [Judge & safety](docs/reference/judge-and-safety.md) · [Glossary](docs/GLOSSARY.md) |
+| **Design & evaluation** | [Architecture overview](docs/architecture/overview.md) · [ADRs (0001–0020)](docs/decisions/README.md) · [Staged plan](docs/roadmap/staged-plan.md) · [Backlog](docs/roadmap/backlog.md) · [v1 journey journal](docs/history/v1-journey-journal.md) |
 
-Agent instructions live in [`AGENTS.md`](AGENTS.md) ([`CLAUDE.md`](CLAUDE.md) is a symlink to it).
+## Contributing
+
+Start with [CONTRIBUTING.md](CONTRIBUTING.md) and [AGENTS.md](AGENTS.md): setup, architecture guardrails, `./scripts/check.sh`, and docs verification (`make check-docs`). Notable changes live in [CHANGELOG.md](CHANGELOG.md).
+
+## License
+
+MIT. See [LICENSE](LICENSE).

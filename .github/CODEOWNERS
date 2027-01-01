@@ -1,0 +1,14 @@
+# Default owner for everything
+* @hamednourhani
+
+# Protected core, safety, governance, script, and ADR paths
+/src/percuss/safety.py @hamednourhani
+/src/percuss/judge.py @hamednourhani
+/src/percuss/models.py @hamednourhani
+/src/percuss/runner.py @hamednourhani
+/src/percuss/orchestrator.py @hamednourhani
+/scripts/check.sh @hamednourhani
+/scripts/check_docs.py @hamednourhani
+/docs/decisions/ @hamednourhani
+/percuss.yaml @hamednourhani
+/patterns.yaml @hamednourhani
