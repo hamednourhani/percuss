@@ -31,7 +31,7 @@ percuss run \
 | `--name` | No | — | — | Experiment name creating monotonic folder `<out>/<name>-<n>` (`D23`) |
 | `--resume` | No | — | — | Resume an existing saved run directory (`run.sqlite` + `inputs/`); only new per-part limits are needed |
 | `--patterns` | No | bundled `patterns.yaml` | — | Path to failure-pattern catalog YAML |
-| `--config` | No | bundled `percuss.yaml` | — | Path to component-nested YAML config (`planning`, `runner`, `deepening`, `ai`, `fixture_repair`, `scoring`, `rules`; [ADR 0009](../decisions/0009-d7-component-config-yaml.md)) |
+| `--config` | No | bundled `percuss.yaml`, then `./percuss.yaml` | — | Path to component-nested YAML config (`planning`, `runner`, `deepening`, `ai`, `fixture_repair`, `scoring`, `rules`; [ADR 0009](../decisions/0009-d7-component-config-yaml.md)) |
 | `--scoring-config` | No | — | — | Path to YAML/JSON scoring weights and enable flags (overrides `scoring` section in `--config`, `D12`) |
 | `--deepen-policy` | No | `ai_decides` (`rules+ai`) / `never` (`rules`) | — | Post-failure deepening policy: `never`, `fixed_depth`, or `ai_decides` (`D21`) |
 | `--max-hypotheses` | No | `planning.max_hypotheses` (`20`) | — | Max non-cheap hypotheses to run in this part (cheap checks are exempt; no longer clamped to `<= 20` by `HARD_LIMITS`) |

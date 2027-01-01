@@ -12,12 +12,8 @@ from percuss.rules import generate_schema_findings
 
 
 def default_patterns_path() -> Path:
-    """Locate bundled ``patterns.yaml`` in cwd or repository root."""
-    cwd_path = Path("patterns.yaml")
-    if cwd_path.is_file():
-        return cwd_path
-    repo_path = Path(__file__).resolve().parent.parent.parent / "patterns.yaml"
-    return repo_path
+    """Return the ``patterns.yaml`` shipped inside the package."""
+    return Path(__file__).resolve().parent / "defaults" / "patterns.yaml"
 
 
 def load_patterns(path: str | Path | None = None) -> tuple[list[dict[str, Any]], str]:

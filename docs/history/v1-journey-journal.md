@@ -119,7 +119,7 @@ flowchart LR
 - **AI never executes HTTP calls, sets budgets, or decides verdicts:** Every AI suggestion is strictly schema-validated (methods, relative paths, probe kinds, undefined `{var}` static checks, and `safety.py` caps) and invalid items are logged to `dropped_ai_items` and skipped.
 - **Deterministic baseline cannot be starved (`D14`):** All `is_cheap` rule and pattern checks run first in breadth-first order; AI hypotheses and deepening children only compete afterward via `ScoreRegistry`.
 - **Preflight + confirm-before-reset (`D6`, `D16`):** Preflight verifies clean `2xx` baselines before stress begins; whenever any step trips `LIMITS.md`, `runner.py` re-runs the suspect request *immediately without resetting* first so stateful exhaustion, leaks, and deterministic errors confirm accurately before `--reset` cleans up.
-- **Crash-safe persistence & config-driven extensions:** Every hypothesis attempt, score decision, and AI prompt/response trace (`D3`) lands immediately in per-run `run.sqlite` (`PRAGMA synchronous=FULL`, resumable via `--resume`, rebuildable via `percuss report` / `percuss export`). All runtime tuning lives in component-nested [percuss.yaml](../../percuss.yaml).
+- **Crash-safe persistence & config-driven extensions:** Every hypothesis attempt, score decision, and AI prompt/response trace (`D3`) lands immediately in per-run `run.sqlite` (`PRAGMA synchronous=FULL`, resumable via `--resume`, rebuildable via `percuss report` / `percuss export`). All runtime tuning lives in component-nested [percuss.yaml](../../src/percuss/defaults/percuss.yaml).
 
 ---
 

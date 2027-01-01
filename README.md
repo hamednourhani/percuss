@@ -90,7 +90,7 @@ flowchart LR
 | Part | What it is | Where it lives |
 | --- | --- | --- |
 | **Inputs** | OpenAPI spec, `LIMITS.md`, local URL & `--reset` command | Passed to `percuss run` |
-| **Config & rules** | Component-nested defaults & 17 toggleable built-in rules | [`percuss.yaml`](percuss.yaml), [`patterns.yaml`](patterns.yaml), [`src/percuss/rules/`](src/percuss/rules) |
+| **Config & rules** | Component-nested defaults & 17 toggleable built-in rules | [`percuss.yaml`](src/percuss/defaults/percuss.yaml), [`patterns.yaml`](src/percuss/defaults/patterns.yaml), [`src/percuss/rules/`](src/percuss/rules) |
 | **Core engine** | Safety gate, deterministic judge, 7-kind probe runner, SQLite store | [`src/percuss/`](src/percuss) |
 | **AI layer** | Optional fixture repair, Round 1 broad plan & deepening reviewer | [`ai_contract.py`](src/percuss/ai_contract.py), [`policy/`](src/percuss/policy) |
 | **Artifacts** | Resumable DB, events stream, dual markdown reports, JSON reproducers | `--out` directory (default `runs/<id>`) |

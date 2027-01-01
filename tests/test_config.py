@@ -11,6 +11,7 @@ import yaml
 
 from percuss.cli import _build_parser, execute_run
 from percuss.config import PercussConfig, load_config
+from percuss.patterns import load_patterns
 from percuss.safety import HARD_LIMITS
 from percuss.storage import RunStore
 from tests.sample_service import SAMPLE_LIMITS_MD, SAMPLE_OPENAPI, SampleService
@@ -145,3 +146,21 @@ def test_cli_respects_config_and_allows_over_20_hypotheses(tmp_path: Path) -> No
         with RunStore(run2, resume=True) as store:
             settings2 = store.get_run_meta()["settings"]
         assert settings2["max_hypotheses"] == 55
+
+
+def test_local_percuss_yaml_layers_between_defaults_and_config(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "percuss.yaml").write_text("planning:\n  max_hypotheses: 7\n  max_rounds: 2\n", encoding="utf-8")
+    override = tmp_path / "custom.yaml"
+    override.write_text("planning:\n  max_hypotheses: 45\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    assert load_config(None).planning.max_hypotheses == 7
+    cfg = load_config(override)
+    assert (cfg.planning.max_hypotheses, cfg.planning.max_rounds) == (45, 2)
+    assert cfg.rules.settings["wildcard-search"]["seed_count"] == 20
+
+
+def test_local_patterns_yaml_is_ignored(tmp_path: Path, monkeypatch: pytest.MonkeyPatch) -> None:
+    (tmp_path / "patterns.yaml").write_text("patterns: []\n", encoding="utf-8")
+    monkeypatch.chdir(tmp_path)
+    patterns, _ = load_patterns(None)
+    assert patterns

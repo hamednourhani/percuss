@@ -26,6 +26,7 @@ Short records of decisions we locked, why we made them, and what would cause us 
 | [0018](0018-eval3-iteration-3-remaining-faults.md) | Accepted | Eval #5 Iteration 3: `0`/enum/equal-range `boundary-values` (`BL-25`), heavier `sustained-load` & clean soak budget verdict (`BL-29`), and cheap real-ID `ramp` in `reference-array` (`BL-30`) |
 | [0019](0019-eval6-iteration-4-remaining-gaps.md) | Accepted | Eval #6 Iteration 4: exact/suffix equal pairs, `exclusiveMinimum`, enum+nested boundaries (`BL-25`); `$text.prefix`, `$seq` macro, non-FK distinct inputs, stronger soak/repeated load & tail-slice soak judging (`BL-29`, `BL-32`) |
 | [0020](0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md) | Accepted | Eval #7 Iteration 5: sub-resource repeated exact payloads across enum variants (`BL-29`) and outermost confirmed-ancestor lineage & query-superset merging in `grouping.py` (`BL-31`) |
+| [0022](0022-bundled-defaults-and-local-config.md) | Accepted | Ship default `percuss.yaml` and `patterns.yaml` inside the package; `./percuss.yaml` overrides them, custom patterns only via `--patterns` |
 
 ## Template
 

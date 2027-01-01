@@ -9,6 +9,7 @@ Build and finalize Stage 1 using **only** mocks, stubs (`tests/fake_ai.py`), `te
 ```bash
 make setup       # uv sync
 make test        # uv run pytest
+./scripts/check.sh   # docs, tests and install smoke check (what CI runs)
 make benchmark   # 5-run planted-bug recall benchmark (tests/benchmark_service.py)
 make check-docs  # verify docs links, anchors, and CLAUDE.md symlink
 ```
@@ -30,7 +31,7 @@ Follow the boundaries in [Architecture Overview](../architecture/overview.md#mod
 - **Add a deferred idea:** append a row with a clear trigger to [roadmap/backlog.md](../roadmap/backlog.md).
 - **Add a scoring component or adjust weights (`D12`):** implement a `ScoreComponent` returning `(1..5, reason)` and register it on `ScoreRegistry`, or pass `--scoring-config <file.yaml|json>` to adjust weights/enable flags with no code change.
 - **Add a deepening policy (`D21`):** implement `DeepeningPolicy` inside `src/percuss/policy/` and wire its name in `create_policy(...)`.
-- **Configure or toggle built-in rules (`D7` / `ADR 0012`):** pass `--config <file.yaml>` (or edit `percuss.yaml`) using `rules.enabled.<rule-id>` and `rules.settings.<rule-id>`. New configurable rules should implement `with_settings(dict)` so tuning stays outside core loops.
+- **Configure or toggle built-in rules (`D7` / `ADR 0012`):** pass `--config <file.yaml>` (or put a `percuss.yaml` in the folder you run from; built-in defaults live in `src/percuss/defaults/`) using `rules.enabled.<rule-id>` and `rules.settings.<rule-id>`. New configurable rules should implement `with_settings(dict)` so tuning stays outside core loops.
 - **Rebuild reports after a crash (`M3`):** run `percuss report <run-dir>` to regenerate `ledger.jsonl`, `report.md`, and `details.md` strictly from `run.sqlite` ([ADR 0014](../decisions/0014-runtime-durability-and-recovery.md)).
 - **Add a schema rule or pattern:** document it in [reference/formats.md](../reference/formats.md#7-deterministic-rules-rules-package--patternsyaml) in the same change.
 - **Change a CLI flag or output schema:** update [reference/cli.md](../reference/cli.md) or [reference/formats.md](../reference/formats.md) first or in the same commit.
