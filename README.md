@@ -4,6 +4,7 @@
 [![PyPI](https://img.shields.io/pypi/v/percuss?cacheSeconds=3600)](https://pypi.org/project/percuss/)
 [![Python](https://img.shields.io/pypi/pyversions/percuss)](https://pypi.org/project/percuss/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](LICENSE)
+[![Storage: SQLite](https://img.shields.io/badge/storage-SQLite-003B57?logo=sqlite&logoColor=white)](docs/reference/cli.md)
 [![Last commit](https://img.shields.io/github/last-commit/hamednourhani/percuss)](https://github.com/hamednourhani/percuss/commits/main)
 [![Docs](https://img.shields.io/badge/docs-read-blue)](docs/README.md)
 
