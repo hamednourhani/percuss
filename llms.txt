@@ -1,6 +1,6 @@
 # percuss
 
-> Hypothesis-driven local HTTP failure finder. Sends valid requests derived from `openapi.json` to break local services against a `LIMITS.md` contract (`crash`, `hang`, `5xx`, `slow`), enforces hard safety limits in code, and writes a replayable SQLite-backed report and JSON reproducers.
+> See how your service actually behaves under valid stress: where it holds, gets slow, fails or hangs, with replayable proof. Today it works with HTTP APIs that have an OpenAPI schema, on localhost. Other protocols, telemetry matching and advice are planned.
 
 ## Get started
 - [README.md](README.md) - What Percuss does, how it works, safety posture, and links
