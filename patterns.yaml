@@ -1,0 +1,68 @@
+patterns:
+  - id: oversized-array-neighbor
+    title: Oversized valid array from upstream neighbor
+    description: >
+      Origin incident behind Percuss: a neighboring service sends a schema-valid
+      request containing a far larger array than typical traffic.
+    match: has_unbounded_array
+    probe_kind: ramp
+    default_params:
+      ramp_sizes: [10, 100, 1000, 10000]
+    claim_template: "{method} {path} accepts unbounded array '{field}' (pattern: oversized-array-neighbor)"
+
+  - id: huge-string-field
+    title: Huge valid string field
+    description: >
+      A schema-valid request sends a very long string value that causes slow
+      parsing, regex backtracking, validation spikes, or 5xx errors.
+    match: has_unbounded_string
+    probe_kind: ramp
+    default_params:
+      ramp_sizes: [1000, 10000, 100000]
+    claim_template: "{method} {path} accepts unbounded string '{field}' (pattern: huge-string-field)"
+
+  - id: huge-pagination-limit
+    title: Huge pagination limit
+    description: >
+      A client requests far more rows in a single list call than expected
+      because the limit/size parameter has no maximum.
+    match: has_unbounded_limit_number
+    probe_kind: ramp
+    default_params:
+      ramp_sizes: [100, 1000, 10000, 100000]
+    claim_template: "{method} {path} accepts unbounded pagination/limit '{field}' (pattern: huge-pagination-limit)"
+
+  - id: deep-or-wide-nested-items
+    title: Wide array of nested objects
+    description: >
+      Large arrays of objects amplify serialization, validation, and database
+      write cost more sharply than flat scalar arrays.
+    match: has_unbounded_object_array
+    probe_kind: ramp
+    default_params:
+      ramp_sizes: [10, 100, 1000, 5000]
+    claim_template: "{method} {path} accepts wide nested object array '{field}' (pattern: deep-or-wide-nested-items)"
+
+  - id: concurrent-duplicate-write
+    title: Concurrent duplicate writes
+    description: >
+      Multiple clients submit the same mutating request in parallel, exposing
+      missing locks, race conditions, or connection pool exhaustion.
+    match: has_write
+    probe_kind: burst
+    default_params:
+      repeat: 20
+      parallel: 20
+    claim_template: "{method} {path} handles {parallel} concurrent duplicate writes (pattern: concurrent-duplicate-write)"
+
+  - id: grow-then-list
+    title: Grow collection then list without paging
+    description: >
+      Insert many records via a matching POST endpoint, then call the unpaged
+      GET list endpoint to expose missing pagination or degraded reads.
+    match: has_unpaged_list_with_post
+    probe_kind: sequence
+    default_params:
+      setup_repeat: 500
+      setup_parallel: 5
+    claim_template: "{method} {path} degrades after creating {setup_repeat} records (pattern: grow-then-list)"

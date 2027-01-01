@@ -1,0 +1,117 @@
+# Percuss component-nested runtime & planning configuration (ADR 0009 / D7).
+# Hard blast-radius safety caps (localhost allowlist, 5 MB payload, max parallel,
+# max requests per probe, max run seconds) stay enforced in src/percuss/safety.py.
+# Override any subset with: percuss run --config my-override.yaml
+
+planning:
+  max_hypotheses: 20
+  max_rounds: 3
+  round_size: null
+  cheap_max_planned_requests: 250
+  heavy_time_reserve_fraction: 0.0
+
+runner:
+  max_seconds: 600.0
+  reset_timeout_s: 60.0
+  max_unclear_retries: 3
+
+deepening:
+  policy: null
+  max_depth: 3
+  max_children_per_idea: 3
+  child_time_fraction: 0.3333
+
+ai:
+  max_calls_per_part: 6
+  timeout_s: 90.0
+  temperature: 0.2
+
+fixture_repair:
+  enabled: true
+  max_setup_steps: 2
+
+scoring:
+  strange_slow_fraction: 0.70
+  weights:
+    chance: 1.0
+    cost: 1.0
+    newness: 1.0
+  enabled:
+    chance: true
+    cost: true
+    newness: true
+
+rules:
+  enabled:
+    unbounded-array: true
+    unbounded-string: true
+    unbounded-limit-number: true
+    unpaged-list: true
+    concurrent-write: true
+    date-range-cross-field: true
+    lifecycle: true
+    deep-pagination: true
+    mixed-concurrency: true
+    repeated-operations: true
+    sustained-load: true
+    boundary-values: true
+    wildcard-search: true
+    same-resource-contention: true
+    setup-mixed-concurrency: true
+    transfer-deadlock: true
+    reference-array: true
+  settings:
+    boundary-values:
+      single_field_first: true
+      include_combined: true
+      include_nested: true
+      max_nested_fields: 8
+      max_nested_depth: 2
+      include_equal_pairs: true
+      include_enum_variants: true
+      max_enum_variants: 4
+    deep-pagination:
+      seed_count: 200
+      offset_sizes: [1000, 100000, 10000000]
+    lifecycle:
+      max_action_routes: 3
+      chain_actions: true
+      max_chained_pairs: 6
+    repeated-operations:
+      max_hypotheses: 8
+      post_repeat: 200
+      get_repeat: 200
+      canary_after: true
+      heavier_body: true
+      payload_string_length: 4000
+      include_subresource_enum_repeat: true
+      subresource_repeat: 40
+      max_subresource_enum_variants: 8
+    sustained-load:
+      max_hypotheses: 6
+      duration_s: 25.0
+      allow_write_only: true
+      heavier_body: true
+      payload_string_length: 16000
+      payload_array_items: 20
+    wildcard-search:
+      seed_count: 20
+      seed_text_length: 2000
+      patterns:
+        - "*a*a*a*a*a*a*a*a*b"
+        - "%a%a%a%a%a%a%a%a%b"
+        - "(a+)+b"
+    same-resource-contention:
+      repeat: 20
+      parallel: 20
+    setup-mixed-concurrency:
+      repeat: 20
+      parallel: 10
+    transfer-deadlock:
+      repeat: 20
+      parallel: 10
+    reference-array:
+      seed_counts: [50, 1050]
+      setup_parallel: 10
+      include_repeat_id_ramp: true
+      ramp_sizes: [100, 1000, 5000, 10000]
