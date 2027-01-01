@@ -52,7 +52,7 @@ def _get_percuss_version() -> str:
     try:
         return pkg_version("percuss")
     except PackageNotFoundError:
-        return "0.1.0-dev"
+        return "0.1.0a1-dev"
 
 
 def _get_git_commit() -> str:
