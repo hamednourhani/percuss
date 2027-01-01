@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "percuss"
-version = "0.1.0"
+version = "0.1.0a1"
 description = "Hypothesis-driven local HTTP failure finder with hard safety caps and replayable ledger."
 readme = "README.md"
 license = { text = "MIT" }
