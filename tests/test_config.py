@@ -1,4 +1,4 @@
-"""Tests for D7 component-nested percuss.yaml config (ADR 0009)."""
+"""Tests for the component-nested percuss.yaml config."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Core contracts for Percuss's extendable plain-code scoring system (D8, D12, D13)."""
+"""Core contracts for Percuss's extendable plain-code scoring system."""
 
 from __future__ import annotations
 
@@ -50,7 +50,7 @@ def _is_strange(
 ) -> bool:
     if result.verdict in {"flaky", "not_confirmed"}:
         return True
-    # H6: confirmed crashes and 5xx errors make the endpoint strange
+    # Confirmed crashes and 5xx errors make the endpoint strange
     if result.verdict == "confirmed" and result.breaks in {"crash", "error"}:
         return True
     if result.step_failures:

@@ -1,4 +1,4 @@
-"""Adversarial string & wildcard search sequence rule (BL-19, BL-27 / ADR 0012, ADR 0015)."""
+"""Adversarial string & wildcard search sequence rule."""
 
 from __future__ import annotations
 
@@ -170,7 +170,7 @@ def _companion_post(get_raw_path: str, posts_by_path: dict[str, dict[str, Any]])
 
 
 class WildcardSearchRule:
-    """Seed maxLength-aware top-level/nested text via companion POST, then search with wildcard/regex patterns (BL-19, BL-27)."""
+    """Seed maxLength-aware top-level/nested text via companion POST, then search with wildcard/regex patterns."""
 
     id = "wildcard-search"
     category = "strings"

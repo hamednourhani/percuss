@@ -1,4 +1,4 @@
-"""Core contracts for pluggable deepening policies (D21)."""
+"""Core contracts for pluggable deepening policies."""
 
 from __future__ import annotations
 

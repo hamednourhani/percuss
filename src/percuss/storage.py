@@ -1,4 +1,4 @@
-"""Per-run SQLite storage, immutable run folders, locking, and read-only export (ADR 0005)."""
+"""Per-run SQLite storage, immutable run folders, locking, and read-only export."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def _get_git_commit() -> str:
 
 
 def _compute_code_sha256() -> str:
-    """Hash Percuss's own Python source tree for ``--resume`` verification (M6)."""
+    """Hash Percuss's own Python source tree for ``--resume`` verification."""
     pkg_root = Path(__file__).resolve().parent
     h = hashlib.sha256()
     for py_file in sorted(pkg_root.rglob("*.py")):
@@ -92,7 +92,7 @@ def compute_fingerprints(
     *,
     config_text: str | None = None,
 ) -> dict[str, str]:
-    """Compute input, config & code fingerprints used to guard ``--resume`` (M6)."""
+    """Compute input, config & code fingerprints used to guard ``--resume``."""
     fps = {
         "schema_sha256": _sha256_text(schema_text),
         "limits_sha256": _sha256_text(limits_text),
@@ -128,7 +128,7 @@ def allocate_run_dir(
     out_dir: str | Path,
     experiment_name: str | None = None,
 ) -> tuple[Path, str]:
-    """Allocate a fresh, non-overwriting run directory and monotonic run ID (D23).
+    """Allocate a fresh, non-overwriting run directory and monotonic run ID.
 
     - When ``experiment_name`` is given: atomically creates ``<out_dir>/<name>-<n>``.
     - When ``experiment_name`` is omitted: rejects ``out_dir`` if it already contains
@@ -352,7 +352,7 @@ class RunStore:
         config_text: str | None = None,
         scoring_config_text: str | None = None,
     ) -> None:
-        """Copy raw inputs & config snapshots into ``inputs/`` (never writes API keys; M6)."""
+        """Copy raw inputs & config snapshots into ``inputs/`` (never writes API keys)."""
         self.inputs_dir.mkdir(parents=True, exist_ok=True)
         (self.inputs_dir / "openapi.json").write_text(schema_text, encoding="utf-8")
         (self.inputs_dir / "LIMITS.md").write_text(limits_text, encoding="utf-8")
@@ -437,7 +437,7 @@ class RunStore:
         self.update_run_meta({"phases": phases})
 
     def save_baseline_ideas_atomic(self, hyps: list[Hypothesis]) -> None:
-        """Insert all baseline ideas and mark ``baseline_done=True`` in one SQLite transaction (C2)."""
+        """Insert all baseline ideas and mark ``baseline_done=True`` in one SQLite transaction."""
         phases = self.get_phases()
         phases["baseline_done"] = True
         with self._conn:
@@ -483,7 +483,7 @@ class RunStore:
             )
 
     def compute_totals_from_results(self, schema_endpoints_total: int) -> dict[str, Any]:
-        """Compute run-wide verdict counts, requests, and endpoint coverage strictly from SQLite (H2)."""
+        """Compute run-wide verdict counts, requests, and endpoint coverage strictly from SQLite."""
         results = self.get_results()
         verdict_counts: dict[str, int] = {}
         tested: set[str] = set()
@@ -505,7 +505,7 @@ class RunStore:
         }
 
     def verify_resume_fingerprints(self, expected: dict[str, str]) -> None:
-        """Raise ``ResumeMismatchError`` if any input, config, code, or version fingerprint changed (M6)."""
+        """Raise ``ResumeMismatchError`` if any input, config, code, or version fingerprint changed."""
         saved = self.get_run_meta().get("fingerprints") or {}
         diffs: list[str] = []
         for key in ("schema_sha256", "limits_sha256", "patterns_sha256", "percuss_version"):
@@ -1051,7 +1051,7 @@ def _write_jsonl_and_csv(
 
 
 def export_run(run_dir: str | Path, out_dir: str | Path | None = None) -> list[Path]:
-    """Open ``run.sqlite`` read-only and export tables to JSONL and CSV files (D19)."""
+    """Open ``run.sqlite`` read-only and export tables to JSONL and CSV files."""
     rdir = Path(run_dir)
     db_path = rdir / "run.sqlite"
     if not db_path.is_file():

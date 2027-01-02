@@ -1,4 +1,4 @@
-"""Registry, YAML/JSON config loader, and picker for extendable scoring (D12)."""
+"""Registry, YAML/JSON config loader, and picker for extendable scoring."""
 
 from __future__ import annotations
 
@@ -17,7 +17,7 @@ from percuss.scoring.builtins import ChanceScore, CostScore, NewnessScore
 
 @dataclass
 class ScoringConfig:
-    """Externalizable weights and enable flags for scoring components (D12)."""
+    """Externalizable weights and enable flags for scoring components."""
 
     weights: dict[str, float] = field(default_factory=dict)
     enabled: dict[str, bool] = field(default_factory=dict)

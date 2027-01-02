@@ -9,7 +9,7 @@
 
 `percuss` is a hypothesis-driven service stress & behavior explorer. Through valid interactions and targeted stress probes (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload`), it maps latency curves, error rates, scaling behavior, bottlenecks, and hidden internal faults against a plain-text contract (`LIMITS.md`), confirms suspected breaks *before* resetting state, and writes an honest SQLite-backed report with standalone JSON reproducers.
 
-Load generators blindly bombard one endpoint and fuzzers look for invalid input `500`s. Percuss focuses on **valid contract-conforming interactions and realistic workflows** - resource leaks, quadratic array scaling, concurrency races, deadlocks, wildcard backtracking, and state-machine bugs - while enforcing hard blast-radius safety caps in code. **v1 ships with the HTTP/OpenAPI adapter and local-first safety defaults (`localhost` / `127.0.0.1`), built on modular seams for broader service types, targets, and telemetry signals.**
+Load generators blindly bombard one endpoint and fuzzers look for invalid input `500`s. Percuss focuses on **valid contract-conforming interactions and realistic workflows** - resource leaks, quadratic array scaling, concurrency races, deadlocks, wildcard backtracking, and state-machine bugs - while enforcing hard blast-radius safety caps in code. **The current version ships with the HTTP/OpenAPI adapter and local-first safety defaults (`localhost` / `127.0.0.1`), built on modular seams for broader service types, targets, and telemetry signals.**
 
 The name is the method: tap the surface and learn what is inside.
 
@@ -95,9 +95,9 @@ Probes come in seven shapes: single request, growing size, burst, ordered sequen
 
 ## What has been measured
 
-On [parcel-shipping](https://github.com/hamednourhani/percuss-targets), a service with 13 planted faults, Percuss found **7 on its first, blind run** and **13 after 5 general iterations on the same service**. The final run used an AI model and reported 18 findings, 5 of them duplicates, none false.
+On [parcel-shipping](https://github.com/hamednourhani/percuss-targets), a sample target with 13 planted faults, a run with an AI model found all 13. It reported 18 findings, 5 of them duplicates, none false.
 
-This is **not** proof that it does as well on your service. The next test is a service it has never seen.
+Percuss was tuned while testing against this target, so this is **not** proof that it does as well on your service.
 
 ## Documentation
 

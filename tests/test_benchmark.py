@@ -1,4 +1,4 @@
-"""Tests for the D5 planted-bug benchmark (ADR 0007)."""
+"""Tests for the planted-bug benchmark."""
 
 from __future__ import annotations
 

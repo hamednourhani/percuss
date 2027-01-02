@@ -164,7 +164,7 @@ def test_runner_refuted_healthy_redirect_and_sequence() -> None:
             assert burst.final_step.status_counts.get("200", 0) > 0
             assert burst.final_step.status_counts.get("409", 0) > 0
 
-            # 5. Flaky once -> flaky (D16: second try passed immediately without reset)
+            # 5. Flaky once -> flaky (second try passed immediately without reset)
             flaky = runner.run_hypothesis(
                 Hypothesis(
                     id="hyp-flaky",

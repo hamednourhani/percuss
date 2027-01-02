@@ -1,4 +1,4 @@
-"""Multi-step stateful lifecycle workflow rule (BL-10, BL-26)."""
+"""Multi-step stateful lifecycle workflow rule."""
 
 from __future__ import annotations
 
@@ -60,7 +60,7 @@ def _action_enum_variants(
 
 
 class LifecycleRule:
-    """create -> update/transition -> delete -> read-after-delete + chained action flows (BL-10, BL-26)."""
+    """create -> update/transition -> delete -> read-after-delete + chained action flows."""
 
     id = "lifecycle"
     category = "workflows"
@@ -106,7 +106,7 @@ class LifecycleRule:
                 and p.count("{") == 1
             ]
             if not item_candidates:
-                # Also discover item prefix via POST /{res}/{id}/<action> sub-routes (BL-26)
+                # Also discover item prefix via POST /{res}/{id}/<action> sub-routes
                 for p, m in by_key:
                     if m == "POST" and p.count("{") == 1:
                         m_act = _ITEM_ACTION_PREFIX.match(p)
@@ -177,7 +177,7 @@ class LifecycleRule:
                     )
                 )
 
-            # Dedicated sequence for each discovered action sub-route (BL-10)
+            # Dedicated sequence for each discovered action sub-route
             for action in actions:
                 action_tpl = _ANY_PARAM.sub("{tid}", action["raw_path"])
                 act_steps = [
@@ -219,7 +219,7 @@ class LifecycleRule:
                     )
                 )
 
-            # BL-26: chained state-advancing -> terminal action workflows
+            # Chained state-advancing -> terminal action workflows
             if self.chain_actions and self.max_chained_pairs > 0 and actions:
                 terminal_actions = [a for a in actions if _is_terminal_action(a["raw_path"])]
                 if terminal_actions:

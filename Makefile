@@ -11,13 +11,13 @@ help: ## Show available helper targets
 check-docs: ## Verify docs links, heading anchors, and CLAUDE.md symlink
 	python3 scripts/check_docs.py
 
-setup: ## Install Python dependencies via uv (after Step 1A adds pyproject.toml)
+setup: ## Install Python dependencies via uv
 	uv sync
 
 test: ## Run test suite against mocks/stubs and sample_service.py
 	uv run pytest
 
-benchmark: ## Run D5 planted-bug benchmark (RUNS, MAX_SECONDS)
+benchmark: ## Run planted-bug benchmark (RUNS, MAX_SECONDS)
 	uv run python scripts/run_benchmark.py --runs "$(RUNS)" --max-seconds "$(MAX_SECONDS)"
 
 run-rules: ## Run non-AI baseline (SCHEMA, LIMITS, URL, RESET, optional OUT, RESET_TIMEOUT)

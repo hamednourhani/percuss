@@ -1,4 +1,4 @@
-"""Tests covering BL-7 through BL-14 (ADR 0004)."""
+"""Tests for ramp escalation, rules, probe kinds and ordering."""
 
 from __future__ import annotations
 
@@ -23,10 +23,10 @@ from tests.sample_service import SAMPLE_LIMITS_MD, SampleService
 
 
 # ---------------------------------------------------------------------------
-# BL-7: Adaptive ramp escalation
+# Adaptive ramp escalation
 # ---------------------------------------------------------------------------
 
-def test_bl7_curve_is_rising_and_adaptive_ramp_auto_extends() -> None:
+def test_curve_is_rising_and_adaptive_ramp_auto_extends() -> None:
     assert curve_is_rising([{"size": 10, "median_ms": 2.0}, {"size": 40, "median_ms": 30.0}])
     assert not curve_is_rising([{"size": 10, "median_ms": 2.0}, {"size": 40, "median_ms": 5.0}])
     assert not curve_is_rising([{"size": 10, "median_ms": 2.0}])
@@ -66,10 +66,10 @@ def test_bl7_curve_is_rising_and_adaptive_ramp_auto_extends() -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-8: Lower-boundary & cross-field rules
+# Lower-boundary & cross-field rules
 # ---------------------------------------------------------------------------
 
-def test_bl8_boundary_and_date_range_cross_field_rules() -> None:
+def test_boundary_and_date_range_cross_field_rules() -> None:
     schema = {
         "paths": {
             "/reports/daily": {
@@ -116,10 +116,10 @@ def test_bl8_boundary_and_date_range_cross_field_rules() -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-9: Deep pagination rule
+# Deep pagination rule
 # ---------------------------------------------------------------------------
 
-def test_bl9_deep_pagination_rule() -> None:
+def test_deep_pagination_rule() -> None:
     schema = {
         "paths": {
             "/orders": {
@@ -153,10 +153,10 @@ def test_bl9_deep_pagination_rule() -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-10: Lifecycle workflow rule & execution
+# Lifecycle workflow rule & execution
 # ---------------------------------------------------------------------------
 
-def test_bl10_lifecycle_rule_and_execution() -> None:
+def test_lifecycle_rule_and_execution() -> None:
     schema = {
         "paths": {
             "/records": {
@@ -204,7 +204,7 @@ def test_bl10_lifecycle_rule_and_execution() -> None:
     assert [s.method for s in lc.probe.steps] == ["POST", "PATCH", "DELETE", "GET"]
     assert lc.probe.steps[0].save == {"tid": "/id"}
 
-    # Execute against SampleService: read-after-delete returns expected 404 -> not_found (D4 #1)
+    # Execute against SampleService: read-after-delete returns expected 404 -> not_found
     limits = parse_limits_text(SAMPLE_LIMITS_MD)
     with SampleService() as svc:
         with Runner(
@@ -219,10 +219,10 @@ def test_bl10_lifecycle_rule_and_execution() -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-11: Repeated operations & quartile drift curve + dedupe preservation
+# Repeated operations & quartile drift curve + dedupe preservation
 # ---------------------------------------------------------------------------
 
-def test_bl11_repeated_operations_quartile_curve_and_dedupe() -> None:
+def test_repeated_operations_quartile_curve_and_dedupe() -> None:
     limits = parse_limits_text(SAMPLE_LIMITS_MD)
     with SampleService() as svc:
         with Runner(
@@ -271,10 +271,10 @@ def test_bl11_repeated_operations_quartile_curve_and_dedupe() -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-12: mixed probe & concurrent reproducer replay + AI validation
+# Mixed probe & concurrent reproducer replay + AI validation
 # ---------------------------------------------------------------------------
 
-def test_bl12_mixed_probe_and_concurrent_reproducer() -> None:
+def test_mixed_probe_and_concurrent_reproducer() -> None:
     limits = parse_limits_text(SAMPLE_LIMITS_MD)
     with SampleService(race_error=True) as svc:
         with Runner(
@@ -332,10 +332,10 @@ def test_bl12_mixed_probe_and_concurrent_reproducer() -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-13: soak probe, slice curve, reproducer replay & duration clamping
+# Soak probe, slice curve, reproducer replay & duration clamping
 # ---------------------------------------------------------------------------
 
-def test_bl13_soak_probe_and_duration_clamp() -> None:
+def test_soak_probe_and_duration_clamp() -> None:
     limits = parse_limits_text(SAMPLE_LIMITS_MD)
     with SampleService(soak_fail_after=5) as svc:
         with Runner(
@@ -396,10 +396,10 @@ def test_bl13_soak_probe_and_duration_clamp() -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-14: Breadth-first ordering, uncovered endpoints in prompt, coverage metric
+# Breadth-first ordering, uncovered endpoints in prompt, coverage metric
 # ---------------------------------------------------------------------------
 
-def test_bl14_breadth_first_and_endpoint_coverage(tmp_path: Path) -> None:
+def test_breadth_first_and_endpoint_coverage(tmp_path: Path) -> None:
     def _h(hid: str, method: str, path: str) -> Hypothesis:
         return Hypothesis(
             id=hid,

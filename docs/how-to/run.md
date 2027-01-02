@@ -1,6 +1,6 @@
-# How to Run Stage 1
+# How to Run
 
-> **Status:** Stage 1 and Stage 2 are implemented. `--planner rules+ai` now defaults to `--max-rounds 3` (pass `--max-rounds 1` for exact Stage 1 single-round mode). Commands below match [CLI Reference](../reference/cli.md). Run `make setup` first, then use `uv run percuss ...` or the `make` wrappers.
+Commands below match the [CLI Reference](../reference/cli.md). `--planner rules+ai` runs up to 3 review rounds by default (`--max-rounds`). From a clone, run `make setup` first, then use `uv run percuss ...` or the `make` wrappers.
 
 ## 1. Run the non-AI baseline (`--planner rules`)
 

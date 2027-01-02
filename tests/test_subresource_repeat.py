@@ -1,4 +1,4 @@
-"""Tests for Eval #7 Iteration 5 upgrades: sub-resource enum repeat & config (ADR 0020)."""
+"""Tests for repeated sub-resource writes and lineage grouping."""
 
 from __future__ import annotations
 

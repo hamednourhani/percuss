@@ -1,4 +1,4 @@
-"""Repeated-operation, mixed-concurrency, and sustained-load rules (BL-11..BL-13, BL-29)."""
+"""Repeated-operation, mixed-concurrency, and sustained-load rules."""
 
 from __future__ import annotations
 

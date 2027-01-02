@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Run Percuss against the in-repo D5 planted-bug benchmark across N runs."""
+"""Run Percuss against the in-repo planted-bug benchmark across N runs."""
 
 from __future__ import annotations
 
@@ -20,7 +20,7 @@ from tests.benchmark_service import (  # noqa: E402
 
 
 def main(argv: list[str] | None = None) -> int:
-    parser = argparse.ArgumentParser(description="Run Percuss D5 planted-bug benchmark")
+    parser = argparse.ArgumentParser(description="Run Percuss planted-bug benchmark")
     parser.add_argument("--runs", type=int, default=5, help="Number of independent runs (default: 5)")
     parser.add_argument("--planner", choices=("rules", "rules+ai"), default="rules")
     parser.add_argument("--max-seconds", type=float, default=25.0)

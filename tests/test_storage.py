@@ -55,7 +55,7 @@ def test_allocate_run_dir_monotonic_and_non_overwriting(tmp_path: Path) -> None:
     assert d1 != d2
     assert d1.is_dir() and d2.is_dir()
 
-    # D23 done-when: second fresh run on existing folder fails without touching files
+    # Second fresh run on existing folder fails without touching files
     exact_dir = tmp_path / "manual-run"
     exact_dir, _ = allocate_run_dir(exact_dir)
     sentinel = exact_dir / "report.md"

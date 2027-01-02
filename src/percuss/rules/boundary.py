@@ -1,4 +1,4 @@
-"""Lower-boundary and cross-field input rules (BL-8)."""
+"""Lower-boundary and cross-field input rules."""
 
 from __future__ import annotations
 
@@ -181,7 +181,7 @@ def _find_equal_field_pairs(props: dict[str, Any]) -> list[tuple[str, str]]:
 
 
 class BoundaryValuesRule:
-    """Numeric fields at their legal minimum / zero; arrays/strings emptied; equal pairs (BL-8, BL-25)."""
+    """Numeric fields at their legal minimum / zero; arrays/strings emptied; equal pairs."""
 
     id = "boundary-values"
     category = "boundaries"
@@ -286,7 +286,7 @@ class BoundaryValuesRule:
                 if self.include_combined and (not self.single_field_first or len(empties) > 1):
                     _emit("empty arrays/strings", empties)
 
-            # BL-25: recursive (up to max_nested_depth) nested numeric boundaries + combined bounds
+            # Recursive (up to max_nested_depth) nested numeric boundaries + combined bounds
             by_container: dict[
                 tuple[tuple[str, str], ...],
                 tuple[tuple[tuple[str, str, dict[str, Any]], ...], list[tuple[str, str, Any]]],
@@ -352,7 +352,7 @@ class BoundaryValuesRule:
                         )
                         nested_emitted += 1
 
-            # BL-25: non-default enum variants (standalone & combined with top-level/nested lower bounds)
+            # Non-default enum variants (standalone & combined with top-level/nested lower bounds)
             if self.include_enum_variants and self.max_enum_variants > 0 and method in _WRITE_BODY_METHODS and isinstance(props, dict):
                 enum_total = 0
                 enum_total_cap = 2 * self.max_enum_variants
@@ -422,7 +422,7 @@ class BoundaryValuesRule:
                         field_emitted += 1
                         enum_total += 1
 
-            # BL-25: equal source/destination pairs (body & GET query parameters)
+            # Equal source/destination pairs (body & GET query parameters)
             if self.include_equal_pairs and method in _WRITE_BODY_METHODS and isinstance(props, dict):
                 for a_name, b_name in _find_equal_field_pairs(props):
                     body = copy.deepcopy(op["base_body"])

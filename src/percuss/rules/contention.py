@@ -1,4 +1,4 @@
-"""Same-resource contention, setup+mixed, and transfer deadlock rules (BL-20b, BL-12, BL-28)."""
+"""Same-resource contention, setup+mixed, and transfer deadlock rules."""
 
 from __future__ import annotations
 
@@ -151,7 +151,7 @@ def _build_two_resource_setup(
 
 
 class SameResourceContentionRule:
-    """Create one real item, then fire parallel PATCH/PUT/DELETE at that same {tid} (BL-20b)."""
+    """Create one real item, then fire parallel PATCH/PUT/DELETE at that same {tid}."""
 
     id = "same-resource-contention"
     category = "concurrency"
@@ -220,7 +220,7 @@ class SameResourceContentionRule:
 
 
 class SetupMixedConcurrencyRule:
-    """Create one real item, then run parallel mutate + GET on that same {tid} (BL-12)."""
+    """Create one real item, then run parallel mutate + GET on that same {tid}."""
 
     id = "setup-mixed-concurrency"
     category = "concurrency"
@@ -291,7 +291,7 @@ class SetupMixedConcurrencyRule:
 
 
 class TransferDeadlockRule:
-    """Seed two real resources, then fire concurrent opposite-direction (A->B || B->A) calls (BL-28)."""
+    """Seed two real resources, then fire concurrent opposite-direction (A->B || B->A) calls."""
 
     id = "transfer-deadlock"
     category = "concurrency"

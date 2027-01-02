@@ -1,4 +1,4 @@
-"""Focused regression tests for all 8 D4 engine defects (ADR 0006)."""
+"""Focused regression tests for judging and schema handling."""
 
 from __future__ import annotations
 
@@ -45,7 +45,7 @@ class _StubServer:
         self._thread.join(timeout=5)
 
 
-def test_d4_1_and_2_lifecycle_expected_statuses_and_setup_5xx() -> None:
+def test_lifecycle_expected_statuses_and_setup_5xx() -> None:
     """#1: healthy DELETE->GET(404) is not_found (not refuted). #2: setup 500 is confirmed at that step."""
     items: dict[str, dict[str, Any]] = {}
 
@@ -154,7 +154,7 @@ def test_d4_1_and_2_lifecycle_expected_statuses_and_setup_5xx() -> None:
             assert len(bad_setup.reproducer.steps) == 1
 
 
-def test_d4_3_blocked_vs_refuted() -> None:
+def test_blocked_vs_refuted() -> None:
     """#3: 404 without working baseline -> blocked; 422 after working baseline -> refuted."""
     limits = BreakLimits()
     obs_404 = StepObservation(requests_sent=1, status_counts={"404": 1}, latencies_ms=[5.0])
@@ -187,7 +187,7 @@ def test_d4_3_blocked_vs_refuted() -> None:
     assert decide_verdict(ex_refuted, None, limits)[0] == "refuted"
 
 
-def test_d4_4_timeout_floor_prevents_false_hang() -> None:
+def test_timeout_floor_prevents_false_hang() -> None:
     """#4: short AI timeout_s is floored to hang_timeout_s in both validator and runner."""
     raw = json.dumps(
         {
@@ -233,7 +233,7 @@ def test_d4_4_timeout_floor_prevents_false_hang() -> None:
     assert res.breaks is None
 
 
-def test_d4_5_template_path_coverage_matching(tmp_path: Path) -> None:
+def test_template_path_coverage_matching(tmp_path: Path) -> None:
     """#5: Endpoint(/orders/123, template=/orders/{id}) matches GET /orders/{id} in coverage."""
     schema = {"openapi": "3.0.3", "paths": {"/orders/{id}": {"get": {"responses": {"200": {}}}}}}
     hyp = Hypothesis(
@@ -267,7 +267,7 @@ def test_d4_5_template_path_coverage_matching(tmp_path: Path) -> None:
     assert totals["endpoint_coverage"] == {"total": 1, "tested": 1}
 
 
-def test_d4_6_openapi_31_normalization() -> None:
+def test_openapi_31_normalization() -> None:
     """#6: type arrays, nullable anyOf, and allOf bodies normalize cleanly without TypeError."""
     schema = {
         "openapi": "3.1.0",
@@ -311,7 +311,7 @@ def test_d4_6_openapi_31_normalization() -> None:
     assert idx[0]["body"]["properties"]["note"]["type"] == "string"
 
 
-def test_d4_7_linear_curve_fit_and_prediction() -> None:
+def test_linear_curve_fit_and_prediction() -> None:
     """#7: fixed overhead + linear growth (10->17ms, 60->66ms, 3.8x) is detected and predicts jump."""
     linear_curve = [
         {"size": 10, "median_ms": 17.0},
@@ -328,7 +328,7 @@ def test_d4_7_linear_curve_fit_and_prediction() -> None:
     assert not curve_is_rising(flat_curve)
 
 
-def test_d4_8_soak_judges_each_step_separately() -> None:
+def test_soak_judges_each_step_separately() -> None:
     """#8: fast route + slow route in one soak must confirm slow (not dilute median to not_found)."""
     class _FastAndSlow(BaseHTTPRequestHandler):
         def do_GET(self) -> None:

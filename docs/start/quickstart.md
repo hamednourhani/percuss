@@ -38,7 +38,7 @@ with SampleService(slow_array_threshold=100, error_array_threshold=500, slow_sle
 EOF
 ```
 
-You will see live preflight checks followed by each baseline rule/pattern executing, confirming suspected failures immediately *without* resetting first (`D16`), and writing `runs/quickstart/`.
+You will see live preflight checks followed by each baseline rule/pattern executing, confirming suspected failures immediately *without* resetting first, and writing `runs/quickstart/`.
 
 ## 2. Read the generated report
 
@@ -88,5 +88,5 @@ rm -rf runs/quickstart runs/quickstart-inputs
 
 ## Next steps
 
-- Run against your own local API with DeepSeek, Gemini, or OpenRouter: [Run Stage 1](../how-to/run-stage-1.md)
+- Run against your own local API with DeepSeek, Gemini, or OpenRouter: [How to run](../how-to/run.md)
 - Learn every CLI flag and output file: [CLI Reference](../reference/cli.md) · [Formats & Schemas](../reference/formats.md)

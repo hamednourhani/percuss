@@ -1,4 +1,4 @@
-"""Deterministic fake AI planner/reviewer for offline, zero-cost Stage 1 & 2 tests."""
+"""Deterministic fake AI planner/reviewer for offline, zero-cost tests."""
 
 from __future__ import annotations
 

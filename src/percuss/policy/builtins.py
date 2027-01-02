@@ -1,4 +1,4 @@
-"""Built-in deepening policies: never, fixed_depth, and ai_decides (D21)."""
+"""Built-in deepening policies: never, fixed_depth, and ai_decides."""
 
 from __future__ import annotations
 
@@ -65,7 +65,7 @@ def _deterministic_narrow_children(
     round_num: int,
     max_children: int,
 ) -> list[Hypothesis]:
-    """Generate deterministic narrowing probes while preserving kind & setup (M1)."""
+    """Generate deterministic narrowing probes while preserving kind & setup."""
     parent = res.hypothesis
     probe = parent.probe
     base_setup = list(res.reproducer.setup) if res.reproducer else list(probe.setup)
@@ -77,7 +77,7 @@ def _deterministic_narrow_children(
     trigger = f"confirmed:{res.breaks or 'break'}"
     is_concurrent_multi = probe.kind in {"mixed", "workload"}
 
-    # M1: soak probes narrow duration while keeping kind="soak" and setup
+    # Soak probes narrow duration while keeping kind="soak" and setup
     if probe.kind == "soak":
         if probe.duration_s > 4.0 and len(children) < max_children:
             half_dur = max(3.0, round(probe.duration_s / 2.0, 1))
@@ -171,7 +171,7 @@ def _deterministic_narrow_children(
             )
         )
 
-    # 2. If parallel > 2, halve concurrency (preserving mixed/workload kind per M1)
+    # 2. If parallel > 2, halve concurrency (preserving mixed/workload kind)
     max_par = max(s.parallel for s in base_steps)
     if max_par > 2 and len(children) < max_children:
         half_p = max(2, max_par // 2)
@@ -234,7 +234,7 @@ def _deterministic_narrow_children(
             )
         )
 
-    # 3. If body contains a list / $list > 1, halve its size (preserving mixed/workload kind per M1)
+    # 3. If body contains a list / $list > 1, halve its size (preserving mixed/workload kind)
     if len(children) < max_children:
         smaller_body, changed = _halve_lists(last.json)
         if changed:
@@ -442,7 +442,7 @@ class AIDecidesPolicy:
                     timeout_s=max(0.1, float(ctx.remaining_seconds)),
                 )
             )
-            # H5: capture raw answer, usage, and real finish_reason BEFORE parsing
+            # Capture raw answer, usage, and real finish_reason BEFORE parsing
             raw_content = raw.content
             raw_model = raw.model
             raw_tokens = dict(raw.tokens)
@@ -480,7 +480,7 @@ class AIDecidesPolicy:
                 break_limits=self.break_limits,
             )
         except ValueError as exc:
-            # H5: keep real raw_response, tokens, cost_usd, and finish_reason when JSON is invalid/truncated
+            # Keep real raw_response, tokens, cost_usd, and finish_reason when JSON is invalid/truncated
             fb_decisions, _, fb_dropped = self._fallback.decide(ctx)
             trace = AITraceRecord(
                 round=ctx.round_num,
@@ -515,7 +515,7 @@ class AIDecidesPolicy:
                 )
             )
 
-        # H5: any candidate omitted by the AI gets a fixed_depth fallback decision (never silently skipped)
+        # Any candidate omitted by the AI gets a fixed_depth fallback decision (never silently skipped)
         omitted = [r for r in ordered if r.hypothesis.id not in decided_ids]
         if omitted:
             fb_ctx = DeepenContext(

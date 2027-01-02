@@ -91,7 +91,7 @@ def fit_linear_curve(curve: list[dict[str, Any]]) -> tuple[float, float, float] 
 
 
 def curve_is_rising(curve: list[dict[str, Any]]) -> bool:
-    """True when a ramp curve shows clear linear growth (D4 #7; handles fixed overhead)."""
+    """True when a ramp curve shows clear linear growth (handles fixed overhead)."""
     pts = [
         (float(p["size"]), float(p["median_ms"]))
         for p in curve
@@ -116,7 +116,7 @@ def predict_next_ramp_size(
     curve: list[dict[str, Any]],
     slow_threshold_s: float,
 ) -> int | None:
-    """Predict the next ramp size from a linear fit, clamped to ``[last*4, last*16]`` (D4 #7)."""
+    """Predict the next ramp size from a linear fit, clamped to ``[last*4, last*16]``."""
     pts = [
         (int(p["size"]), float(p["median_ms"]))
         for p in curve
@@ -139,7 +139,7 @@ def predict_next_ramp_size(
 
 
 def _matches_expected_statuses(obs: StepObservation, expected: list[int]) -> bool:
-    """True when ``expected`` is non-empty and every recorded response matches it (D4 #1)."""
+    """True when ``expected`` is non-empty and every recorded response matches it."""
     if not expected or obs.requests_sent == 0:
         return False
     if obs.connection_failures > 0 or obs.timeouts > 0:
@@ -327,7 +327,7 @@ class Runner:
         except TemplateError as exc:
             return _SendOutcome(error_kind="template", error_detail=str(exc))
 
-        # D4 #4: never enforce a request timeout shorter than limits.hang_timeout_s
+        # Never enforce a request timeout shorter than limits.hang_timeout_s
         effective_timeout = max(budget.timeout_s, self.limits.hang_timeout_s)
         timeout_s = max(0.01, min(effective_timeout, self.safety.max_run_seconds, remaining))
         headers: dict[str, str] = {}
@@ -361,7 +361,7 @@ class Runner:
                     error_kind="stopped",
                     error_detail="interrupted by user",
                 )
-            # C1: distinguish run wall-clock expiry from a genuine service hang
+            # Distinguish run wall-clock expiry from a genuine service hang
             if remaining < effective_timeout and self._remaining_time() <= 0.05:
                 return _SendOutcome(
                     latency_ms=latency_ms,
@@ -435,7 +435,7 @@ class Runner:
         step: Step,
         outcomes: list[_SendOutcome],
     ) -> tuple[dict[str, Any], str]:
-        """Extract scalar ``save`` (last 2xx) and list ``save_collect`` (all 2xx) vars (D10)."""
+        """Extract scalar ``save`` (last 2xx) and list ``save_collect`` (all 2xx) vars."""
         if not step.save and not step.save_collect:
             return {}, ""
         ok_outcomes = [
@@ -650,7 +650,7 @@ class Runner:
         execution: ProbeExecution,
         hypothesis: Hypothesis,
     ) -> tuple[dict[str, Any], int, bool]:
-        """Execute prerequisite setup steps sequentially, collecting scalar & list vars (D10)."""
+        """Execute prerequisite setup steps sequentially, collecting scalar & list vars."""
         variables: dict[str, Any] = {}
         for idx, s_step in enumerate(setup_steps):
             obs, outcomes, aborted, reason = self._execute_step_sends(
@@ -913,7 +913,7 @@ class Runner:
                 )
                 break
 
-            # Clean 4xx stops ramp; if an earlier size succeeded, bisect up to 3 midpoints (BL-9)
+            # Clean 4xx stops ramp; if an earlier size succeeded, bisect up to 3 midpoints
             if all_statuses_are_4xx(obs.status_counts):
                 prev_accepted = tested_sizes[-1] if tested_sizes else None
                 execution.total_observation.merge(obs)
@@ -1031,7 +1031,7 @@ class Runner:
                 execution.safety_note = slow_reason
                 break
 
-            # Adaptive escalation: linear fit predicts next jump (D4 #7)
+            # Adaptive escalation: linear fit predicts next jump
             if (
                 pos >= len(sizes)
                 and extensions < RAMP_MAX_EXTENSIONS
@@ -1119,7 +1119,7 @@ class Runner:
                 execution.aborted_by_budget = True
                 execution.safety_note = obs.template_error
                 break
-            # D4 #2: judge EVERY step (including setup steps) for crash/hang/5xx/slow
+            # Judge EVERY step (including setup steps) for crash/hang/5xx/slow
             step_breaks, _ = check_limit_break(obs, self.limits)
             if (
                 not is_last
@@ -1645,7 +1645,7 @@ class Runner:
         return final_obs
 
     def run_preflight(self, schema: dict[str, Any]) -> list[PreflightRecord]:
-        """Send one unmodified normal request per endpoint before stress probes (D6 core)."""
+        """Send one unmodified normal request per endpoint before stress probes."""
         from percuss.rules.openapi import resolve_schema, synthesize_sample
 
         paths = schema.get("paths") or {}
@@ -1788,7 +1788,7 @@ class Runner:
         return records
 
     def run_preflight_repair(self, proposal: Any) -> PreflightRecord:
-        """Retry one failed preflight endpoint with a validated AI fixture repair (ADR 0008 / D6)."""
+        """Retry one failed preflight endpoint with a validated AI fixture repair."""
         variables: dict[str, Any] = {}
         repair_budget = Budget(
             max_requests=len(proposal.setup_steps) + 1,
@@ -1938,7 +1938,7 @@ class Runner:
         attempt_callback: Callable[[AttemptRecord, str], None] | None = None,
         baseline_ok: bool | None = None,
     ) -> HypothesisResult:
-        """Execute one hypothesis: (reset) -> probe -> immediate confirm (D16) -> post-confirm reset."""
+        """Execute one hypothesis: (reset) -> probe -> immediate confirm -> post-confirm reset."""
         t0 = time.monotonic()
         started_at = utc_now_iso()
         resolved_case = case_id or hypothesis.resolved_case_id()
@@ -2129,7 +2129,7 @@ class Runner:
         def _confirm_without_reset(
             reproducer: Reproducer, expected_breaks: str | None
         ) -> tuple[ConfirmationReplay, bool, float, str]:
-            """Run immediate D16 confirmation without resetting; return (replay, confirmed, post_reset_dur, cut_off)."""
+            """Run immediate confirmation without resetting; return (replay, confirmed, post_reset_dur, cut_off)."""
             conf_t0 = time.monotonic()
             conf_started = utc_now_iso()
             replay_obs = self.replay(reproducer)
@@ -2202,13 +2202,13 @@ class Runner:
         attempt_started = utc_now_iso()
         _execute_probe_once(execution)
 
-        # H1/C1: stop or deadline cutoff during initial probe -> never settle!
+        # Stop or deadline cutoff during initial probe -> never settle!
         if execution.aborted_by_stop:
             return _interrupted_result("user_interrupt")
         if execution.aborted_by_deadline:
             return _interrupted_result("time_limit")
 
-        # C4: template errors are invalid immediately - zero retries
+        # Template errors are invalid immediately - zero retries
         if execution.template_error:
             dur = time.monotonic() - t0
             verdict, breaks, reason = decide_verdict(execution, None, self.limits)
@@ -2259,7 +2259,7 @@ class Runner:
             idea_status="suspected" if init_breaks is not None else "",
         )
 
-        # D16 / C4: handle no-reply (connection failure with zero HTTP responses) via retries first
+        # Handle no-reply (connection failure with zero HTTP responses) via retries first
         confirmation: ConfirmationReplay | None = None
         confirmed_without_reset = False
         post_confirm_reset_dur = 0.0
@@ -2355,7 +2355,7 @@ class Runner:
                     attempts=attempts,
                 )
 
-        # D16: confirm immediately BEFORE resetting the service
+        # Confirm immediately BEFORE resetting the service
         if execution.candidate_reproducer is not None and not execution.setup_step_failed:
             confirmation, confirmed_without_reset, post_confirm_reset_dur, cut_off = (
                 _confirm_without_reset(execution.candidate_reproducer, init_breaks)

@@ -43,7 +43,7 @@ def check_limit_break(obs: StepObservation, limits: BreakLimits) -> tuple[str | 
 
 
 def breaks_are_compatible(first: str | None, second: str | None) -> bool:
-    """Return True when two break kinds match under D16 (slow/hang are compatible)."""
+    """Return True when two break kinds match (slow/hang are compatible)."""
     if first is None or second is None:
         return False
     if first == second:
@@ -61,7 +61,7 @@ def decide_verdict(
     if execution.reset_failed:
         return "unclear", None, f"reset command failed: {execution.reset_error}"
 
-    # 1b. Invalid template (never retry, never report as no-reply; C4)
+    # 1b. Invalid template (never retry, never report as no-reply)
     if execution.template_error:
         return "invalid", None, f"invalid template: {execution.template_error}"
 
@@ -78,7 +78,7 @@ def decide_verdict(
         reason = execution.safety_note or "stopped before sending any request (budget/safety limit)"
         return "unclear", None, reason
 
-    # 4 & 5. Limit break checked against confirmation replay (D16, C1)
+    # 4 & 5. Limit break checked against confirmation replay
     breaks, break_reason = check_limit_break(execution.final_step, limits)
     if breaks is not None:
         if replay is not None and replay.attempted:
@@ -118,12 +118,12 @@ def decide_verdict(
     if redirects:
         return "unclear", None, f"unexpected 3xx redirect {redirects} (redirects are disabled)"
 
-    # 8a. Final step returned declared expected_statuses (e.g. 404/410 on read-after-delete; D4 #1)
+    # 8a. Final step returned declared expected_statuses (e.g. 404/410 on read-after-delete)
     if execution.final_step_expected_ok:
         codes = sorted(int(c) for c, n in execution.final_step.status_counts.items() if n > 0)
         return "not_found", None, f"final step returned expected status {codes}"
 
-    # 8b & 8c. Separate 'blocked' (missing fixture / no working baseline) from 'refuted' (D4 #3)
+    # 8b & 8c. Separate 'blocked' (missing fixture / no working baseline) from 'refuted'
     if all_statuses_are_4xx(execution.final_step.status_counts):
         codes = sorted(int(c) for c, n in execution.final_step.status_counts.items() if n > 0)
         first_size_404 = (

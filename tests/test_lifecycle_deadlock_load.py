@@ -1,4 +1,4 @@
-"""Tests for Eval #3 Iteration 2: BL-25, BL-26, BL-28, BL-29, BL-30, RB-2 (ADR 0016)."""
+"""Tests for lifecycle chains, transfer deadlocks, boundaries and load rules."""
 
 from __future__ import annotations
 
@@ -46,10 +46,10 @@ def _start_server(
 
 
 # ---------------------------------------------------------------------------
-# BL-25 follow-up: 2-level nested numeric boundaries & equal field pairs
+# 2-level nested numeric boundaries & equal field pairs
 # ---------------------------------------------------------------------------
 
-def test_bl25_two_level_nested_zero_and_equal_pairs_end_to_end(tmp_path: Path) -> None:
+def test_two_level_nested_zero_and_equal_pairs_end_to_end(tmp_path: Path) -> None:
     body_schema = {
         "type": "object",
         "required": ["from_depot", "to_depot", "items"],
@@ -186,10 +186,10 @@ def test_bl25_two_level_nested_zero_and_equal_pairs_end_to_end(tmp_path: Path) -
 
 
 # ---------------------------------------------------------------------------
-# BL-26: chained state-advancing -> terminal action lifecycle
+# Chained state-advancing -> terminal action lifecycle
 # ---------------------------------------------------------------------------
 
-def test_bl26_chained_in_transit_cancel_caught(tmp_path: Path) -> None:
+def test_chained_in_transit_cancel_caught(tmp_path: Path) -> None:
     schema = {
         "openapi": "3.0.3",
         "info": {"title": "Chained Lifecycle", "version": "1.0.0"},
@@ -317,10 +317,10 @@ def test_bl26_chained_in_transit_cancel_caught(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-28: TransferDeadlockRule on POST-created & GET-listed resource pairs
+# TransferDeadlockRule on POST-created & GET-listed resource pairs
 # ---------------------------------------------------------------------------
 
-def test_bl28_transfer_deadlock_catches_ab_ba_contention(tmp_path: Path) -> None:
+def test_transfer_deadlock_catches_ab_ba_contention(tmp_path: Path) -> None:
     schema = {
         "openapi": "3.0.3",
         "info": {"title": "Transfers", "version": "1.0.0"},
@@ -467,10 +467,10 @@ def test_bl28_transfer_deadlock_catches_ab_ba_contention(tmp_path: Path) -> None
 
 
 # ---------------------------------------------------------------------------
-# BL-29 + BL-30 + RB-2: write-only repeated/soak, maxItems>=50 & nested *_id, AI baselines
+# Write-only repeated/soak, maxItems>=50 & nested *_id, AI baselines
 # ---------------------------------------------------------------------------
 
-def test_bl29_write_only_and_heavier_body() -> None:
+def test_write_only_and_heavier_body() -> None:
     schema = {
         "openapi": "3.0.3",
         "info": {"title": "WriteOnly", "version": "1.0.0"},
@@ -505,7 +505,7 @@ def test_bl29_write_only_and_heavier_body() -> None:
     assert soak[0].endpoint.method == "POST"
 
 
-def test_bl30_clamped_max_items_and_nested_object_ref_ids() -> None:
+def test_clamped_max_items_and_nested_object_ref_ids() -> None:
     schema = {
         "openapi": "3.0.3",
         "info": {"title": "Nested Refs", "version": "1.0.0"},

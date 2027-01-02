@@ -63,7 +63,7 @@ def test_cli_rules_baseline_and_replay_on_fresh_service(tmp_path: Path) -> None:
     assert run_summary["planner"] == "rules"
     assert run_summary["model"] is None
     assert run_summary["stopped_reason"] == "queue_empty"
-    # D7: cheap baseline checks run exempt from --max-hypotheses 6
+    # Cheap baseline checks run exempt from --max-hypotheses 6
     assert len(hyps) >= 6
 
     confirmed = [h for h in hyps if h["verdict"] == "confirmed"]
@@ -227,7 +227,7 @@ def test_rules_plus_ai_with_fake_ai_drops_bad_items_and_finds_stateful_bug(
     assert "invalid_kind" in run_summary["dropped_ai_items"][0]["reason"]
     assert run_summary["prompt"] != ""
 
-    # D14: cheap baseline checks ran BEFORE the AI hypothesis
+    # Cheap baseline checks ran BEFORE the AI hypothesis
     ai_idx = next(i for i, h in enumerate(hyps) if h["id"] == "ai-001")
     assert ai_idx > 0
     assert all(h["source"] in {"rule", "pattern"} for h in hyps[:ai_idx])

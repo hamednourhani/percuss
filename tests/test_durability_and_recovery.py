@@ -1,4 +1,4 @@
-"""Tests for M3, M4, M6, M8, and M9 runtime durability & crash recovery (ADR 0014)."""
+"""Tests for runtime durability and crash recovery."""
 
 from __future__ import annotations
 

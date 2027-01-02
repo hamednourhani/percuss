@@ -118,7 +118,7 @@ def plan_hypotheses(
     ai_client: Any = None,
     cap_results: bool = True,
 ) -> PlanResult:
-    """Produce the ordered, capped list of hypotheses for Stage 1."""
+    """Produce the ordered, capped list of hypotheses."""
     rule_hyps = generate_rule_hypotheses(schema)
     pattern_hyps = generate_pattern_hypotheses(schema, patterns)
     baseline = deduplicate_and_order_baseline(rule_hyps, pattern_hyps)

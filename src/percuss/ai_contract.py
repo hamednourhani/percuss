@@ -250,7 +250,7 @@ def _validate_hypothesis(
     except (TypeError, ValueError) as exc:
         raise ValueError(f"invalid budget values: {exc}") from exc
     clamped = clamp_budget(requested, safety, break_limits)
-    # D4 #4: never allow AI budget.timeout_s below hang_timeout_s (prevents false hangs)
+    # Never allow AI budget.timeout_s below hang_timeout_s (prevents false hangs)
     if clamped.timeout_s < break_limits.hang_timeout_s:
         clamped = Budget(
             max_requests=clamped.max_requests,
@@ -280,7 +280,7 @@ def _probe_dsl_text() -> str:
         "Probe DSL rules:\n"
         "- steps run in order (1..5 steps max); only the LAST step is judged (except mixed/soak below).\n"
         '- kind "mixed": all steps run CONCURRENTLY (>= 2 steps, each with its own repeat/parallel); each step is judged separately.\n'
-        '- kind "workload": unified setup[] -> concurrent steps[] (1+ steps) -> judge each step (ADR 0011).\n'
+        '- kind "workload": unified setup[] -> concurrent steps[] (1+ steps) -> judge each step.\n'
         '- kind "soak": add "duration_s" (max 60); steps rotate for that long with varying {i}; use for sustained mixed load.\n'
         '- optional "setup": list of prerequisite steps run sequentially before steps[] (len(setup)+len(steps) <= 5).\n'
         '- save maps var name -> RFC 6901 JSON Pointer (e.g. "/id"); save_collect collects values from every 2xx response into a list.\n'
@@ -534,7 +534,7 @@ def validate_review_response(
     raw_stop_reason = parsed.get("stop_reason", "")
     stop_reason = raw_stop_reason.strip() if isinstance(raw_stop_reason, str) else ""
 
-    # D14: cheap baseline checks cannot be dropped by AI review
+    # Cheap baseline checks cannot be dropped by AI review
     queued_by_id = {h.id: h for h in unrun_queue}
     dropped_ids: set[str] = set()
     dropped_branches: list[DroppedBranch] = []
@@ -648,7 +648,7 @@ def build_policy_prompt(
     remaining_seconds: float,
     remaining_child_time_s: float,
 ) -> str:
-    """Build batched D21 deepening-policy prompt asking AI to explore, narrow_down, or stop."""
+    """Build batched deepening-policy prompt asking AI to explore, narrow_down, or stop."""
     return (
         f"Contract version: {CONTRACT_VERSION} (phase: policy)\n"
         f"Protocol: {protocol}\n"
@@ -695,7 +695,7 @@ def validate_policy_response(
     safety: SafetyLimits = HARD_LIMITS,
     break_limits: BreakLimits | None = None,
 ) -> tuple[list[dict[str, Any]], list[DroppedAIItem]]:
-    """Validate untrusted D21 policy JSON into normalized decision dicts + invalid drops."""
+    """Validate untrusted policy JSON into normalized decision dicts + invalid drops."""
     limits = break_limits if break_limits is not None else BreakLimits()
     dropped: list[DroppedAIItem] = []
 
