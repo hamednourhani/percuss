@@ -7,11 +7,20 @@ This page gets `percuss` onto your machine and checks that the CLI works.
 | Requirement | Why | Check |
 | --- | --- | --- |
 | Python 3.12+ | Percuss targets Python 3.12+ | `python3 --version` |
-| [uv](https://docs.astral.sh/uv/) (recommended for cloning) | Manages the locked environment cleanly | `uv --version` |
 
-## Install options
+## Install from PyPI
 
-**From a clone (recommended for running the local quick start, tests, and benchmarks):**
+```bash
+pip install percuss
+# or, with uv
+uv tool install percuss
+```
+
+Percuss is in alpha, so things can still change between versions.
+
+## Install from a clone
+
+Use a clone for the quick start, the tests and the benchmarks. It needs [uv](https://docs.astral.sh/uv/).
 
 ```bash
 git clone https://github.com/hamednourhani/percuss.git
@@ -19,20 +28,13 @@ cd percuss
 uv sync
 ```
 
-Either activate `.venv` once per terminal (`source .venv/bin/activate`) or prefix commands with `uv run percuss ...`.
-
-**With pip or uv tool (once released on PyPI):**
-
-```bash
-pip install percuss
-# or
-uv tool install percuss
-```
+Then activate `.venv` (`source .venv/bin/activate`) or prefix commands with `uv run`.
 
 ## Verify the CLI
 
 ```bash
-uv run percuss --help
+percuss --help        # installed from PyPI
+uv run percuss --help # from a clone
 ```
 
 It prints the four top-level subcommands:
@@ -42,4 +44,4 @@ It prints the four top-level subcommands:
 - `export` — export `run.sqlite` to JSONL and CSV (read-only)
 - `report` — rebuild `ledger.jsonl`, `report.md`, and `details.md` from `run.sqlite`
 
-Next: try the [5-minute free quick start](quickstart.md) with zero API keys.
+Next: the [5-minute quick start](quickstart.md) needs a clone and no API key.
