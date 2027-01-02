@@ -5,7 +5,7 @@
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://github.com/hamednourhani/percuss/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/hamednourhani/percuss/blob/main/LICENSE)
 
-**Explore how your service actually behaves under valid stress — latency, scaling limits, bottlenecks, and hidden faults.**
+**Explore how your service actually behaves under valid stress - latency, scaling limits, bottlenecks, and hidden faults.**
 
 `percuss` is a hypothesis-driven service stress & behavior explorer. Through valid interactions and targeted stress probes (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload`), it maps latency curves, error rates, scaling behavior, bottlenecks, and hidden internal faults against a plain-text contract (`LIMITS.md`), confirms suspected breaks *before* resetting state, and writes an honest SQLite-backed report with standalone JSON reproducers.
 
