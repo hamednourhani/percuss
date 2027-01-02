@@ -7,7 +7,7 @@
 
 Under [ADR 0005](0005-resumable-scored-engine.md) (`D6` core), plain code runs one normal preflight request per endpoint before stress probes. Under [ADR 0006](0006-d4-engine-defects.md) (`D4`), endpoints whose baseline fails with `4xx` are marked `blocked` rather than `refuted`.
 
-However, endpoints with undeclared validation rules (for example enum values, future dates, or cross-endpoint existing IDs) still fail plain-code preflight with `400`/`404`/`422` and stay `blocked` — preventing downstream stress probes from ever reaching the endpoint logic.
+However, endpoints with undeclared validation rules (for example enum values, future dates, or cross-endpoint existing IDs) still fail plain-code preflight with `400`/`404`/`422` and stay `blocked` - preventing downstream stress probes from ever reaching the endpoint logic.
 
 ## Decision
 

@@ -1,6 +1,6 @@
 # percuss
 
-> Hypothesis-driven service stress & behavior explorer — uncover latency, scaling limits, bottlenecks, and hidden faults through valid interactions against a `LIMITS.md` contract (`crash`, `hang`, `5xx`, `slow`), with hard safety caps and a replayable SQLite ledger. v1 ships with the HTTP/OpenAPI adapter and local-first defaults (`localhost` / `127.0.0.1`).
+> Hypothesis-driven service stress & behavior explorer - uncover latency, scaling limits, bottlenecks, and hidden faults through valid interactions against a `LIMITS.md` contract (`crash`, `hang`, `5xx`, `slow`), with hard safety caps and a replayable SQLite ledger. v1 ships with the HTTP/OpenAPI adapter and local-first defaults (`localhost` / `127.0.0.1`).
 
 ## Get started
 - [README.md](README.md) - What Percuss does, how it works, safety posture, and links
@@ -22,7 +22,7 @@
 - [docs/architecture/overview.md](docs/architecture/overview.md) - Single-pick engine flow, module isolation, AI/code boundary
 - [docs/architecture/stage-1.md](docs/architecture/stage-1.md) - Stage 1 blueprint and sample service
 - [docs/architecture/stage-2.md](docs/architecture/stage-2.md) - Stage 2 review and drill-down loop (`stage2-v1`)
-- [docs/decisions/README.md](docs/decisions/README.md) - Architecture Decision Records (`0001`–`0020`)
+- [docs/decisions/README.md](docs/decisions/README.md) - Architecture Decision Records (`0001`-`0020`)
 - [docs/roadmap/staged-plan.md](docs/roadmap/staged-plan.md) - Evaluation stages and pass criteria
 - [docs/roadmap/backlog.md](docs/roadmap/backlog.md) - Empirical evaluation history and deferred improvements
 - [docs/history/v1-journey-journal.md](docs/history/v1-journey-journal.md) - Week 1 engineering journal (`7/13` to `13/13` blind recall)

@@ -57,9 +57,9 @@ Each step lands in small, readable commits with passing tests before moving on:
 
 | Step | What we build | Goal | Verified by |
 | --- | --- | --- | --- |
-| **1A — Core Engine** | `pyproject.toml`, `models.py`, `safety.py`, `limits.py`, `template.py`, `judge.py`, `events.py`, `ledger.py`, `runner.py`, `tests/sample_service.py` | Safe, observable, deterministic execution, judging, reset+replay confirmation, and append-only ledger | Unit + integration tests against `sample_service.py` |
-| **1B — Non-AI Baseline** | `patterns.yaml`, `rules.py`, `patterns.py`, `planner.py`, `reporter.py`, `cli.py` | Working `percuss run --planner rules` and `percuss replay` producing `events.jsonl`, `ledger.jsonl`, `report.md`, `reproducers/` | End-to-end CLI test against `sample_service.py`; report rendered solely from `ledger.jsonl` |
-| **1C — AI Planner** | `ai_planner.py`, wire into `planner.py` and `cli.py`, `tests/fake_ai.py` | Single-round OpenAI-compatible AI planning with strict validation, drop logging, prompt/token/cost recording | Tests with `fake_ai.py` covering valid additions/ordering plus malformed JSON, invalid probes, non-relative paths, and oversized budgets |
+| **1A - Core Engine** | `pyproject.toml`, `models.py`, `safety.py`, `limits.py`, `template.py`, `judge.py`, `events.py`, `ledger.py`, `runner.py`, `tests/sample_service.py` | Safe, observable, deterministic execution, judging, reset+replay confirmation, and append-only ledger | Unit + integration tests against `sample_service.py` |
+| **1B - Non-AI Baseline** | `patterns.yaml`, `rules.py`, `patterns.py`, `planner.py`, `reporter.py`, `cli.py` | Working `percuss run --planner rules` and `percuss replay` producing `events.jsonl`, `ledger.jsonl`, `report.md`, `reproducers/` | End-to-end CLI test against `sample_service.py`; report rendered solely from `ledger.jsonl` |
+| **1C - AI Planner** | `ai_planner.py`, wire into `planner.py` and `cli.py`, `tests/fake_ai.py` | Single-round OpenAI-compatible AI planning with strict validation, drop logging, prompt/token/cost recording | Tests with `fake_ai.py` covering valid additions/ordering plus malformed JSON, invalid probes, non-relative paths, and oversized budgets |
 
 ## In-repo sample service (`tests/sample_service.py`)
 

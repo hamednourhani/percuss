@@ -54,5 +54,5 @@ Calibration notes discovered on the first run: `BenchmarkService` sets `request_
 
 ## Revisit when
 
-- `D10` lands and unlocks `ref-array-500`, `BL-10` action sub-routes, or same-resource contention — extend the benchmark with matching bug/twin pairs.
+- `D10` lands and unlocks `ref-array-500`, `BL-10` action sub-routes, or same-resource contention - extend the benchmark with matching bug/twin pairs.
 - Recall saturates near `12/12` on `rules` and we want harder stateful or AI-planning-only pairs.

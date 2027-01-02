@@ -5,7 +5,7 @@
 
 ## Context
 
-Two different `case_id`s can legitimately confirm the same bug — for example, a parent failing with `items = 10,000` and its narrowing child failing with `items = 5,000`, or a rule and pattern both ramping the same array field. Without grouping, `report.md` inflates the headline bug count.
+Two different `case_id`s can legitimately confirm the same bug - for example, a parent failing with `items = 10,000` and its narrowing child failing with `items = 5,000`, or a rule and pattern both ramping the same array field. Without grouping, `report.md` inflates the headline bug count.
 
 At the same time, aggressive subset merging risks hiding **different** problems on the same endpoint (for example, an array-size bug vs. a concurrency bug vs. a boundary-value bug, or ambiguous custom probes).
 

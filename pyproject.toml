@@ -5,7 +5,7 @@ build-backend = "hatchling.build"
 [project]
 name = "percuss"
 version = "0.1.0a2"
-description = "Hypothesis-driven service stress & behavior explorer — uncover latency, scaling limits, bottlenecks, and hidden faults with replayable reproducers."
+description = "Hypothesis-driven service stress & behavior explorer - uncover latency, scaling limits, bottlenecks, and hidden faults with replayable reproducers."
 readme = "README.md"
 license = { text = "MIT" }
 authors = [{ name = "Hamed Nourhani" }]

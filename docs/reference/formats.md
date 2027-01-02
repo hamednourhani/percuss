@@ -289,7 +289,7 @@ Small placeholders that let compact JSON describe large or multi-step HTTP reque
 }
 ```
 
-**`mixed`** — all steps run concurrently (each step has its own `repeat`/`parallel`; at least 2 steps)
+**`mixed`** - all steps run concurrently (each step has its own `repeat`/`parallel`; at least 2 steps)
 ```json
 {
   "kind": "mixed",
@@ -301,7 +301,7 @@ Small placeholders that let compact JSON describe large or multi-step HTTP reque
 }
 ```
 
-**`soak`** — steps rotate for `duration_s` seconds (hard cap in [Judge & Safety](judge-and-safety.md#1-hard-safety-limits-safetypy))
+**`soak`** - steps rotate for `duration_s` seconds (hard cap in [Judge & Safety](judge-and-safety.md#1-hard-safety-limits-safetypy))
 ```json
 {
   "kind": "soak",
@@ -351,22 +351,22 @@ All built-in rules can be toggled on/off under `rules.enabled.<rule-id>` and tun
 
 ### 5 OpenAPI schema rules
 
-1. `unbounded-array` — array field/param (top-level or 1-level nested object) without `maxItems` or with large `maxItems >= 50` -> `ramp` `[10, 100, 1000, 10000]` (clamped `<= maxItems`, [ADR 0016](../decisions/0016-eval3-missed-faults-iteration-2.md))
-2. `unbounded-string` — string field/param without `maxLength` (skips enums, UUIDs, dates) -> `ramp` `[100, 1000, 10000, 100000]`
-3. `unbounded-limit-number` — numeric `limit`/`page_size`/`per_page`/`count`/`size`/`top`/`max`/`offset` without `maximum` -> `ramp` `[10, 100, 1000, 10000]`
-4. `unpaged-list` — `GET` returning a list without paging params -> `sequence` (matching `POST` setup + `GET`, or `single` `GET`)
-5. `concurrent-write` — `POST`/`PUT`/`PATCH`/`DELETE` endpoint -> `burst` (`repeat: 20, parallel: 20`)
+1. `unbounded-array` - array field/param (top-level or 1-level nested object) without `maxItems` or with large `maxItems >= 50` -> `ramp` `[10, 100, 1000, 10000]` (clamped `<= maxItems`, [ADR 0016](../decisions/0016-eval3-missed-faults-iteration-2.md))
+2. `unbounded-string` - string field/param without `maxLength` (skips enums, UUIDs, dates) -> `ramp` `[100, 1000, 10000, 100000]`
+3. `unbounded-limit-number` - numeric `limit`/`page_size`/`per_page`/`count`/`size`/`top`/`max`/`offset` without `maximum` -> `ramp` `[10, 100, 1000, 10000]`
+4. `unpaged-list` - `GET` returning a list without paging params -> `sequence` (matching `POST` setup + `GET`, or `single` `GET`)
+5. `concurrent-write` - `POST`/`PUT`/`PATCH`/`DELETE` endpoint -> `burst` (`repeat: 20, parallel: 20`)
 
 ### 6 starter patterns (`patterns.yaml`)
 
 Each entry has `id`, `title`, `description`, `match`, `probe_kind`, `default_params`, and `claim_template`:
 
-1. `oversized-array-neighbor` *(origin incident)* — valid request with a far longer array (`10 -> 100 -> 1,000 -> 10,000`)
-2. `huge-string-field` — valid request with a very long string (`1,000 -> 10,000 -> 100,000`)
-3. `huge-pagination-limit` — oversized list limit (`100 -> 1,000 -> 10,000 -> 100,000`)
-4. `deep-or-wide-nested-items` — large array of nested objects
-5. `concurrent-duplicate-write` — same mutating request fired in parallel (`20` concurrent)
-6. `grow-then-list` — create many records (`500`), then list them
+1. `oversized-array-neighbor` *(origin incident)* - valid request with a far longer array (`10 -> 100 -> 1,000 -> 10,000`)
+2. `huge-string-field` - valid request with a very long string (`1,000 -> 10,000 -> 100,000`)
+3. `huge-pagination-limit` - oversized list limit (`100 -> 1,000 -> 10,000 -> 100,000`)
+4. `deep-or-wide-nested-items` - large array of nested objects
+5. `concurrent-duplicate-write` - same mutating request fired in parallel (`20` concurrent)
+6. `grow-then-list` - create many records (`500`), then list them
 
 Deduplication key: `(method, path, field_or_param, probe_kind)`.
 
@@ -485,7 +485,7 @@ Validation rules (plain code in `ai_contract.py`):
 
 ## 10. Per-run SQLite (`run.sqlite`), Case IDs, and Dispositions ([ADR 0005](../decisions/0005-resumable-scored-engine.md))
 
-- **Run folder & locking (`D19`, `D23`):** each run owns one folder containing `run.sqlite` (WAL mode, `PRAGMA synchronous=FULL`, single source of truth), `run.lock` (`flock` exclusive single-process lock), `inputs/` (copies of `openapi.json`, `LIMITS.md`, `patterns.yaml`, `percuss.yaml`, and optional `scoring.yaml` — never API keys), `events.jsonl`, `ledger.jsonl`, `report.md`, `details.md`, `reproducers/`, and optional `exports/` (JSONL + CSV from `percuss export`).
+- **Run folder & locking (`D19`, `D23`):** each run owns one folder containing `run.sqlite` (WAL mode, `PRAGMA synchronous=FULL`, single source of truth), `run.lock` (`flock` exclusive single-process lock), `inputs/` (copies of `openapi.json`, `LIMITS.md`, `patterns.yaml`, `percuss.yaml`, and optional `scoring.yaml` - never API keys), `events.jsonl`, `ledger.jsonl`, `report.md`, `details.md`, `reproducers/`, and optional `exports/` (JSONL + CSV from `percuss export`).
 - **Tables in `run.sqlite`:** `run_meta` (including input/version fingerprints and time split), `ideas`, `attempts` (`UNIQUE(case_id, attempt_num)`), `results`, `scores` (full parts & weights history), `ai_traces` (prompt, raw response, finish reason, duration, tokens, rejected items, queues before/after), `policy_decisions`, `preflight_results`, and `dropped_ai_items`.
 - **Additive [ADR 0006](../decisions/0006-d4-engine-defects.md) fields:** `Endpoint.template` (optional OpenAPI template path used for coverage matching via `op_key()`) and `Step.expected_statuses` (optional list of HTTP codes expected as healthy on that step, e.g. `[404, 410]` for read-after-delete).
 - **Content-hashed Case ID (`D17`):** 12-hex SHA-256 prefix over canonical JSON of `{"method", "path", "probe"}` (excluding `claim`, `rationale`, `id`, and `source`). Each attempt is `<case_id>-<attempt_num>`. Settled statuses (`confirmed`, `no_bug_found`, `refuted`, `flaky`, `not_confirmed`) never re-run in the same run.

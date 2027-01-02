@@ -6,7 +6,7 @@
 ## Context
 Blind evaluation #4 (`parcel-iter2-1`, 9 of 13 unique real faults confirmed, 0 false positives) uncovered 4 generic attribution and grouping bugs inside `grouping.py`:
 
-1. **Setup-step endpoint misattribution:** when a `sequence` or `setup[]`-backed probe broke in an early setup step (e.g., `POST /shipments` before `GET /shipments/{id}`), `runner.py` recorded the truncated `reproducer.steps`, but `grouping.py` still read `record["endpoint"]` (the final step) and the full probe's axes — misattributing failures to the wrong endpoint and conflating them with real final-step bugs.
+1. **Setup-step endpoint misattribution:** when a `sequence` or `setup[]`-backed probe broke in an early setup step (e.g., `POST /shipments` before `GET /shipments/{id}`), `runner.py` recorded the truncated `reproducer.steps`, but `grouping.py` still read `record["endpoint"]` (the final step) and the full probe's axes - misattributing failures to the wrong endpoint and conflating them with real final-step bugs.
 2. **Concurrent write-only `mixed`/`workload` axes:** `grouping.py` checked `max(parallel) > 1` instead of `sum(parallel) > 1`, so 2 concurrent `parallel=1` steps (`workload`/`mixed`) missed `concurrency`, and every `mixed` probe received `mixed-rw` even when all steps were writes (`POST` + `POST`).
 3. **`wildcard-search` seed-count split:** `wildcard-search` inherited `stored-volume` from its `repeat > 1` seed step, splitting a bug into two findings when narrowed down to `repeat=1`.
 4. **Standalone `single` peer duplicates:** standalone Round 1 AI `single` probes without `parent_id` fell back to `case:*` even when they stressed the exact same `(operation_template, failure_family, query_keys)` as a confirmed `value:*` finding.

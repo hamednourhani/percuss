@@ -104,7 +104,7 @@ def render_report(ledger_path: str | Path) -> str:
         lines.append("| --- | --- | --- | --- | --- | --- | --- | --- |")
         for h in confirmed:
             repro = h.get("reproducer_path") or ""
-            repro_link = f"[`{repro}`]({repro})" if repro else "—"
+            repro_link = f"[`{repro}`]({repro})" if repro else "-"
             lines.append(
                 f"| `{h['id']}` | {h.get('round', 1)} | `{h['source']}` | {_fmt_endpoint(h)} | `{h.get('breaks')}` | "
                 f"{_table_escape(h['claim'])} | {_table_escape(h['verdict_reason'])} | {repro_link} |"
@@ -115,7 +115,7 @@ def render_report(ledger_path: str | Path) -> str:
             for h in repro_entries:
                 parent_note = f", parent `{h['parent_id']}`" if h.get("parent_id") else ""
                 lines.append(
-                    f"#### `{h['id']}` — {_fmt_endpoint(h)} (`{h.get('breaks')}`, round {h.get('round', 1)}{parent_note})"
+                    f"#### `{h['id']}` - {_fmt_endpoint(h)} (`{h.get('breaks')}`, round {h.get('round', 1)}{parent_note})"
                 )
                 lines.append("")
                 lines.append(f"- **Claim:** {h['claim']}")
@@ -305,7 +305,7 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
         ),
         f"- **AI calls:** {int(meta.get('ai_calls', 0))} (tokens: input={tokens.get('input', 0)}, output={tokens.get('output', 0)}, total={tokens.get('total', 0)})",
         f"- **Stopped reason:** `{stopped_reason}`",
-        f"- **Resumable:** {'yes — `percuss run --resume ' + run_dir_str + '`' if resumable else 'no'}",
+        f"- **Resumable:** {'yes - `percuss run --resume ' + run_dir_str + '`' if resumable else 'no'}",
         f"- **Ideas generated:** {len(dispositions)} ({', '.join(f'{k}={v}' for k, v in sorted(disp_counts.items())) or 'none'})",
         f"- **Confirmed findings:** {len(confirmed_groups)} unique ({len(confirmed)} raw confirmations)" if confirmed else "- **Confirmed findings:** 0",
         "",
@@ -324,7 +324,7 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
             if repro:
                 repro_link = f"[`{repro}`]({repro})" + (f" (+{extra_repros} more)" if extra_repros else "")
             else:
-                repro_link = "—"
+                repro_link = "-"
             conf_note = "without reset" if h.get("confirmed_without_reset") else "after reset"
             member_ids = ", ".join(f"`{m['id']}`" for m in grp.members)
             axes_str = ", ".join(grp.key.stress_axes)
@@ -354,7 +354,7 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
                 conf_note = "confirmed without reset (D16)" if h.get("confirmed_without_reset") else "reproduced after reset"
                 g_tag = group_label_by_id.get(str(h.get("id", "")), "")
                 g_prefix = f"[{g_tag}] " if g_tag else ""
-                rep.append(f"#### {g_prefix}`{h['id']}` — {_fmt_endpoint(h)} (`{h.get('breaks')}`, {conf_note})")
+                rep.append(f"#### {g_prefix}`{h['id']}` - {_fmt_endpoint(h)} (`{h.get('breaks')}`, {conf_note})")
                 rep.append("")
                 rep.append(f"- **Claim:** {h['claim']}")
                 rep.append(f"- **Observed:** {h['verdict_reason']}")
@@ -369,7 +369,7 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
     for pf in preflight:
         ep_stats.setdefault(pf["endpoint"], {"preflight": "ok" if pf["ok"] else f"HTTP {pf['status_code'] or pf['error']}", "tested": 0, "confirmed": 0, "not_run": 0})
     for d in dispositions:
-        st = ep_stats.setdefault(d.endpoint, {"preflight": "—", "tested": 0, "confirmed": 0, "not_run": 0})
+        st = ep_stats.setdefault(d.endpoint, {"preflight": "-", "tested": 0, "confirmed": 0, "not_run": 0})
         if d.status in {"confirmed", "flaky", "not_confirmed", "no_bug_found", "refuted", "unclear"}:
             st["tested"] += 1
         if d.status == "confirmed":
@@ -414,10 +414,10 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
     det.append("| --- | --- | --- | --- | --- | --- | --- | --- | --- | --- |")
     for d in dispositions:
         parts = latest_score_parts.get(d.id) or []
-        parts_str = ", ".join(f"{p['name']}={p['value']}x{p['weight']}" for p in parts) if parts else "—"
-        score_str = f"{d.score:.2f}" if d.score is not None else "—"
+        parts_str = ", ".join(f"{p['name']}={p['value']}x{p['weight']}" for p in parts) if parts else "-"
+        score_str = f"{d.score:.2f}" if d.score is not None else "-"
         det.append(
-            f"| `{d.id}` | `{d.case_id}` | `{d.parent_id or '—'}` | {d.depth} | `{d.source}` | "
+            f"| `{d.id}` | `{d.case_id}` | `{d.parent_id or '-'}` | {d.depth} | `{d.source}` | "
             f"`{d.endpoint}` | `{d.status}` | {score_str} | {_table_escape(parts_str)} | {_table_escape(d.reason)} |"
         )
 
@@ -438,7 +438,7 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
         det.append("No AI calls recorded.")
     else:
         for t in traces:
-            det.append(f"### Round {t['round']} — `{t['phase']}` (`{t.get('model') or 'none'}`)")
+            det.append(f"### Round {t['round']} - `{t['phase']}` (`{t.get('model') or 'none'}`)")
             det.append("")
             det.append(f"- **Finish reason:** `{t.get('finish_reason', '')}`")
             det.append(f"- **Duration:** {float(t.get('duration_s', 0.0)):.2f} s")

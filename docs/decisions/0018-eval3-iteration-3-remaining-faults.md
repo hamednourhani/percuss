@@ -1,4 +1,4 @@
-# 0018: Eval #5 Remaining Faults — Iteration 3 (BL-25, BL-29, BL-30)
+# 0018: Eval #5 Remaining Faults - Iteration 3 (BL-25, BL-29, BL-30)
 
 **Date:** 2027-01-01  
 **Status:** Accepted
@@ -7,7 +7,7 @@
 Blind evaluation #5 (`parcel-iter3-1`, 11 reported, 9 unique real of 13 known, 0 false positives, 0 misattributions) left 4 unfound faults, including 3 concrete rule/runner gaps:
 
 1. **`BL-25` (zero / enum / equal-range boundaries):** `_legal_min_value()` tested `minimum` without explicit `0` when `minimum < 0`, `BoundaryValuesRule` only used `enum[0]` instead of combining non-default enum modes with numeric zeros, and numeric `min_*`/`max_*` / `low_*`/`high_*` equal pairs were not emitted.
-2. **`BL-30` (large valid reference arrays):** `ReferenceArrayRule` tested `50` and `1,050` distinct created IDs, while larger array error thresholds (`2,000`–`10,000`) remained beyond `1,050` and unreachable with fake IDs (`404`/`400`).
+2. **`BL-30` (large valid reference arrays):** `ReferenceArrayRule` tested `50` and `1,050` distinct created IDs, while larger array error thresholds (`2,000`-`10,000`) remained beyond `1,050` and unreachable with fake IDs (`404`/`400`).
 3. **`BL-29` (sustained memory growth & soak `unclear`):** `SustainedLoadRule` sent tiny 1-item payloads, and `_run_soak` marked a soak run that reached its `max_requests` cap (`note == "request budget exhausted"`) as `unclear` instead of `not_found`.
 
 ## Decision

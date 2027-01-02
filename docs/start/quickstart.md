@@ -1,6 +1,6 @@
 # Quick start
 
-Run Percuss against a real local HTTP server in under five minutes — **no API key, no LLM calls, and no Docker required**.
+Run Percuss against a real local HTTP server in under five minutes - **no API key, no LLM calls, and no Docker required**.
 
 This guide uses the bundled in-process sample service (`tests/sample_service.py`), which intentionally slows down and returns `HTTP 500` on large valid arrays while staying strictly on `127.0.0.1`.
 

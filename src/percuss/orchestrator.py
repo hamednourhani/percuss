@@ -819,7 +819,7 @@ class Orchestrator:
                     policy_evaluated.add(c.hypothesis.id)
                 return
 
-            # C3: decoupled from max_rounds — increment round counter purely for trace readability
+            # C3: decoupled from max_rounds - increment round counter purely for trace readability
             next_round = current_round + 1
             queue_before = [h.id for h in waiting]
             ctx = DeepenContext(

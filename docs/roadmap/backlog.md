@@ -3,9 +3,9 @@
 Items intentionally kept out of scope or pending approval. Each item has a concrete trigger for when to pull it into scope.
 
 - **Decided items from PR #4 (`D1..D3, D6-core, D8, D12..D23`)** are locked in [ADR 0005](../decisions/0005-resumable-scored-engine.md).
-- **Former Proposed & Open items (`D4`–`D11`, the 9 open questions, probe upgrades)** are all resolved: see ADRs [0006](../decisions/0006-d4-engine-defects.md)–[0014](../decisions/0014-runtime-durability-and-recovery.md). `D11` is tracked below as `BL-24`.
+- **Former Proposed & Open items (`D4`-`D11`, the 9 open questions, probe upgrades)** are all resolved: see ADRs [0006](../decisions/0006-d4-engine-defects.md)-[0014](../decisions/0014-runtime-durability-and-recovery.md). `D11` is tracked below as `BL-24`.
 
-*(Note: per-hypothesis reset timing telemetry from early stage reviews was promoted into Stage 1 — see [ADR 0001](../decisions/0001-stage-1-foundation.md).)*
+*(Note: per-hypothesis reset timing telemetry from early stage reviews was promoted into Stage 1 - see [ADR 0001](../decisions/0001-stage-1-foundation.md).)*
 
 ## Completed Milestone: 13 / 13 Fault Recall Verified (Eval #8: 100% Recall, 72% Precision)
 
@@ -14,7 +14,7 @@ Owner review of single-pass run `parcel-iter6-1`: **18 reported, 13 / 13 unique 
 | ID | Missed fault (generic) | Likely lost-at stage / next hypothesis | Status / Next action |
 | --- | --- | --- | --- |
 | BL-29 | Resource exhaustion under repeated operations (bounded resource drain on existing resource) | Sub-resource repeated sequential exact calls across enum/category values on one parent resource ([ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md)) | **Verified on Eval #8 (`parcel-iter6-1` `F10`)** |
-| BL-31 | Grouping, setup-step endpoint attribution & refinement duplicate collapsing | Setup attribution + `value:*` match ([ADR 0017](../decisions/0017-setup-attribution-and-grouping-fixes.md)) + outermost confirmed-ancestor lineage & query-superset merging ([ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md)) | **Verified on Eval #8 (`parcel-iter6-1` — duplicates reduced 16 → 5, 72% precision, 0 misattributed)** |
+| BL-31 | Grouping, setup-step endpoint attribution & refinement duplicate collapsing | Setup attribution + `value:*` match ([ADR 0017](../decisions/0017-setup-attribution-and-grouping-fixes.md)) + outermost confirmed-ancestor lineage & query-superset merging ([ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md)) | **Verified on Eval #8 (`parcel-iter6-1` - duplicates reduced 16 → 5, 72% precision, 0 misattributed)** |
 | BL-25 | Lower-boundary & cross-field input combinations | Enum + nested lower-boundary combinations ([ADR 0019](../decisions/0019-eval6-iteration-4-remaining-gaps.md)) | **Verified on Eval #7 (`parcel-iter5-1` `F14`)** |
 | BL-32 | Sustained cumulative load across distinct inputs | Distinct `$text.prefix` & `$seq` repeated/soak writes ([ADR 0019](../decisions/0019-eval6-iteration-4-remaining-gaps.md)) | **Verified on Eval #7 (`parcel-iter5-1` `F7`/`F8`)** |
 | BL-30 | **Error** on an oversized array in a nested resource payload (manifest-style) | Cheap 1-ID `reference-array` `ramp` up to `10,000` ([ADR 0018](../decisions/0018-eval3-iteration-3-remaining-faults.md)) | **Verified on Eval #6 (`parcel-iter4-1` `F10`)** |
@@ -31,7 +31,7 @@ Owner review of single-pass run `parcel-iter6-1`: **18 reported, 13 / 13 unique 
 | BL-3 | Gate against 6-run Schemathesis union + statistical tests | Stage 1 review Item 3 | Tracked as `BL-24` below (`D11`) |
 | BL-4 | High-concurrency `runner` backend (process/async tuning or Go rewrite) | ADR 0001 | Python hits parallelism/latency-measurement limits during `burst` probes or Stage 4 load tests |
 | BL-5 | Non-OpenAI native API adapters (e.g., native Anthropic Messages API) | ADR 0001 | A target model has no usable OpenAI-compatible endpoint |
-| BL-6 | Normal-traffic range learning (push dimensions past observed traffic) | [Staged Plan](staged-plan.md#stage-4-grow-in-one-direction) | Stage 1–3 show blind schema bounds miss realistic production ranges |
+| BL-6 | Normal-traffic range learning (push dimensions past observed traffic) | [Staged Plan](staged-plan.md#stage-4-grow-in-one-direction) | Stage 1-3 show blind schema bounds miss realistic production ranges |
 | BL-15 | Local SQLite **cross-run** store (history & regression tracking across service versions) | [ADR 0003](../decisions/0003-extensibility-seams.md) | Deferred (distinct from `D19` **per-run** `run.sqlite` for state/resume in [ADR 0005](../decisions/0005-resumable-scored-engine.md)) |
 | BL-16 | Local MCP server wrapper over Percuss runner + safety gate + ledger | [ADR 0003](../decisions/0003-extensibility-seams.md) | Exposing Percuss as a tool server to external coding agents (Stage 2 fallback path) |
 | BL-17 | Tier 1 side-channel telemetry collectors (JVM JFR, cgroup CPU/memory, Prometheus) via `Observer` seam | [ADR 0003](../decisions/0003-extensibility-seams.md) | Edge HTTP gaps (BL-8..BL-14) are covered and we want to detect internal resource burning |
@@ -40,7 +40,7 @@ Owner review of single-pass run `parcel-iter6-1`: **18 reported, 13 / 13 unique 
 ## Coverage Gaps (Blind Evaluation)
 
 > **Status updated after Blind Evaluation #2 review and architecture discussion.**
-> - `BL-14` is **re-opened**: Eval #2 closed it using a coverage metric that compared filled paths (`/x/123/y`) against templates (`/x/{id}/y`) — Defect #6 in `D4`.
+> - `BL-14` is **re-opened**: Eval #2 closed it using a coverage metric that compared filled paths (`/x/123/y`) against templates (`/x/{id}/y`) - Defect #6 in `D4`.
 > - `BL-7..BL-13`, `BL-19`, `BL-20`, `BL-22` now include their **8-stage lost-at classification** from the Eval #2 review (§7.1).
 > - The probe upgrades for these gaps are implemented in [ADR 0012](../decisions/0012-bl19-wildcard-search-and-rule-config.md) and [ADR 0013](../decisions/0013-coverage-probe-upgrades-and-m1.md).
 
@@ -59,7 +59,7 @@ Recorded generically with no target-service details:
 | Eval #7 (post-[ADR 0019](../decisions/0019-eval6-iteration-4-remaining-gaps.md), run `parcel-iter5-1` resumed) | 28 | 12 / 28 verified true positives (12 unique of 13 known) | 43% (100% on unique) | 12 / 28 (43%) | 0 | 16 |
 | Eval #8 (post-[ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md), run `parcel-iter6-1`) | 18 | 13 / 18 verified true positives (13 / 13 unique, 100% recall) | 72% (100% on unique) | 13 / 18 (72%) | 0 | 5 |
 
-*(Note: per Eval #2 review §5, Eval #2's 4/7 measures uniqueness rather than correctness — all 7 reported findings were real.)*
+*(Note: per Eval #2 review §5, Eval #2's 4/7 measures uniqueness rather than correctness - all 7 reported findings were real.)*
 
 | ID | Gap Area | Lost-at Stage | Status | What to add |
 | --- | --- | --- | --- | --- |
@@ -89,13 +89,13 @@ Optional minor cleanup items moved from the former open-decisions list (origin: 
 
 | ID | Summary | Origin | Status / Pull into scope when... |
 | --- | --- | --- | --- |
-| `M2` | Persist monotonic run counter file + unique run UUID so deleting folders cannot reuse numbers | PR #4 review | Deferred — pull in if deleted run folders cause run-number reuse issues |
-| `M5` | Remove or formally adopt AI `chance_hint` (currently accepted if AI sends it despite `D15`) | PR #4 review | Deferred — pull in when evaluating AI-guided scoring vs. plain-code scoring |
-| `M7` | Persist scores for all waiting ideas (or on change), not only the picked idea | PR #4 review | Deferred — pull in when auditing why unpicked ideas stayed queued |
-| `L1` | Further decompose `Orchestrator.run` into smaller helper steps | PR #4 review | Deferred — pull in during next orchestrator refactor |
-| `L2` | Remove or archive unused legacy helpers (`compute_round_batches`, `build_review_prompt`, `validate_review_response`, `plan_hypotheses`, `write_report`) | PR #4 review | Deferred — pull in during code cleanup pass |
-| `L5` | Export `run_meta` & `dropped_ai_items` in `percuss export`; hide `? ?` endpoint rows for invalid AI items in `report.md` | PR #4 review | Deferred — pull in if `percuss export` consumers or `report.md` review hit noise |
-| `L6` | Skip duplicate initial reset right after a successful `post_confirm` reset | PR #4 review | Deferred — pull in if `--reset` overhead becomes measurable |
+| `M2` | Persist monotonic run counter file + unique run UUID so deleting folders cannot reuse numbers | PR #4 review | Deferred - pull in if deleted run folders cause run-number reuse issues |
+| `M5` | Remove or formally adopt AI `chance_hint` (currently accepted if AI sends it despite `D15`) | PR #4 review | Deferred - pull in when evaluating AI-guided scoring vs. plain-code scoring |
+| `M7` | Persist scores for all waiting ideas (or on change), not only the picked idea | PR #4 review | Deferred - pull in when auditing why unpicked ideas stayed queued |
+| `L1` | Further decompose `Orchestrator.run` into smaller helper steps | PR #4 review | Deferred - pull in during next orchestrator refactor |
+| `L2` | Remove or archive unused legacy helpers (`compute_round_batches`, `build_review_prompt`, `validate_review_response`, `plan_hypotheses`, `write_report`) | PR #4 review | Deferred - pull in during code cleanup pass |
+| `L5` | Export `run_meta` & `dropped_ai_items` in `percuss export`; hide `? ?` endpoint rows for invalid AI items in `report.md` | PR #4 review | Deferred - pull in if `percuss export` consumers or `report.md` review hit noise |
+| `L6` | Skip duplicate initial reset right after a successful `post_confirm` reset | PR #4 review | Deferred - pull in if `--reset` overhead becomes measurable |
 
 ## Open Issues From Runs
 

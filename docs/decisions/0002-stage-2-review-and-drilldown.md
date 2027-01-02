@@ -17,9 +17,9 @@ Stage 2 adds a bounded **Plan → Run → Review** loop while keeping the core e
 ## Decision
 
 1. **Three isolated new modules (no hardcoded round logic):**
-   - `signals.py` — pure extractor converting executed results into structured signals (per-size latency curves, growth ratios, setup failures, endpoint coverage, confirmed endpoints, truncated response snippets).
-   - `ai_contract.py` — owns the versioned prompt and strict JSON input/output schemas + validation for both `plan` (Round 1) and `review` (Round 2..N).
-   - `orchestrator.py` — generic multi-round loop (`1..max_rounds`) coordinating planning, batch execution, ledger recording, signal extraction, review, and early stop under one global deadline and hypothesis budget.
+   - `signals.py` - pure extractor converting executed results into structured signals (per-size latency curves, growth ratios, setup failures, endpoint coverage, confirmed endpoints, truncated response snippets).
+   - `ai_contract.py` - owns the versioned prompt and strict JSON input/output schemas + validation for both `plan` (Round 1) and `review` (Round 2..N).
+   - `orchestrator.py` - generic multi-round loop (`1..max_rounds`) coordinating planning, batch execution, ledger recording, signal extraction, review, and early stop under one global deadline and hypothesis budget.
    - Core Stage 1 modules (`runner.py`, `judge.py`, `safety.py`, `template.py`, `rules.py`, `patterns.py`, `ledger.py`, `reporter.py`) remain decoupled; only small additive telemetry fields are added (`round`, `rationale`, per-size `curve`, and truncated `untrusted_response_snippet`).
 
 2. **Versioned two-way AI review contract (`stage2-v1`):**
@@ -33,7 +33,7 @@ Stage 2 adds a bounded **Plan → Run → Review** loop while keeping the core e
    - Passing `--max-rounds 1` preserves exact Stage 1 single-round behavior so `rules` vs. `1-round AI` vs. `3-round AI` stay directly comparable.
 
 4. **Untrusted response snippet safety boundary:**
-   - Response snippets captured from `4xx`/`5xx` bodies are truncated to `<= 200` characters, control characters stripped, and wrapped explicitly as untrusted target output inside the prompt (`untrusted_response_snippet`) — never treated as instructions.
+   - Response snippets captured from `4xx`/`5xx` bodies are truncated to `<= 200` characters, control characters stripped, and wrapped explicitly as untrusted target output inside the prompt (`untrusted_response_snippet`) - never treated as instructions.
    - `parent_id` on review-proposed child hypotheses must be `""` or an already-executed hypothesis ID; invalid proposals or duplicates are dropped into `dropped_ai_items`.
 
 5. **Blind development discipline continues:**

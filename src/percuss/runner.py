@@ -2208,7 +2208,7 @@ class Runner:
         if execution.aborted_by_deadline:
             return _interrupted_result("time_limit")
 
-        # C4: template errors are invalid immediately — zero retries
+        # C4: template errors are invalid immediately - zero retries
         if execution.template_error:
             dur = time.monotonic() - t0
             verdict, breaks, reason = decide_verdict(execution, None, self.limits)

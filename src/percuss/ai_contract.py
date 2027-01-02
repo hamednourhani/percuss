@@ -331,7 +331,7 @@ def build_planner_prompt(
         f"Contract version: {CONTRACT_VERSION} (phase: plan)\n"
         "Analyze this compact endpoint index, failure limits, pattern catalog summary, and baseline coverage.\n"
         "Your job:\n"
-        "1. Add new hypotheses that rules/patterns miss — especially ones needing stored data, "
+        "1. Add new hypotheses that rules/patterns miss - especially ones needing stored data, "
         "multi-step sequences, specific ordering, cross-field combos, or concurrent requests.\n"
         "2. Do NOT copy existing hypotheses into 'hypotheses'; reference their existing IDs in 'order' and only add genuinely new hypotheses.\n"
         "3. Order ALL hypotheses (existing IDs + your new ones) from most likely to break the service first.\n"

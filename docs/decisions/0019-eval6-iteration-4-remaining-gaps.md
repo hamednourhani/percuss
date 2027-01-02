@@ -1,4 +1,4 @@
-# 0019: Eval #6 Remaining Coverage Gaps — Iteration 4 (BL-25, BL-29, BL-32)
+# 0019: Eval #6 Remaining Coverage Gaps - Iteration 4 (BL-25, BL-29, BL-32)
 
 **Date:** 2027-01-01  
 **Status:** Accepted
@@ -7,7 +7,7 @@
 Blind evaluation #6 (`parcel-iter4-1`, 12 reported, 10 unique real of 13 known, 0 false positives, 2 duplicates) verified `BL-30` (`F10`), leaving 3 general coverage gaps:
 
 1. **Lower-boundary & cross-field combinations (`BL-25`):** `BoundaryValuesRule` emitted prefix-only equal pairs (missing exact names like `from`/`to` and suffix pairs like `window_start`/`window_end`, as well as `GET` query pairs), skipped `exclusiveMinimum` lower bounds, only picked `_legal_min_value` in nested collectors, capped enum variants across an entire endpoint instead of per field, and did not combine enum variants with nested lower-boundary groups.
-2. **Resource exhaustion under repeated operations (`BL-29`):** `_pad_body` could pick foreign-key string fields like `depot_id` (causing `404`), soak/repeated defaults (`duration_s: 15.0`, `payload_string_length: 2000`, `post_repeat: 100`) were too light for slower write endpoints, and `_run_soak` judged only cumulative latency across all slices—hiding late-slice degradation.
+2. **Resource exhaustion under repeated operations (`BL-29`):** `_pad_body` could pick foreign-key string fields like `depot_id` (causing `404`), soak/repeated defaults (`duration_s: 15.0`, `payload_string_length: 2000`, `post_repeat: 100`) were too light for slower write endpoints, and `_run_soak` judged only cumulative latency across all slices-hiding late-slice degradation.
 3. **Sustained cumulative load across distinct inputs (`BL-32`):** `SustainedLoadRule` and `RepeatedOperationsRule` repeated static payloads on endpoints lacking literal `name`/`title`/`key`/`code`/`email` fields instead of varying free-text, `$text` prefixes, or numeric `$seq` fields per send `{i}`.
 
 ## Decision
