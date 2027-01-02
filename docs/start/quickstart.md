@@ -1,92 +1,144 @@
 # Quick start
 
-Run Percuss against a real local HTTP server in under five minutes - **no API key, no LLM calls, and no Docker required**.
+Run Percuss against a small local service in under five minutes. No API key, no AI and no Docker. You need Python 3.12+ and `curl`.
 
-This guide uses the bundled in-process sample service (`tests/sample_service.py`), which intentionally slows down and returns `HTTP 500` on large valid arrays while staying strictly on `127.0.0.1`.
-
-**Before you start:** [install percuss from a clone](install.md).
-
-## 1. Run a non-AI baseline scan (`--planner rules`)
-
-From the repository root, run this snippet in one terminal. It starts `SampleService` with a deliberate bottleneck (`>= 100` items turns slow, `>= 500` items returns `500`), runs `percuss run --planner rules`, and saves all outputs under `runs/quickstart`:
+## 1. Install
 
 ```bash
-uv run python - <<'EOF'
-import json, subprocess, sys
-from pathlib import Path
-from tests.sample_service import SAMPLE_LIMITS_MD, SAMPLE_OPENAPI, SampleService
-
-work = Path("runs/quickstart-inputs")
-work.mkdir(parents=True, exist_ok=True)
-(work / "openapi.json").write_text(json.dumps(SAMPLE_OPENAPI), encoding="utf-8")
-(work / "LIMITS.md").write_text(SAMPLE_LIMITS_MD, encoding="utf-8")
-
-with SampleService(slow_array_threshold=100, error_array_threshold=500, slow_sleep_s=0.16) as svc:
-    subprocess.run(
-        [
-            sys.executable, "-m", "percuss.cli", "run",
-            "--schema", str(work / "openapi.json"),
-            "--limits", str(work / "LIMITS.md"),
-            "--url", svc.base_url,
-            "--reset", svc.reset_cmd,
-            "--planner", "rules",
-            "--max-hypotheses", "6",
-            "--out", "runs/quickstart",
-        ],
-        check=True,
-    )
-EOF
+mkdir percuss-demo && cd percuss-demo
+python3 -m venv .venv && source .venv/bin/activate
+pip install percuss
 ```
 
-You will see live preflight checks followed by each baseline rule/pattern executing, confirming suspected failures immediately *without* resetting first (`D16`), and writing `runs/quickstart/`.
+## 2. Create a service to test
 
-## 2. Read the generated report
+This service has a deliberate weak point: `POST /items` gets slow from 100 items and returns `500` from 500 items.
 
-Open `runs/quickstart/report.md`:
+Save it as `demo_service.py`:
 
-```bash
-sed -n '1,40p' runs/quickstart/report.md
+```python
+import json
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+
+class Handler(BaseHTTPRequestHandler):
+    def reply(self, status, body):
+        data = json.dumps(body).encode()
+        self.send_response(status)
+        self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(data)))
+        self.end_headers()
+        self.wfile.write(data)
+
+    def do_POST(self):
+        raw = self.rfile.read(int(self.headers.get("Content-Length") or 0))
+        if self.path == "/reset":
+            return self.reply(200, {"ok": True})
+        if self.path != "/items":
+            return self.reply(404, {"error": "not found"})
+        try:
+            items = json.loads(raw)["items"]
+        except (ValueError, KeyError, TypeError):
+            return self.reply(422, {"error": "items is required"})
+        if len(items) >= 500:
+            return self.reply(500, {"error": "boom"})
+        if len(items) >= 100:
+            time.sleep(0.16)
+        return self.reply(200, {"count": len(items)})
+
+    def log_message(self, *args):
+        pass
+
+
+class Server(ThreadingHTTPServer):
+    request_queue_size = 128  # the default of 5 drops parallel requests
+
+
+print("Listening on http://127.0.0.1:8000")
+Server(("127.0.0.1", 8000), Handler).serve_forever()
 ```
 
-Inside you will see:
-- **Run Summary** (`requests_sent`, `endpoint_coverage`, `stopped_reason`, idea verdict counts)
-- **Confirmed Failures (`F1`, ...)** grouped strictly by `(operation_template, failure_family, stress_axes)`
-- Links to standalone `runs/quickstart/reproducers/*.json` files and full audit details in `runs/quickstart/details.md`
+Save the schema as `openapi.json`:
 
-Every generated event is also streamed line-by-line to `runs/quickstart/events.jsonl`, and all state/scores live in `runs/quickstart/run.sqlite` (inspectable via `uv run percuss export runs/quickstart`).
-
-## 3. Replay a confirmed reproducer
-
-Take any confirmed reproducer from `runs/quickstart/reproducers/` and replay it standalone against a fresh service:
-
-```bash
-uv run python - <<'EOF'
-import subprocess, sys
-from pathlib import Path
-from tests.sample_service import SampleService
-
-repro = sorted(Path("runs/quickstart/reproducers").glob("*.json"))[0]
-print("Replaying:", repro)
-with SampleService(slow_array_threshold=100, error_array_threshold=500, slow_sleep_s=0.16) as fresh:
-    subprocess.run(
-        [
-            sys.executable, "-m", "percuss.cli", "replay",
-            "--url", fresh.base_url,
-            "--limits", "runs/quickstart-inputs/LIMITS.md",
-            "--reproducer", str(repro),
-        ],
-        check=True,
-    )
-EOF
+```json
+{
+  "openapi": "3.0.3",
+  "info": { "title": "Demo", "version": "1.0.0" },
+  "paths": {
+    "/items": {
+      "post": {
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "required": ["items"],
+                "properties": { "items": { "type": "array", "items": { "type": "string" } } }
+              }
+            }
+          }
+        },
+        "responses": { "200": { "description": "OK" } }
+      }
+    }
+  }
+}
 ```
 
-## 4. Clean up (optional)
+Save what counts as broken as `LIMITS.md`. The limits are tight so that the demo is quick:
+
+```markdown
+# Limits
+
+- crash: connection refused or reset
+- hang: request timeout 1.5 s
+- error: any HTTP 5xx
+- slow: median of 5 sends over 0.12 s
+```
+
+Start the service in a second terminal and leave it running:
 
 ```bash
-rm -rf runs/quickstart runs/quickstart-inputs
+cd percuss-demo
+python3 demo_service.py
+```
+
+## 3. Run Percuss
+
+Back in the first terminal:
+
+```bash
+percuss run \
+  --schema openapi.json \
+  --limits LIMITS.md \
+  --url http://127.0.0.1:8000 \
+  --reset "curl -fsS -X POST http://127.0.0.1:8000/reset" \
+  --planner rules \
+  --out runs/quickstart
+```
+
+Progress is printed as it happens. A suspected failure is confirmed at once, before the service is reset.
+
+## 4. Read the report
+
+```bash
+cat runs/quickstart/report.md
+```
+
+It shows a run summary, the confirmed findings grouped as `F1`, `F2` and so on, and the JSON that reproduces each one. `details.md` has the full audit, `events.jsonl` the live events, and `run.sqlite` the complete state, which `percuss export runs/quickstart` writes to JSONL and CSV.
+
+## 5. Replay a finding
+
+```bash
+percuss replay \
+  --url http://127.0.0.1:8000 \
+  --limits LIMITS.md \
+  --reproducer "$(ls runs/quickstart/reproducers/*.json | head -1)"
 ```
 
 ## Next steps
 
-- Run against your own local API with DeepSeek, Gemini, or OpenRouter: [Run Stage 1](../how-to/run-stage-1.md)
-- Learn every CLI flag and output file: [CLI Reference](../reference/cli.md) · [Formats & Schemas](../reference/formats.md)
+- [Run Percuss](../how-to/run.md) against your own API, with or without an AI model.
+- [CLI reference](../reference/cli.md) and [formats](../reference/formats.md).

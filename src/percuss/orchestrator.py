@@ -1,4 +1,4 @@
-"""ADR 0005 single-pick orchestrator: preflight, cheap-first D7 sweep, scored loop, policy & resume."""
+"""Single-pick orchestrator: preflight, cheap-first sweep, scored loop, policy & resume."""
 
 from __future__ import annotations
 
@@ -112,7 +112,7 @@ def _merge_cost(current: float | None, added: float | None) -> float | None:
 
 
 def _is_cheap_baseline(hyp: Hypothesis, *, max_planned_requests: int = 250) -> bool:
-    """Cheap baseline checks are protected and exempt from the planning cap (D7/D14)."""
+    """Cheap baseline checks are protected and exempt from the planning cap."""
     if hyp.probe.kind == "soak":
         return False
     total_planned = sum(max(1, s.repeat) for s in (*hyp.probe.setup, *hyp.probe.steps))
@@ -146,7 +146,7 @@ def _is_policy_candidate(res: HypothesisResult, slow_threshold_s: float) -> bool
 
 
 def _reconstruct_result(rec: dict[str, Any], hyp_dict: dict[str, Any] | None = None) -> HypothesisResult:
-    """Rebuild a ``HypothesisResult`` from a saved SQLite ledger record (H2)."""
+    """Rebuild a ``HypothesisResult`` from a saved SQLite ledger record."""
     if hyp_dict:
         hyp = Hypothesis.from_dict(hyp_dict)
     else:
@@ -211,7 +211,7 @@ def _reconstruct_result(rec: dict[str, Any], hyp_dict: dict[str, Any] | None = N
 
 
 def _preflight_failure_hyp(rec: PreflightRecord) -> Hypothesis | None:
-    """Turn a 5xx or no-reply preflight failure into a waiting idea so D16 confirms it (H4)."""
+    """Turn a 5xx or no-reply preflight failure into a waiting idea so it gets confirmed."""
     is_5xx = rec.status_code is not None and 500 <= rec.status_code <= 599
     is_no_reply = rec.status_code is None and bool(rec.error)
     if not (is_5xx or is_no_reply):
@@ -237,7 +237,7 @@ def _preflight_failure_hyp(rec: PreflightRecord) -> Hypothesis | None:
 
 
 class Orchestrator:
-    """Runs Preflight -> Protected Cheap Sweep (D7) -> AI Plan (H7) -> Scored Loop -> Policy (D21)."""
+    """Runs Preflight -> Protected Cheap Sweep -> AI Plan -> Scored Loop -> Policy."""
 
     def __init__(
         self,
@@ -323,7 +323,7 @@ class Orchestrator:
         policy_evaluated: set[str] = set()
         ai_stopped = False
 
-        # Separate per-part counters from whole-run totals (H2)
+        # Separate per-part counters from whole-run totals
         non_cheap_in_part = 0
         ai_calls_in_part = 0
         child_s_in_part = 0.0
@@ -346,7 +346,7 @@ class Orchestrator:
                 store.upsert_idea(hyp, status="waiting")
 
         def _persist_progress(stopped: str | None = None, resumable: bool | None = None) -> None:
-            """Persist run-wide totals & usage immediately after every test or AI call (H2)."""
+            """Persist run-wide totals & usage immediately after every test or AI call."""
             if store is not None:
                 totals = store.compute_totals_from_results(len(universe))
                 result.verdict_counts = totals["verdict_counts"]
@@ -381,7 +381,7 @@ class Orchestrator:
             return stop_event is not None and stop_event.is_set()
 
         # ------------------------------------------------------------------
-        # Step 1: Recover saved state (H2) & run any unfinished setup phases (C2)
+        # Step 1: Recover saved state & run any unfinished setup phases
         # ------------------------------------------------------------------
         phases = (
             store.get_phases()
@@ -429,7 +429,7 @@ class Orchestrator:
                     if st != "waiting":
                         store.update_idea_status(hyp.id, "waiting", reason="resumed")
                 elif st == "unclear" and max_unclear_retries > 0:
-                    # M4: retry unclear ideas on --resume only while attempts < max_unclear_retries
+                    # Retry unclear ideas on --resume only while attempts < max_unclear_retries
                     prior_attempts = store.next_attempt_num(idea_row["case_id"]) - 1
                     if prior_attempts < max_unclear_retries:
                         hyp = Hypothesis.from_dict(idea_row["hypothesis"])
@@ -447,7 +447,7 @@ class Orchestrator:
                         children_spawned.get(idea_row["parent_id"], 0) + 1
                     )
 
-            # H2: rebuild executed & scoring_state from all prior saved results (excluding re-queued unclear)
+            # Rebuild executed & scoring_state from all prior saved results (excluding re-queued unclear)
             for res_rec in store.get_results():
                 rid = str(res_rec["id"])
                 if rid in requeued_unclear_ids:
@@ -475,7 +475,7 @@ class Orchestrator:
                 phases=phases,
             )
 
-        # C2: run preflight if not completed yet
+        # Run preflight if not completed yet
         if not phases["preflight_done"] and time.monotonic() < deadline and not _stopped_now():
             pf_t0 = time.monotonic()
             pf_records = runner.run_preflight(schema)
@@ -492,7 +492,7 @@ class Orchestrator:
                 if pf_hyp is not None and pf_hyp.id not in {h.id for h in waiting}:
                     _add_waiting(pf_hyp)
             scoring_state.preflight = preflight_map
-            # D6 / ADR 0008: one batch AI fixture repair call for 4xx-failed preflights
+            # One batch AI fixture repair call for 4xx-failed preflights
             failed_pf = select_repairable_preflights(preflight_map)
             if (
                 fixture_repair_enabled
@@ -609,7 +609,7 @@ class Orchestrator:
             phases["preflight_done"] = True
             _persist_progress()
 
-        # C2: generate & atomically persist baseline ideas if not completed yet
+        # Generate & atomically persist baseline ideas if not completed yet
         tagged_baseline: list[Hypothesis] = []
         if not phases["baseline_done"]:
             rule_hyps = generate_rule_hypotheses(
@@ -662,7 +662,7 @@ class Orchestrator:
         )
 
         # ------------------------------------------------------------------
-        # Helpers: deferred Round 1 AI Plan (H7) & Policy Checkpoint (C3/D21)
+        # Helpers: deferred Round 1 AI Plan & Policy Checkpoint
         # ------------------------------------------------------------------
         def _maybe_run_ai_plan() -> None:
             nonlocal ai_calls_in_part
@@ -819,7 +819,7 @@ class Orchestrator:
                     policy_evaluated.add(c.hypothesis.id)
                 return
 
-            # C3: decoupled from max_rounds - increment round counter purely for trace readability
+            # Decoupled from max_rounds - increment round counter purely for trace readability
             next_round = current_round + 1
             queue_before = [h.id for h in waiting]
             ctx = DeepenContext(
@@ -968,11 +968,11 @@ class Orchestrator:
 
             cheap_waiting = [h for h in waiting if h.is_cheap]
             if cheap_waiting:
-                # D7 / D14 / H7: cheap checks run FIRST and do NOT count toward max_hypotheses!
+                # Cheap checks run FIRST and do NOT count toward max_hypotheses!
                 chosen = cheap_waiting[0]
                 chosen_breakdown: ScoreBreakdown | None = None
             else:
-                # H7: run Round 1 AI plan + batched policy checkpoint once cheap sweep completes
+                # Run Round 1 AI plan + batched policy checkpoint once cheap sweep completes
                 if not ran_post_sweep_checkpoints:
                     ran_post_sweep_checkpoints = True
                     _maybe_run_ai_plan()
@@ -1003,7 +1003,7 @@ class Orchestrator:
                         name: ext(result.executed)
                         for name, ext in self.extra_signal_extractors.items()
                     }
-                # M8: enforce child_time_budget right before running a picked child (keep remainder waiting)
+                # Enforce child_time_budget right before running a picked child (keep remainder waiting)
                 pick_pool = waiting
                 if child_time_budget_part > 0 and child_s_in_part >= child_time_budget_part:
                     non_children = [h for h in pick_pool if h.depth == 0]
@@ -1012,7 +1012,7 @@ class Orchestrator:
                         resumable = True
                         break
                     pick_pool = non_children
-                # BL-13: when remaining time enters the configured heavy reserve, prioritize soak probes
+                # When remaining time enters the configured heavy reserve, prioritize soak probes
                 heavy_waiting = [h for h in pick_pool if h.probe.kind == "soak"]
                 reserve_s = part_time_budget * max(0.0, float(heavy_time_reserve_fraction))
                 if reserve_s > 0 and heavy_waiting and (deadline - time.monotonic()) <= reserve_s:
@@ -1026,7 +1026,7 @@ class Orchestrator:
             waiting = [h for h in waiting if h.id != chosen.id]
             case_id = chosen.case_id or compute_case_id(chosen.endpoint, chosen.probe)
 
-            # D17: settled-case duplicate guard
+            # Settled-case duplicate guard
             if store is not None:
                 settled = store.find_settled_case(case_id)
                 if settled is not None:
@@ -1079,7 +1079,7 @@ class Orchestrator:
                 baseline_ok=(pf_rec.ok if pf_rec is not None else None),
             )
 
-            # C1 / H1: if cut off before completing, keep 'running' with NO verdict
+            # If cut off before completing, keep 'running' with NO verdict
             if res.interrupted_reason:
                 if store is not None:
                     store.update_idea_status(
@@ -1090,7 +1090,7 @@ class Orchestrator:
                 resumable = True
                 break
 
-            # H1: test finished cleanly -> ALWAYS save result & disposition FIRST
+            # Test finished cleanly -> ALWAYS save result & disposition FIRST
             if res.verdict == "confirmed" and res.reproducer is not None:
                 repro_path = ledger.write_reproducer(chosen.id, res.reproducer)
                 res = replace(res, reproducer_path=repro_path)
@@ -1118,10 +1118,10 @@ class Orchestrator:
                 non_cheap_in_part += 1
                 non_cheap_since_policy += 1
 
-            # H2: persist totals after every finished test
+            # Persist totals after every finished test
             _persist_progress()
 
-            # H1: now honor any stop signal that arrived during the just-saved test
+            # Now honor any stop signal that arrived during the just-saved test
             if _stopped_now():
                 stopped_reason = "user_interrupt"
                 resumable = bool(waiting)

@@ -1,4 +1,4 @@
-"""Tests for BL-19 wildcard-search rule and YAML rules.enabled / rules.settings (ADR 0012)."""
+"""Tests for the wildcard-search rule and rules.enabled / rules.settings."""
 
 from __future__ import annotations
 

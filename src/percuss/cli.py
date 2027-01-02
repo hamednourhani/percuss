@@ -60,10 +60,10 @@ def _build_parser() -> argparse.ArgumentParser:
     run_p.add_argument("--max-seconds", type=float, default=None, help="Wall-clock budget for this part (default: runner.max_seconds)")
     run_p.add_argument("--max-rounds", type=int, default=None, help="Max rounds (1..3; default 1 for rules, planning.max_rounds for rules+ai)")
     run_p.add_argument("--round-size", type=int, default=None, help="Ideas between policy checkpoints")
-    run_p.add_argument("--max-depth", type=int, default=None, help="Max branching depth (D14; default: deepening.max_depth)")
-    run_p.add_argument("--max-children", type=int, default=None, help="Max children per idea (D14; default: deepening.max_children_per_idea)")
-    run_p.add_argument("--max-ai-calls", type=int, default=None, help="Max AI calls per run part (D20; default: ai.max_calls_per_part)")
-    run_p.add_argument("--max-unclear-retries", type=int, default=None, help="Max retries for unclear/no-reply results (D16; default: runner.max_unclear_retries)")
+    run_p.add_argument("--max-depth", type=int, default=None, help="Max branching depth (default: deepening.max_depth)")
+    run_p.add_argument("--max-children", type=int, default=None, help="Max children per idea (default: deepening.max_children_per_idea)")
+    run_p.add_argument("--max-ai-calls", type=int, default=None, help="Max AI calls per run part (default: ai.max_calls_per_part)")
+    run_p.add_argument("--max-unclear-retries", type=int, default=None, help="Max retries for unclear/no-reply results (default: runner.max_unclear_retries)")
     run_p.add_argument("--api-base-url", default=os.environ.get("PERCUSS_API_BASE_URL"))
     run_p.add_argument("--api-key-env", default=os.environ.get("PERCUSS_API_KEY_ENV"))
     run_p.add_argument("--model", default=os.environ.get("PERCUSS_MODEL"))
@@ -77,7 +77,7 @@ def _build_parser() -> argparse.ArgumentParser:
     exp_p.add_argument("run_dir", help="Saved run directory containing run.sqlite")
     exp_p.add_argument("--out", default=None, help="Optional export output directory (default: <run_dir>/exports)")
 
-    rpt_p = sub.add_parser("report", help="Rebuild ledger.jsonl, report.md, and details.md from run.sqlite (M3)")
+    rpt_p = sub.add_parser("report", help="Rebuild ledger.jsonl, report.md, and details.md from run.sqlite")
     rpt_p.add_argument("run_dir", help="Saved run directory containing run.sqlite")
     return parser
 
@@ -133,7 +133,7 @@ def execute_run(
     stderr_stream: Any = None,
     stop_event: threading.Event | None = None,
 ) -> int:
-    """Execute ``percuss run`` (fresh or standalone ``--resume``; H3)."""
+    """Execute ``percuss run`` (fresh or standalone ``--resume``)."""
     t_start = time.monotonic()
     cfg_arg = getattr(args, "config", None)
     base_cfg = load_config(cfg_arg)
@@ -193,7 +193,7 @@ def execute_run(
                 prior_duration = float(meta.get("duration_s", 0.0))
                 parts_completed = int(meta.get("parts_completed", 0))
 
-                # H3: refuse resuming against a different target URL
+                # Refuse resuming against a different target URL
                 saved_url = str(meta.get("target_url") or "")
                 if getattr(args, "url", None):
                     provided_url = validate_base_url(args.url, HARD_LIMITS)
@@ -550,7 +550,7 @@ def execute_export(args: argparse.Namespace) -> int:
 
 
 def execute_report(args: argparse.Namespace) -> int:
-    """Rebuild ``ledger.jsonl``, ``report.md``, and ``details.md`` from ``run.sqlite`` (M3)."""
+    """Rebuild ``ledger.jsonl``, ``report.md``, and ``details.md`` from ``run.sqlite``."""
     run_dir = Path(args.run_dir)
     with RunStore(run_dir, resume=True) as store:
         ledger_path = store.write_ledger_jsonl(run_dir / "ledger.jsonl")

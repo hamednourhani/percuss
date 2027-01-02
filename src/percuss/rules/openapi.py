@@ -287,7 +287,7 @@ _DISTINCT_ITEM_KEYS = frozenset({"sku", "code", "key", "name", "title", "id", "e
 
 
 def _make_distinct_item_template(sample: Any, item_schema: dict[str, Any]) -> Any:
-    """Inject ``{j}`` into plain identifying string fields so duplicate checks pass (BL-7)."""
+    """Inject ``{j}`` into plain identifying string fields so duplicate checks pass."""
     if isinstance(sample, str):
         if item_schema.get("enum") or item_schema.get("format", "") in _SKIP_STRING_FORMATS:
             return sample

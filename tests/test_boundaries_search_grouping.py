@@ -1,4 +1,4 @@
-"""Tests for Eval #3 Iteration 1: BL-25, BL-27, BL-31, and RB-1 (ADR 0015)."""
+"""Tests for nested boundaries, wildcard search, grouping and undefined variables."""
 
 from __future__ import annotations
 
@@ -49,7 +49,7 @@ def _start_server(handler_cls: type[BaseHTTPRequestHandler]) -> tuple[_LocalHTTP
 
 
 # ---------------------------------------------------------------------------
-# BL-25: nested object & array-of-object numeric boundaries + exclusiveMinimum
+# Nested object & array-of-object numeric boundaries + exclusiveMinimum
 # ---------------------------------------------------------------------------
 
 def _nested_boundary_schema() -> dict[str, Any]:
@@ -96,14 +96,14 @@ def _nested_boundary_schema() -> dict[str, Any]:
     }
 
 
-def test_bl25_nested_boundary_respects_exclusive_min_and_toggle() -> None:
+def test_nested_boundary_respects_exclusive_min_and_toggle() -> None:
     schema = _nested_boundary_schema()
     rule = BoundaryValuesRule()
     hyps = rule.apply([], schema)
     bug_fields = {h.field_or_param for h in hyps if h.endpoint.template == "/quote-bug"}
     assert "dims.width" in bug_fields
     assert "items[].weight_kg" in bug_fields
-    # ADR 0019: exclusiveMinimum fields now step strictly above the bound (not skipped)
+    # ExclusiveMinimum fields now step strictly above the bound (not skipped)
     assert "excl_pos" in bug_fields
     assert "excl_oa30" in bug_fields
     pos_hyp = next(h for h in hyps if h.endpoint.template == "/quote-bug" and h.field_or_param == "excl_pos")
@@ -118,7 +118,7 @@ def test_bl25_nested_boundary_respects_exclusive_min_and_toggle() -> None:
     assert "items[].weight_kg" not in bug_fields_off
 
 
-def test_bl25_nested_zero_divide_by_zero_end_to_end(tmp_path: Path) -> None:
+def test_nested_zero_divide_by_zero_end_to_end(tmp_path: Path) -> None:
     schema = _nested_boundary_schema()
 
     class Handler(BaseHTTPRequestHandler):
@@ -207,7 +207,7 @@ def test_bl25_nested_zero_divide_by_zero_end_to_end(tmp_path: Path) -> None:
 
 
 # ---------------------------------------------------------------------------
-# BL-27: maxLength-capped, nested-field, token-matched glob/regex wildcard search
+# MaxLength-capped, nested-field, token-matched glob/regex wildcard search
 # ---------------------------------------------------------------------------
 
 def _nested_search_schema() -> dict[str, Any]:
@@ -254,7 +254,7 @@ def _nested_search_schema() -> dict[str, Any]:
     }
 
 
-def test_bl27_wildcard_search_caps_maxlength_and_seeds_nested_and_glob_patterns(tmp_path: Path) -> None:
+def test_wildcard_search_caps_maxlength_and_seeds_nested_and_glob_patterns(tmp_path: Path) -> None:
     schema = _nested_search_schema()
     rule = WildcardSearchRule()
     hyps = rule.apply([], schema)
@@ -395,10 +395,10 @@ def test_bl27_wildcard_search_caps_maxlength_and_seeds_nested_and_glob_patterns(
 
 
 # ---------------------------------------------------------------------------
-# BL-31: ledger field_or_param + lineage-preserving exact value:* grouping
+# Ledger field_or_param + lineage-preserving exact value:* grouping
 # ---------------------------------------------------------------------------
 
-def test_bl31_ledger_serializes_field_or_param_and_groups_value_lineage() -> None:
+def test_ledger_serializes_field_or_param_and_groups_value_lineage() -> None:
     hyp = Hypothesis(
         id="rule-018",
         source="rule",
@@ -474,7 +474,7 @@ def test_bl31_ledger_serializes_field_or_param_and_groups_value_lineage() -> Non
 
 
 # ---------------------------------------------------------------------------
-# RB-1: static undefined template variable rejection in AI validation
+# Static undefined template variable rejection in AI validation
 # ---------------------------------------------------------------------------
 
 def test_rb1_rejects_undefined_template_variable_and_allows_saved_setup() -> None:

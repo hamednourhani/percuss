@@ -325,7 +325,7 @@ def find_undefined_variables(
     *,
     kind: str,
 ) -> list[str]:
-    """Return deduplicated ``{var}`` base names referenced before being saved (RB-1 / ADR 0015)."""
+    """Return deduplicated ``{var}`` base names referenced before being saved."""
     defined: set[str] = set()
     missing: list[str] = []
     seen_missing: set[str] = set()

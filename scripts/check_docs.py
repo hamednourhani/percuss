@@ -3,8 +3,8 @@
 
 Checks:
 1. CLAUDE.md exists and is a symlink pointing to AGENTS.md.
-2. Every relative Markdown link in README.md, AGENTS.md, and docs/**/*.md
-   points to an existing file/directory.
+2. Every relative Markdown link in README.md, AGENTS.md, and docs/**/*.md,
+   and every link to this repository's main branch, points to an existing file/directory.
 3. Every #anchor on a relative Markdown link resolves to a heading slug in
    the target Markdown file.
 """
@@ -17,6 +17,7 @@ from pathlib import Path
 from urllib.parse import unquote
 
 ROOT = Path(__file__).resolve().parent.parent
+REPO_MAIN_URL = "https://github.com/hamednourhani/percuss/blob/main/"
 
 LINK_RE = re.compile(r"!?\[[^\]]*\]\(([^)]+)\)")
 HEADING_RE = re.compile(r"^\s{0,3}#{1,6}\s+(.*?)\s*#*\s*$")
@@ -122,6 +123,12 @@ def main() -> int:
             for match in LINK_RE.finditer(cleaned):
                 raw_target = match.group(1).strip()
                 if not raw_target:
+                    continue
+                if raw_target.startswith(REPO_MAIN_URL):
+                    # Full links to this repo (used in README for PyPI) must exist too.
+                    path_part = raw_target[len(REPO_MAIN_URL) :].split("#", 1)[0]
+                    if not (ROOT / path_part).exists():
+                        errors.append(f"{doc.relative_to(ROOT)}:{line_no}: broken link '{raw_target}'")
                     continue
                 if raw_target.startswith(("http://", "https://", "mailto:", "file://")):
                     continue

@@ -1,4 +1,4 @@
-"""Reference-array rule using D10 save_collect (BL-22, BL-30 / ADR 0013, ADR 0016)."""
+"""Reference-array rule using save_collect."""
 
 from __future__ import annotations
 
@@ -52,7 +52,7 @@ def _find_object_id_field(item_schema: dict[str, Any], schema: dict[str, Any]) -
 
 
 class ReferenceArrayRule:
-    """Seed real IDs via save_collect and send them to ID arrays or nested ``*_id`` object arrays (BL-22, BL-30)."""
+    """Seed real IDs via save_collect and send them to ID arrays or nested ``*_id`` object arrays."""
 
     id = "reference-array"
     category = "arrays"
@@ -196,7 +196,7 @@ class ReferenceArrayRule:
                             )
                         )
 
-                    # BL-30: cheap 1-ID setup + large ramp probe (up to 10k / maxItems)
+                    # Cheap 1-ID setup + large ramp probe (up to 10k / maxItems)
                     if self.include_repeat_id_ramp:
                         if max_items is not None:
                             r_sizes = sorted({s for s in self.ramp_sizes if s <= max_items} | {max_items})

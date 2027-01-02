@@ -1,4 +1,4 @@
-"""Tests for ADR 0005 single-pick orchestrator, D14 cheap protection, D21 policy, and D22 bug paths."""
+"""Tests for the orchestrator: cheap-check protection, deepening policy and bug paths."""
 
 from __future__ import annotations
 
@@ -23,7 +23,7 @@ def test_compute_round_batches() -> None:
 
 
 def test_adr0005_cheap_sweep_policy_narrowing_and_bug_path_tree(tmp_path: Path) -> None:
-    """Verify D14 cheap sweep runs first, D21 policy narrows confirmed bug, and D22 renders tree."""
+    """Verify the cheap sweep runs first, the policy narrows a confirmed bug, and the report renders the tree."""
     schema_path = tmp_path / "openapi.json"
     limits_path = tmp_path / "LIMITS.md"
     out_dir = tmp_path / "runs" / "s2-001"
@@ -57,7 +57,7 @@ def test_adr0005_cheap_sweep_policy_narrowing_and_bug_path_tree(tmp_path: Path) 
     limits_path.write_text(SAMPLE_LIMITS_MD, encoding="utf-8")
 
     # Round 1 plan tries to push ai-001 ahead of baseline cheap checks.
-    # D14 protects cheap baseline checks, which run first and confirm POST /items slow/error.
+    # Cheap baseline checks are protected; they run first and confirm POST /items slow/error.
     # Then AIDecidesPolicy (phase='policy') receives the confirmed result + working baseline
     # and spawns a narrowing child targeting a smaller array size.
     def _policy_response(parent_id: str) -> dict:
@@ -237,5 +237,5 @@ def test_stage2_clamps_max_rounds_and_preserves_max_hypotheses(tmp_path: Path) -
     _, hyps, summary = read_ledger(out_dir / "ledger.jsonl")
     assert summary is not None
     assert summary["max_rounds"] == 3
-    # D7: all cheap checks run exempt from max_hypotheses=4
+    # All cheap checks run exempt from max_hypotheses=4
     assert len(hyps) >= 4

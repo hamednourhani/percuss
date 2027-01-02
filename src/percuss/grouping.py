@@ -1,4 +1,4 @@
-"""Conservative exact-match grouping for confirmed findings in report.md (ADR 0010 / D9).
+"""Conservative exact-match grouping for confirmed findings in report.md.
 
 Pure module (no disk or network I/O). Groups confirmed results strictly for
 presentation without deleting raw records from run.sqlite, ledger.jsonl, or details.md.
@@ -80,7 +80,7 @@ _WRITE_METHODS = frozenset({"POST", "PUT", "PATCH", "DELETE"})
 def _effective_failing_probe(
     record: dict[str, Any],
 ) -> tuple[str | None, str, list[dict[str, Any]], list[dict[str, Any]], str, list[str]]:
-    """Detect setup-step breaks via truncated ``reproducer.steps`` (ADR 0017).
+    """Detect setup-step breaks via truncated ``reproducer.steps``.
 
     Returns ``(override_op_template, kind, steps, setup_steps, rule_id, fields)``.
     """
@@ -265,7 +265,7 @@ def group_confirmed_findings(confirmed: list[dict[str, Any]]) -> list[FindingGro
     ``single`` probe without ``field_or_param``), walk its ``parent_id`` lineage
     within ``confirmed`` and inherit an ancestor's exact ``value:*`` key only when
     ``operation_template``, ``failure_family``, and the ``single`` probe's query/body
-    parameter key sets match identically (BL-31 / ADR 0015).
+    parameter key sets match identically.
     """
     by_id: dict[str, dict[str, Any]] = {}
     keys_by_idx: list[FindingKey] = []
@@ -281,7 +281,7 @@ def group_confirmed_findings(confirmed: list[dict[str, Any]]) -> list[FindingGro
         if str(rec.get("id") or "")
     }
 
-    # Pass 1 (ADR 0017 / ADR 0020): match standalone single case:* probes to confirmed value:* peers
+    # Pass 1: match standalone single case:* probes to confirmed value:* peers
     # before propagating ancestor lineage so children of matched peers inherit the resolved key too.
     for idx, (rec, key) in enumerate(zip(confirmed, keys_by_idx)):
         is_fallback = len(key.stress_axes) == 1 and key.stress_axes[0].startswith("case:")

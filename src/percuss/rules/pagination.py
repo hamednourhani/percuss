@@ -1,4 +1,4 @@
-"""Deep pagination and query latency scaling rules (BL-9)."""
+"""Deep pagination and query latency scaling rules."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Extendable plain-code scoring package (D8, D12, D13)."""
+"""Extendable plain-code scoring package."""
 
 from percuss.scoring.base import ScoreCombiner, ScoreComponent, ScoringState, weighted_sum_combiner
 from percuss.scoring.builtins import ChanceScore, CostScore, NewnessScore

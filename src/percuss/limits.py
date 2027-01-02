@@ -1,4 +1,4 @@
-"""Parse LIMITS.md into deterministic BreakLimits with Stage 1 defaults."""
+"""Parse LIMITS.md into deterministic BreakLimits with defaults."""
 
 from __future__ import annotations
 
@@ -37,7 +37,7 @@ def _to_seconds(value_str: str, unit: str) -> float:
 def parse_limits_text(text: str) -> BreakLimits:
     """Extract failure thresholds from free-form LIMITS.md text.
 
-    Falls back to Stage 1 defaults for any value not explicitly matched:
+    Falls back to defaults for any value not explicitly matched:
     hang=10.0s, slow=1.0s (median of 5 sends), error_on_5xx=True, crash_on_conn_error=True.
     """
     hang_timeout_s = 10.0

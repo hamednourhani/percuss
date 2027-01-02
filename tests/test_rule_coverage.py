@@ -1,4 +1,4 @@
-"""Tests for all 9 §3 coverage probe upgrades (BL-7..BL-13, BL-20b, BL-22) and M1 (ADR 0013)."""
+"""Tests for rule coverage and narrowing."""
 
 from __future__ import annotations
 
@@ -31,7 +31,7 @@ class _TestHTTPServer(ThreadingHTTPServer):
     request_queue_size = 128
 
 
-def test_bl7_distinct_j_array_items() -> None:
+def test_distinct_j_array_items() -> None:
     schema = {
         "openapi": "3.0.3",
         "paths": {
@@ -69,7 +69,7 @@ def test_bl7_distinct_j_array_items() -> None:
     assert arr[0].probe.steps[0].json["items"]["$list"]["of"]["sku"] == "A1-{j}"
 
 
-def test_bl8_single_field_boundary_unmasks_500() -> None:
+def test_single_field_boundary_unmasks_500() -> None:
     schema = {
         "openapi": "3.0.3",
         "paths": {
@@ -113,7 +113,7 @@ def test_bl8_single_field_boundary_unmasks_500() -> None:
     assert [h.field_or_param for h in hyps_no_comb if h.rule_or_pattern_id == "boundary-values"] == ["a", "b"]
 
 
-def test_bl9_ramp_bisects_4xx_cap_to_find_hidden_bug() -> None:
+def test_ramp_bisects_4xx_cap_to_find_hidden_bug() -> None:
     class Handler(BaseHTTPRequestHandler):
         def log_message(self, format: str, *args: Any) -> None:  # noqa: A002
             return
@@ -167,7 +167,7 @@ def test_bl9_ramp_bisects_4xx_cap_to_find_hidden_bug() -> None:
         thread.join(timeout=2)
 
 
-def test_bl10_lifecycle_discovers_multiple_action_subroutes() -> None:
+def test_lifecycle_discovers_multiple_action_subroutes() -> None:
     schema = {
         "openapi": "3.0.3",
         "paths": {
@@ -193,7 +193,7 @@ def test_bl10_lifecycle_discovers_multiple_action_subroutes() -> None:
     assert any("/archive" in h.claim for h in lc_actions)
 
 
-def test_bl11_repeated_ops_canary_sequence() -> None:
+def test_repeated_ops_canary_sequence() -> None:
     schema = {
         "openapi": "3.0.3",
         "paths": {
@@ -224,7 +224,7 @@ def test_bl11_repeated_ops_canary_sequence() -> None:
     assert rep_off[0].probe.kind == "burst"
 
 
-def test_bl12_and_bl20b_contention_rules_configurable() -> None:
+def test_contention_rules_configurable() -> None:
     schema = {
         "openapi": "3.0.3",
         "paths": {
@@ -261,7 +261,7 @@ def test_bl12_and_bl20b_contention_rules_configurable() -> None:
     assert not any(h.rule_or_pattern_id in {"same-resource-contention", "setup-mixed-concurrency"} for h in disabled)
 
 
-def test_bl22_reference_array_rule_unlocks_benchmark_ref_array() -> None:
+def test_reference_array_rule_unlocks_benchmark_ref_array() -> None:
     hyps = generate_rule_hypotheses(
         BENCHMARK_OPENAPI,
         enabled={k: (k == "reference-array") for k in ("reference-array",)},

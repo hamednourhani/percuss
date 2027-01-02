@@ -1,4 +1,4 @@
-"""Tests for D10 unified probe language (ADR 0011): {j}, {var[j]}, save_collect, setup, workload."""
+"""Tests for the probe language: {j}, {var[j]}, save_collect, setup, workload."""
 
 from __future__ import annotations
 

@@ -45,7 +45,7 @@ def test_verdict_confirmed_vs_flaky_unclear() -> None:
     assert (verdict, breaks) == ("confirmed", "error")
     assert "confirmed without reset" in reason
 
-    # Compatible slow/hang pair still confirms (D16)
+    # Compatible slow/hang pair still confirms
     hang_obs = StepObservation(requests_sent=1, timeouts=1, latencies_ms=[10000.0])
     hang_ex = ProbeExecution(total_observation=hang_obs, final_step=hang_obs, completed_any_bound=True)
     verdict, breaks, _ = decide_verdict(
@@ -55,7 +55,7 @@ def test_verdict_confirmed_vs_flaky_unclear() -> None:
     )
     assert (verdict, breaks) == ("confirmed", "hang")
 
-    # Incompatible break kind -> not_confirmed (D16)
+    # Incompatible break kind -> not_confirmed
     verdict, breaks, _ = decide_verdict(
         ex,
         ConfirmationReplay(attempted=True, broke_again=True, breaks="slow", reason="slowed down"),
@@ -63,7 +63,7 @@ def test_verdict_confirmed_vs_flaky_unclear() -> None:
     )
     assert (verdict, breaks) == ("not_confirmed", None)
 
-    # Second try passed -> flaky (D16)
+    # Second try passed -> flaky
     verdict, breaks, _ = decide_verdict(
         ex,
         ConfirmationReplay(attempted=True, broke_again=False, breaks=None, reason="200 OK", requests_sent=1),
@@ -71,7 +71,7 @@ def test_verdict_confirmed_vs_flaky_unclear() -> None:
     )
     assert (verdict, breaks) == ("flaky", None)
 
-    # Zero requests sent on second try must NEVER be marked flaky (C1)
+    # Zero requests sent on second try must NEVER be marked flaky
     verdict, breaks, _ = decide_verdict(
         ex,
         ConfirmationReplay(attempted=True, broke_again=False, breaks=None, reason="time ran out", requests_sent=0),

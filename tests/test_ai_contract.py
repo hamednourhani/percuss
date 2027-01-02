@@ -1,4 +1,4 @@
-"""Tests for Stage 2B ai_contract.py (stage2-v1 review prompt and strict validator)."""
+"""Tests for ai_contract.py (review prompt and strict validator)."""
 
 from __future__ import annotations
 

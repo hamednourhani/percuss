@@ -1,4 +1,4 @@
-"""Tests for Eval #6 Iteration 4 upgrades (ADR 0019)."""
+"""Tests for distinct inputs, numeric sequences and late-slice soak judging."""
 
 from __future__ import annotations
 

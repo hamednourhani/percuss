@@ -2,7 +2,7 @@ patterns:
   - id: oversized-array-neighbor
     title: Oversized valid array from upstream neighbor
     description: >
-      Origin incident behind Percuss: a neighboring service sends a schema-valid
+      A neighboring service sends a schema-valid
       request containing a far larger array than typical traffic.
     match: has_unbounded_array
     probe_kind: ramp

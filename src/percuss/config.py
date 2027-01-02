@@ -1,4 +1,4 @@
-"""Component-nested YAML configuration loader for Percuss (ADR 0009 / D7).
+"""Component-nested YAML configuration loader for Percuss.
 
 Loads bundled ``percuss.yaml`` defaults, deep-merges ``./percuss.yaml`` and an
 optional ``--config`` override file, rejects unknown sections or keys, and exposes plain frozen
@@ -308,7 +308,7 @@ def local_config_path() -> Path | None:
 
 
 def load_config(path: str | Path | None = None) -> PercussConfig:
-    """Layer configs: bundled defaults, then ``./percuss.yaml``, then ``path`` (ADR 0022)."""
+    """Layer configs: bundled defaults, then ``./percuss.yaml``, then ``path``."""
     base_data = _deep_merge(PercussConfig().to_dict(), _read_mapping_file(default_config_path()))
     local = local_config_path()
     if local is not None:

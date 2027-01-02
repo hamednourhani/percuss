@@ -1,4 +1,4 @@
-"""Tests for Stage 2A signals.py, curve telemetry, and snippet sanitization."""
+"""Tests for signals.py, curve telemetry and snippet sanitization."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""Pluggable deepening policies for post-failure exploration & narrowing (D21)."""
+"""Pluggable deepening policies for post-failure exploration & narrowing."""
 
 from percuss.policy.base import DeepenContext, DeepenDecision, DeepeningPolicy
 from percuss.policy.builtins import (

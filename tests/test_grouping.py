@@ -1,4 +1,4 @@
-"""Tests for D9 conservative exact-match finding grouping (ADR 0010)."""
+"""Tests for conservative finding grouping."""
 
 from __future__ import annotations
 
@@ -262,7 +262,7 @@ def test_report_md_shows_unique_groups_and_keeps_all_reproducers_and_raw_records
 
 
 def test_setup_step_break_attributes_to_actual_failing_step() -> None:
-    """ADR 0017: sequence breaking at setup step 0 attributes to setup endpoint, not final target step."""
+    """Sequence breaking at setup step 0 attributes to setup endpoint, not final target step."""
     direct_post = _rec(
         "post-ship",
         method="POST",
@@ -305,7 +305,7 @@ def test_setup_step_break_attributes_to_actual_failing_step() -> None:
 
 
 def test_concurrent_write_only_mixed_and_total_parallel_group_cleanly() -> None:
-    """ADR 0017: mixed POST+POST has no mixed-rw; 2 concurrent parallel=1 steps count as concurrency."""
+    """Mixed POST+POST has no mixed-rw; 2 concurrent parallel=1 steps count as concurrency."""
     w_rule = _rec(
         "rule-073",
         path="/transfers",
@@ -351,7 +351,7 @@ def test_concurrent_write_only_mixed_and_total_parallel_group_cleanly() -> None:
 
 
 def test_wildcard_search_ignores_seed_repeat_diff() -> None:
-    """ADR 0017: wildcard-search repeat=20 and narrowed repeat=1 share pattern:<param>."""
+    """Wildcard-search repeat=20 and narrowed repeat=1 share pattern:<param>."""
     root = _rec(
         "rule-070",
         method="GET",
@@ -386,7 +386,7 @@ def test_wildcard_search_ignores_seed_repeat_diff() -> None:
 
 
 def test_standalone_single_peer_matches_confirmed_value_axes() -> None:
-    """ADR 0017: standalone Round 1 AI single probe without parent_id matches value:* peer on identical query keys."""
+    """Standalone Round 1 AI single probe without parent_id matches value:* peer on identical query keys."""
     rule_parent = _rec(
         "rule-019",
         method="GET",
@@ -427,7 +427,7 @@ def test_standalone_single_peer_matches_confirmed_value_axes() -> None:
 
 
 def test_refinement_and_bisection_lineage_merges_into_outermost_confirmed_parent() -> None:
-    """ADR 0020: refinement/bisection children (shape/repeat/error<->latency changes) merge into parent."""
+    """Refinement/bisection children (shape/repeat/error<->latency changes) merge into parent."""
     root = _rec(
         "rule-099",
         path="/manifests",

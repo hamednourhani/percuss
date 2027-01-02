@@ -1,4 +1,4 @@
-"""Regression tests for PR #4 review findings (C1-C4, H1-H7, D7)."""
+"""Regression tests for interrupted runs, retries, resume and preflight."""
 
 from __future__ import annotations
 
@@ -73,7 +73,7 @@ def _make_args(schema_path: Path, limits_path: Path, url: str, **overrides: Any)
 
 
 def test_c1_deadline_cutoff_never_settles_flaky_or_not_confirmed() -> None:
-    """§7 #1: time running out during 1st request or 2nd confirm try yields interrupted, never settled."""
+    """time running out during 1st request or 2nd confirm try yields interrupted, never settled."""
     class _SlowHealthy(BaseHTTPRequestHandler):
         def do_GET(self) -> None:
             time.sleep(0.5)
@@ -124,7 +124,7 @@ def test_c1_deadline_cutoff_never_settles_flaky_or_not_confirmed() -> None:
 
 
 def test_c4_network_retries_and_invalid_template_no_retry() -> None:
-    """§7 #3: 2 dropped conns then 200 -> not_found; 4 dropped -> no reply crash; bad template -> invalid (0 retries)."""
+    """2 dropped conns then 200 -> not_found; 4 dropped -> no reply crash; bad template -> invalid (0 retries)."""
     state = {"drops_left": 2}
 
     class _FlakyConn(BaseHTTPRequestHandler):
@@ -177,7 +177,7 @@ def test_c4_network_retries_and_invalid_template_no_retry() -> None:
 
 
 def test_c2_h2_resume_recovers_unfinished_phases(tmp_path: Path) -> None:
-    """§7 #2: crash after preflight before baseline -> resume generates baseline and runs tests."""
+    """crash after preflight before baseline -> resume generates baseline and runs tests."""
     from percuss.patterns import load_patterns
 
     schema = {"openapi": "3.0.3", "paths": {"/health": {"get": {"responses": {"200": {"description": "ok"}}}}}}
@@ -231,7 +231,7 @@ def test_c2_h2_resume_recovers_unfinished_phases(tmp_path: Path) -> None:
 
 
 def test_c3_d7_h7_cheap_checks_exempt_and_run_before_ai(tmp_path: Path) -> None:
-    """§7 #4: more cheap checks than max_hypotheses -> cheap checks run first, then AI & policy still run."""
+    """more cheap checks than max_hypotheses -> cheap checks run first, then AI & policy still run."""
     paths = {
         f"/r{i}": {
             "post": {
@@ -309,7 +309,7 @@ def test_c3_d7_h7_cheap_checks_exempt_and_run_before_ai(tmp_path: Path) -> None:
         )
         assert rc == 0
 
-    # HTTP cheap checks happened BEFORE the AI plan call (H7)
+    # HTTP cheap checks happened BEFORE the AI plan call
     first_ai = next(i for i, e in enumerate(call_order) if e.startswith("ai:"))
     assert first_ai > 0 and all(e == "http" for e in call_order[:first_ai])
 
@@ -320,7 +320,7 @@ def test_c3_d7_h7_cheap_checks_exempt_and_run_before_ai(tmp_path: Path) -> None:
 
 
 def test_c3_h5_five_confirmed_bugs_and_truncated_ai_preserves_raw(tmp_path: Path) -> None:
-    """§7 #5: 5 confirmed bugs all get policy decisions (even with --planner rules); truncated AI preserves trace."""
+    """5 confirmed bugs all get policy decisions (even with --planner rules); truncated AI preserves trace."""
     paths = {f"/b{i}": {"get": {"responses": {"200": {"description": "ok"}}}} for i in range(5)}
     schema_path = tmp_path / "openapi.json"
     limits_path = tmp_path / "LIMITS.md"
@@ -358,7 +358,7 @@ def test_c3_h5_five_confirmed_bugs_and_truncated_ai_preserves_raw(tmp_path: Path
         assert len(confirmed) >= 5
         assert len(p_decs) >= len(confirmed)
 
-    # H5: truncated AI policy JSON keeps real raw_response, tokens, cost, and finish_reason
+    # Truncated AI policy JSON keeps real raw_response, tokens, cost, and finish_reason
     class _TruncatedAI:
         model = "trunc"
 
@@ -388,7 +388,7 @@ def test_c3_h5_five_confirmed_bugs_and_truncated_ai_preserves_raw(tmp_path: Path
 
 
 def test_h3_exact_resume_command_from_report_and_reject_different_url(tmp_path: Path) -> None:
-    """§7 #6: exact `percuss run --resume <dir>` command printed in report.md works; wrong URL fails."""
+    """exact `percuss run --resume <dir>` command printed in report.md works; wrong URL fails."""
     schema_path = tmp_path / "openapi.json"
     limits_path = tmp_path / "LIMITS.md"
     out_dir = tmp_path / "runs" / "h3-run"
@@ -433,7 +433,7 @@ def test_h3_exact_resume_command_from_report_and_reject_different_url(tmp_path: 
 
 
 def test_h4_h6_two_resource_preflight_and_family_scoped_newness() -> None:
-    """§7 #7: preflight on 2 resources keeps separate IDs & runs DELETE last; 500 boosts chance without penalizing other families."""
+    """preflight on 2 resources keeps separate IDs & runs DELETE last; 500 boosts chance without penalizing other families."""
     store: dict[str, set[str]] = {"accounts": set(), "orders": set()}
     call_log: list[tuple[str, str]] = []
 
@@ -509,7 +509,7 @@ def test_h4_h6_two_resource_preflight_and_family_scoped_newness() -> None:
     delete_indices = [i for i, (m, _) in enumerate(call_log) if m == "DELETE"]
     assert delete_indices == [8, 9]
 
-    # H6: confirmed 500 marks endpoint strange (chance=5) and only lowers newness for same family
+    # Confirmed 500 marks endpoint strange (chance=5) and only lowers newness for same family
     from percuss.models import Budget, StepObservation, HypothesisResult
 
     reg = build_default_score_registry()

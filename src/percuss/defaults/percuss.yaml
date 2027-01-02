@@ -1,4 +1,4 @@
-# Percuss component-nested runtime & planning configuration (ADR 0009 / D7).
+# Percuss component-nested runtime & planning configuration.
 # Hard blast-radius safety caps (localhost allowlist, 5 MB payload, max parallel,
 # max requests per probe, max run seconds) stay enforced in src/percuss/safety.py.
 # Override any subset with: percuss run --config my-override.yaml

@@ -1,28 +1,22 @@
 # percuss
 
-> Hypothesis-driven service stress & behavior explorer - uncover latency, scaling limits, bottlenecks, and hidden faults through valid interactions against a `LIMITS.md` contract (`crash`, `hang`, `5xx`, `slow`), with hard safety caps and a replayable SQLite ledger. v1 ships with the HTTP/OpenAPI adapter and local-first defaults (`localhost` / `127.0.0.1`).
+> Service behavior explorer. Rules find where to look, AI takes it further, and plain code confirms every finding. It uses valid requests and targeted stress to find what is slow, failing or hanging against a `LIMITS.md` contract, with hard safety limits and a replayable record. The current version tests local HTTP services described by OpenAPI.
 
 ## Get started
-- [README.md](README.md) - What Percuss does, how it works, safety posture, and links
-- [docs/start/install.md](docs/start/install.md) - Python 3.12+ and uv setup, verify `percuss --help`
-- [docs/start/quickstart.md](docs/start/quickstart.md) - 5-minute free demo with `tests/sample_service.py` (no AI key required)
+- [README.md](README.md) - What Percuss does and how to run it
+- [docs/start/install.md](docs/start/install.md) - Install and verify
+- [docs/start/quickstart.md](docs/start/quickstart.md) - 5-minute demo, no AI key
 
 ## How-to guides
-- [docs/how-to/run-stage-1.md](docs/how-to/run-stage-1.md) - Run with DeepSeek, Gemini, OpenRouter, or replay reproducers
-- [docs/how-to/develop-and-test.md](docs/how-to/develop-and-test.md) - Test suite, 12-pair `D5` benchmark, extending rules/patterns/ADRs
+- [docs/how-to/run.md](docs/how-to/run.md) - Run with rules or AI, replay findings
+- [docs/how-to/develop-and-test.md](docs/how-to/develop-and-test.md) - Tests, benchmark, extending
 
 ## Reference
-- [docs/reference/cli.md](docs/reference/cli.md) - Subcommands (`run`, `replay`, `export`, `report`), flags, env vars, outputs
-- [docs/reference/formats.md](docs/reference/formats.md) - `ledger.jsonl`, `events.jsonl`, reproducer JSON, template DSL (`$list`, `$text`, `$seq`, `{i}`, `{j}`), `LIMITS.md`, `patterns.yaml`, AI JSON
-- [docs/reference/judge-and-safety.md](docs/reference/judge-and-safety.md) - Hard safety caps (`safety.py`) and deterministic verdict precedence (`judge.py`)
-- [docs/GLOSSARY.md](docs/GLOSSARY.md) - Core Percuss terminology
+- [docs/reference/cli.md](docs/reference/cli.md) - Commands, flags, outputs
+- [docs/reference/formats.md](docs/reference/formats.md) - File formats, probe language, rules
+- [docs/reference/judge-and-safety.md](docs/reference/judge-and-safety.md) - Safety limits and verdicts
+- [docs/GLOSSARY.md](docs/GLOSSARY.md) - Terms
 
-## Architecture, decisions & roadmap
-- [AGENTS.md](AGENTS.md) - Contributor/agent guardrails, docs-first rule, context pointers
-- [docs/architecture/overview.md](docs/architecture/overview.md) - Single-pick engine flow, module isolation, AI/code boundary
-- [docs/architecture/stage-1.md](docs/architecture/stage-1.md) - Stage 1 blueprint and sample service
-- [docs/architecture/stage-2.md](docs/architecture/stage-2.md) - Stage 2 review and drill-down loop (`stage2-v1`)
-- [docs/decisions/README.md](docs/decisions/README.md) - Architecture Decision Records (`0001`-`0020`)
-- [docs/roadmap/staged-plan.md](docs/roadmap/staged-plan.md) - Evaluation stages and pass criteria
-- [docs/roadmap/backlog.md](docs/roadmap/backlog.md) - Empirical evaluation history and deferred improvements
-- [docs/history/v1-journey-journal.md](docs/history/v1-journey-journal.md) - Week 1 engineering journal (`7/13` to `13/13` blind recall)
+## Design
+- [docs/architecture/overview.md](docs/architecture/overview.md) - Architecture and known limits
+- [docs/decisions/README.md](docs/decisions/README.md) - Architecture decisions

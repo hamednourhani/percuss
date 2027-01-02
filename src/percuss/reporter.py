@@ -1,4 +1,4 @@
-"""Render report.md strictly from ledger.jsonl (including Stage 2 lineage & drops)."""
+"""Render report.md strictly from ledger.jsonl (including lineage and drops)."""
 
 from __future__ import annotations
 
@@ -211,7 +211,7 @@ def _build_bug_path_tree(
     ideas_by_id: dict[str, dict[str, Any]],
     results_by_id: dict[str, dict[str, Any]],
 ) -> list[str]:
-    """Trace a confirmed bug from its root idea down through all descendants (D22)."""
+    """Trace a confirmed bug from its root idea down through all descendants."""
     # Walk up to root
     cur = leaf_id
     seen: set[str] = set()
@@ -251,7 +251,7 @@ def _build_bug_path_tree(
 
 
 def render_reports_from_store(store: Any) -> tuple[str, str]:
-    """Build concise ``report.md`` and detailed ``details.md`` strictly from ``RunStore`` (D22)."""
+    """Build concise ``report.md`` and detailed ``details.md`` strictly from ``RunStore``."""
     meta = store.get_run_meta()
     ideas = store.get_ideas()
     results = store.get_results()
@@ -351,7 +351,7 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
         if repro_entries:
             rep.extend(["### Confirmed Reproducers", ""])
             for h in repro_entries:
-                conf_note = "confirmed without reset (D16)" if h.get("confirmed_without_reset") else "reproduced after reset"
+                conf_note = "confirmed without reset" if h.get("confirmed_without_reset") else "reproduced after reset"
                 g_tag = group_label_by_id.get(str(h.get("id", "")), "")
                 g_prefix = f"[{g_tag}] " if g_tag else ""
                 rep.append(f"#### {g_prefix}`{h['id']}` - {_fmt_endpoint(h)} (`{h.get('breaks')}`, {conf_note})")
@@ -466,7 +466,7 @@ def render_reports_from_store(store: Any) -> tuple[str, str]:
 
 
 def write_reports_from_store(run_dir: str | Path, store: Any | None = None) -> tuple[Path, Path]:
-    """Write ``report.md`` and ``details.md`` strictly from ``run.sqlite`` (D22)."""
+    """Write ``report.md`` and ``details.md`` strictly from ``run.sqlite``."""
     from percuss.storage import RunStore
 
     rdir = Path(run_dir)

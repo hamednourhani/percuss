@@ -1,4 +1,4 @@
-"""Tests for pluggable deepening policies: never, fixed_depth, and ai_decides (D21)."""
+"""Tests for pluggable deepening policies: never, fixed_depth, and ai_decides."""
 
 from __future__ import annotations
 

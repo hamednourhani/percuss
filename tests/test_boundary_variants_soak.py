@@ -1,4 +1,4 @@
-"""Tests for Eval #5 Iteration 3: BL-25, BL-29, BL-30 upgrades (ADR 0018)."""
+"""Tests for boundary variants, reference-array ramps and soak budgets."""
 
 from __future__ import annotations
 
@@ -44,10 +44,10 @@ def _start_server(
 
 
 # ---------------------------------------------------------------------------
-# BL-25: negative minimum tests 0, enum variants + zero, numeric equal pairs
+# Negative minimum tests 0, enum variants + zero, numeric equal pairs
 # ---------------------------------------------------------------------------
 
-def test_bl25_negative_min_zero_enum_variant_and_numeric_equal_pairs(tmp_path: Path) -> None:
+def test_negative_min_zero_enum_variant_and_numeric_equal_pairs(tmp_path: Path) -> None:
     body_schema = {
         "type": "object",
         "required": ["mode", "discount", "min_weight", "max_weight"],
@@ -176,10 +176,10 @@ def test_bl25_negative_min_zero_enum_variant_and_numeric_equal_pairs(tmp_path: P
 
 
 # ---------------------------------------------------------------------------
-# BL-30: ReferenceArrayRule cheap real-ID ramp up to 10k
+# ReferenceArrayRule cheap real-ID ramp up to 10k
 # ---------------------------------------------------------------------------
 
-def test_bl30_reference_array_real_id_ramp_catches_overflow(tmp_path: Path) -> None:
+def test_reference_array_real_id_ramp_catches_overflow(tmp_path: Path) -> None:
     schema = {
         "openapi": "3.0.3",
         "info": {"title": "Ref Ramp", "version": "1.0.0"},
@@ -297,10 +297,10 @@ def test_bl30_reference_array_real_id_ramp_catches_overflow(tmp_path: Path) -> N
 
 
 # ---------------------------------------------------------------------------
-# BL-29: SustainedLoadRule heavier_body & _run_soak request-budget -> not_found
+# SustainedLoadRule heavier_body & _run_soak request-budget -> not_found
 # ---------------------------------------------------------------------------
 
-def test_bl29_heavier_soak_catches_leak_and_healthy_budget_is_not_found() -> None:
+def test_heavier_soak_catches_leak_and_healthy_budget_is_not_found() -> None:
     schema = {
         "openapi": "3.0.3",
         "info": {"title": "Soak", "version": "1.0.0"},

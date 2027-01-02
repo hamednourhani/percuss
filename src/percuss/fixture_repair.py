@@ -1,4 +1,4 @@
-"""Pure preflight AI fixture repair contract (ADR 0008 / D6, ``fixture-repair-v1``).
+"""Pure preflight AI fixture repair contract (``fixture-repair-v1``).
 
 No network or disk I/O lives here. Every AI suggestion is treated as untrusted
 data and strictly validated before a single retry request is sent.
@@ -408,7 +408,7 @@ def apply_repaired_fixtures(
     hypotheses: list[Hypothesis],
     preflight_map: dict[tuple[str, str], PreflightRecord],
 ) -> list[Hypothesis]:
-    """Patch baseline hypotheses with verified repaired preflight fixtures (ADR 0008)."""
+    """Patch baseline hypotheses with verified repaired preflight fixtures."""
     repairs: dict[tuple[str, str], dict[str, Any]] = {}
     for (method, template), rec in preflight_map.items():
         if not rec.ok or not rec.request.get("repaired"):

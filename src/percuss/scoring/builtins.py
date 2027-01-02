@@ -1,4 +1,4 @@
-"""Built-in scoring components: chance, cost, and newness (D8, D13)."""
+"""Built-in scoring components: chance, cost, and newness."""
 
 from __future__ import annotations
 
@@ -28,7 +28,7 @@ class ChanceScore:
         else:
             reasons.append("default prior")
 
-        # Optional bounded AI hint (D13: only one input, clamped 1..5, never overrides narrowing)
+        # Optional bounded AI hint (only one input, clamped 1..5, never overrides narrowing)
         if idea.ai_chance_hint is not None and 1 <= int(idea.ai_chance_hint) <= 5:
             hint = int(idea.ai_chance_hint)
             base = max(1, min(5, round((base + hint) / 2)))
@@ -76,7 +76,7 @@ class CostScore:
 
 
 class NewnessScore:
-    """1..5 score favoring untested endpoints/families and lowering confirmed-bug repeats (D8/D21)."""
+    """1..5 score favoring untested endpoints/families and lowering confirmed-bug repeats."""
 
     name = "newness"
 
@@ -85,7 +85,7 @@ class NewnessScore:
         fam = idea.rule_or_pattern_id or idea.probe.kind
         fam_key = (ep_key[0], ep_key[1], fam)
 
-        # D21 exception: narrowing children isolate a confirmed bug's smallest trigger
+        # Narrowing children isolate a confirmed bug's smallest trigger
         if idea.is_narrowing:
             return 4, "narrowing child exempt from confirmed-bug penalty"
 

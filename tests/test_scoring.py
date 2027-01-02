@@ -1,4 +1,4 @@
-"""Tests for extendable plain-code scoring (D8, D12, D13, D21 exception)."""
+"""Tests for extendable plain-code scoring."""
 
 from __future__ import annotations
 

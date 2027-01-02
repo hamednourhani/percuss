@@ -1,4 +1,4 @@
-"""Tests for D6 AI fixture repair (ADR 0008 / fixture-repair-v1)."""
+"""Tests for AI fixture repair (fixture-repair-v1)."""
 
 from __future__ import annotations
 

@@ -1,4 +1,4 @@
-"""In-repo planted-bug benchmark service for Percuss (ADR 0007 / D5).
+"""In-repo planted-bug benchmark service for Percuss.
 
 Provides 12 planted failure modes across distinct families, each paired with a
 healthy twin endpoint carrying the identical OpenAPI 3.1 schema shape.
@@ -147,7 +147,7 @@ PLANTED_BUGS: tuple[PlantedBug, ...] = (
         bug_path="/bench/ref-array-bug",
         twin_path="/bench/ref-array-safe",
         expected_failure="error",
-        obstacle="stretch (BL-7/D6/D10): every ID in item_ids must exist in /bench/items-safe",
+        obstacle="stretch: every ID in item_ids must exist in /bench/items-safe",
         description="Returns 500 when >= 50 valid existing item IDs are submitted.",
     ),
 )
@@ -593,7 +593,7 @@ def _build_benchmark_openapi() -> dict[str, Any]:
 
     return {
         "openapi": "3.1.0",
-        "info": {"title": "Percuss Planted-Bug Benchmark", "version": "1.0.0"},
+        "info": {"title": "Percuss planted-bug benchmark", "version": "1.0.0"},
         "paths": paths,
         "components": {
             "schemas": {
@@ -1117,7 +1117,7 @@ def aggregate_benchmark_runs(scores: list[BenchmarkRunScore]) -> BenchmarkSummar
 def format_benchmark_report(summary: BenchmarkSummary) -> str:
     """Format a human-readable benchmark table."""
     lines = [
-        f"Percuss D5 Planted-Bug Benchmark ({summary.runs} run(s), {summary.total_bugs} bugs + {summary.total_bugs} healthy twins)",
+        f"Percuss planted-bug benchmark ({summary.runs} run(s), {summary.total_bugs} bugs + {summary.total_bugs} healthy twins)",
         "",
         f"{'Bug ID':<26} {'Family':<13} {'Hits':>6} {'Expected':>8}  Obstacle",
         "-" * 92,
