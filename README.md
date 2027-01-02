@@ -1,4 +1,4 @@
-# <img src="https://raw.githubusercontent.com/hamednourhani/percuss/main/assets/logo.png" width="36" height="36" alt=""> Percuss
+# <img src="https://raw.githubusercontent.com/hamednourhani/percuss/main/assets/logo.png" width="32" height="32" align="absmiddle" alt=""> Percuss
 
 [![CI](https://github.com/hamednourhani/percuss/actions/workflows/ci.yml/badge.svg)](https://github.com/hamednourhani/percuss/actions/workflows/ci.yml)
 [![PyPI](https://img.shields.io/pypi/v/percuss?include_prereleases&cacheSeconds=3600)](https://pypi.org/project/percuss/)
