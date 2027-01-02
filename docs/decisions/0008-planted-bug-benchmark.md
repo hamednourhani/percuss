@@ -8,7 +8,7 @@ Changes to rules, scoring or judging need a repeatable check of what is found an
 ## Decision
 - `tests/benchmark_service.py` holds 12 planted bugs. Each has a healthy twin with the same schema shape.
 - A healthy twin must never record a confirmed finding.
-- `make benchmark` runs several independent runs and reports hit rates and recall.
+- `scripts/run_benchmark.py` runs several independent runs and reports hit rates and recall.
 
 ## Consequences
 The benchmark guards against regressions. It does not predict results on an unfamiliar service.

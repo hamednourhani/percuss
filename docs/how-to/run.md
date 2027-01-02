@@ -1,6 +1,6 @@
 # How to Run
 
-Commands below match the [CLI Reference](../reference/cli.md). `--planner rules+ai` runs up to 3 review rounds by default (`--max-rounds`). From a clone, run `make setup` first, then use `uv run percuss ...` or the `make` wrappers.
+Commands below match the [CLI Reference](../reference/cli.md). `--planner rules+ai` runs up to 3 review rounds by default (`--max-rounds`). [Install](../start/install.md) with `pip install percuss` first.
 
 ## 1. Run the non-AI baseline (`--planner rules`)
 
@@ -13,17 +13,6 @@ percuss run \
   --reset-timeout 60 \
   --planner rules \
   --out runs/001
-```
-
-Or via `Makefile`:
-
-```bash
-make run-rules \
-  SCHEMA=openapi.json \
-  LIMITS=LIMITS.md \
-  URL=http://localhost:8000 \
-  RESET="curl -fsS -X POST http://localhost:8000/reset" \
-  OUT=runs/001
 ```
 
 ## 2. Run with an OpenAI-compatible AI (`--planner rules+ai`)
@@ -53,13 +42,16 @@ percuss run \
 ```bash
 export GEMINI_API_KEY="your-key"
 
-make run-ai \
-  SCHEMA=openapi.json LIMITS=LIMITS.md \
-  URL=http://localhost:8000 RESET="curl -fsS -X POST http://localhost:8000/reset" \
-  API_BASE_URL=https://generativelanguage.googleapis.com/v1beta/openai \
-  API_KEY_ENV=GEMINI_API_KEY \
-  MODEL=gemini-2.5-flash \
-  OUT=runs/003
+percuss run \
+  --schema openapi.json \
+  --limits LIMITS.md \
+  --url http://localhost:8000 \
+  --reset "curl -fsS -X POST http://localhost:8000/reset" \
+  --planner rules+ai \
+  --api-base-url https://generativelanguage.googleapis.com/v1beta/openai \
+  --api-key-env GEMINI_API_KEY \
+  --model gemini-2.5-flash \
+  --out runs/003
 ```
 
 ### OpenRouter
@@ -67,13 +59,16 @@ make run-ai \
 ```bash
 export OPENROUTER_API_KEY="your-key"
 
-make run-ai \
-  SCHEMA=openapi.json LIMITS=LIMITS.md \
-  URL=http://localhost:8000 RESET="curl -fsS -X POST http://localhost:8000/reset" \
-  API_BASE_URL=https://openrouter.ai/api/v1 \
-  API_KEY_ENV=OPENROUTER_API_KEY \
-  MODEL=deepseek/deepseek-chat \
-  OUT=runs/004
+percuss run \
+  --schema openapi.json \
+  --limits LIMITS.md \
+  --url http://localhost:8000 \
+  --reset "curl -fsS -X POST http://localhost:8000/reset" \
+  --planner rules+ai \
+  --api-base-url https://openrouter.ai/api/v1 \
+  --api-key-env OPENROUTER_API_KEY \
+  --model deepseek/deepseek-chat \
+  --out runs/004
 ```
 
 You can also export `PERCUSS_API_BASE_URL`, `PERCUSS_API_KEY_ENV`, and `PERCUSS_MODEL` instead of passing those flags each time.
@@ -97,10 +92,4 @@ percuss replay \
   --url http://localhost:8000 \
   --limits LIMITS.md \
   --reproducer runs/002/reproducers/hyp-001.json
-```
-
-Or via `Makefile`:
-
-```bash
-make replay URL=http://localhost:8000 LIMITS=LIMITS.md REPRODUCER=runs/002/reproducers/hyp-001.json
 ```

@@ -11,30 +11,27 @@ This page gets `percuss` onto your machine and checks that the CLI works.
 ## Install from PyPI
 
 ```bash
+python3 -m venv .venv && source .venv/bin/activate
 pip install percuss
-# or, with uv
-uv tool install percuss
 ```
 
-Percuss is in alpha, so things can still change between versions.
+Percuss is in alpha, so things can still change between versions. On Debian or Ubuntu, `python3 -m venv` needs the `python3-venv` package.
 
 ## Install from a clone
 
-Use a clone for the quick start, the tests and the benchmarks. It needs [uv](https://docs.astral.sh/uv/).
+Use a clone to change the code or run the tests:
 
 ```bash
 git clone https://github.com/hamednourhani/percuss.git
 cd percuss
-uv sync
+python3 -m venv .venv && source .venv/bin/activate
+pip install -e . pytest
 ```
-
-Then activate `.venv` (`source .venv/bin/activate`) or prefix commands with `uv run`.
 
 ## Verify the CLI
 
 ```bash
-percuss --help        # installed from PyPI
-uv run percuss --help # from a clone
+percuss --help
 ```
 
 It prints the four top-level subcommands:
@@ -44,4 +41,4 @@ It prints the four top-level subcommands:
 - `export` - export `run.sqlite` to JSONL and CSV (read-only)
 - `report` - rebuild `ledger.jsonl`, `report.md`, and `details.md` from `run.sqlite`
 
-Next: the [5-minute quick start](quickstart.md) needs a clone and no API key.
+Next: the [5-minute quick start](quickstart.md), no API key needed.

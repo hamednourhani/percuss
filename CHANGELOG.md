@@ -8,6 +8,8 @@ All notable changes to `percuss` are documented in this file.
 
 - Documentation now describes the current behavior only, with an updated architecture overview and decision records.
 - The source package contains only the code, tests and top-level project files.
+- The quick start works from `pip install percuss`, with no clone.
+- `httpx` is limited to versions below 1.0, whose pre-releases break Percuss.
 
 ## [0.1.0a2] - 2027-01-01
 

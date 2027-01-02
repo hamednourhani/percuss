@@ -18,7 +18,7 @@ Percuss is a hypothesis-driven service stress and behavior explorer. The current
 - Each fact has one home. Update the owning file and link to it instead of duplicating.
 - Update docs in the same change as behavior, flags, schemas or decisions.
 - Docs describe how Percuss works today. Keep working notes, run results and plans out of this repository.
-- Finish with `make check-docs` passing, and keep `CLAUDE.md` a symlink to `AGENTS.md`.
+- Finish with `python scripts/check_docs.py` passing, and keep `CLAUDE.md` a symlink to `AGENTS.md`.
 
 ## Where to look
 
@@ -31,7 +31,3 @@ Percuss is a hypothesis-driven service stress and behavior explorer. The current
 | Safety limits, verdicts | [`docs/reference/judge-and-safety.md`](docs/reference/judge-and-safety.md) |
 | Running | [`docs/how-to/run.md`](docs/how-to/run.md) |
 | Tests and extending | [`docs/how-to/develop-and-test.md`](docs/how-to/develop-and-test.md) |
-
-## Helpers
-
-`make help` lists all targets.

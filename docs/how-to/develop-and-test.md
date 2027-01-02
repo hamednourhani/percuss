@@ -2,19 +2,19 @@
 
 ## 1. Test commands
 
+[Install from a clone](../start/install.md#install-from-a-clone), then:
+
 ```bash
-make setup          # uv sync
-make test           # uv run pytest
-./scripts/check.sh  # docs, tests and install smoke check (what CI runs)
-make benchmark      # planted-bug recall benchmark
-make check-docs     # docs links, anchors and CLAUDE.md symlink
+pytest                          # test suite
+python scripts/check_docs.py    # docs links, anchors and CLAUDE.md symlink
+python scripts/run_benchmark.py # planted-bug recall benchmark
 ```
 
 Tests use only the services inside this repository (`tests/sample_service.py`, `tests/benchmark_service.py`) and a fake AI (`tests/fake_ai.py`). No Docker and no external target.
 
-`make benchmark` starts fresh in-process services with 12 planted bugs, each paired with a healthy twin, reports recall and exits non-zero if a healthy twin records a finding ([ADR 0008](../decisions/0008-planted-bug-benchmark.md)).
+The benchmark starts fresh in-process services with 12 planted bugs, each paired with a healthy twin, reports recall and exits non-zero if a healthy twin records a finding ([ADR 0008](../decisions/0008-planted-bug-benchmark.md)).
 
-`make check-docs` needs only Python 3.
+CI runs `./scripts/check.sh`, which uses [uv](https://docs.astral.sh/uv/).
 
 ## 2. Keeping modules isolated
 
