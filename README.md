@@ -4,6 +4,9 @@
 [![PyPI](https://img.shields.io/pypi/v/percuss?include_prereleases&cacheSeconds=3600)](https://pypi.org/project/percuss/)
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://github.com/hamednourhani/percuss/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/hamednourhani/percuss/blob/main/LICENSE)
+[![Status: alpha](https://img.shields.io/badge/status-alpha-orange)](https://github.com/hamednourhani/percuss/blob/main/CHANGELOG.md)
+[![Last commit](https://img.shields.io/github/last-commit/hamednourhani/percuss)](https://github.com/hamednourhani/percuss/commits/main)
+[![Docs](https://img.shields.io/badge/docs-read-blue)](https://github.com/hamednourhani/percuss/blob/main/docs/README.md)
 
 **Explore how your service actually behaves under valid stress - latency, scaling limits, bottlenecks, and hidden faults.**
 
@@ -12,6 +15,8 @@
 Load generators blindly bombard one endpoint and fuzzers look for invalid input `500`s. Percuss focuses on **valid contract-conforming interactions and realistic workflows** - resource leaks, quadratic array scaling, concurrency races, deadlocks, wildcard backtracking, and state-machine bugs - while enforcing hard blast-radius safety caps in code. **The current version ships with the HTTP/OpenAPI adapter and local-first safety defaults (`localhost` / `127.0.0.1`), built on modular seams for broader service types, targets, and telemetry signals.**
 
 The name is the method: tap the surface and learn what is inside.
+
+**[Install](https://github.com/hamednourhani/percuss/blob/main/docs/start/install.md)** | **[Quick start: 5 minutes, no AI key](https://github.com/hamednourhani/percuss/blob/main/docs/start/quickstart.md)** | **[All docs](https://github.com/hamednourhani/percuss/blob/main/docs/README.md)**
 
 > **Alpha.** Use it only on a throwaway service on your own machine. It sends heavy load and runs your reset command.
 
