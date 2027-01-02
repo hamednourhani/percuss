@@ -1,6 +1,6 @@
 # CLI Reference
 
-Exact contract for Percuss commands, flags, environment fallbacks, and output layout. For runnable examples, see [How to run](../how-to/run.md).
+Exact contract for Percuss commands, flags, environment fallbacks, and output layout. For runnable examples, see [Run Percuss](../how-to/run.md).
 
 ## `percuss run`
 

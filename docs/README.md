@@ -11,7 +11,7 @@
 
 | Page | Use it when you want to |
 | --- | --- |
-| [How to run](how-to/run.md) | Run with rules or with an AI model, and replay findings |
+| [Run Percuss](how-to/run.md) | Run with rules or with an AI model, and replay findings |
 | [Develop & test](how-to/develop-and-test.md) | Run the tests and extend rules, patterns or scoring |
 
 ## Reference

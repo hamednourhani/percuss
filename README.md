@@ -55,7 +55,7 @@ percuss run \
   --out runs/first
 ```
 
-`--planner rules` needs no AI and no API key. To let an AI model propose more tests, use `--planner rules+ai` with any OpenAI-compatible provider: see [how to run with AI](https://github.com/hamednourhani/percuss/blob/main/docs/how-to/run-stage-1.md).
+`--planner rules` needs no AI and no API key. To let an AI model propose more tests, use `--planner rules+ai` with any OpenAI-compatible provider: see [how to run with AI](https://github.com/hamednourhani/percuss/blob/main/docs/how-to/run.md).
 
 No service at hand? The [5-minute quick start](https://github.com/hamednourhani/percuss/blob/main/docs/start/quickstart.md) includes a small service to try it on.
 

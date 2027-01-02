@@ -1,6 +1,6 @@
-# How to Develop & Test
+# Develop and Test Percuss
 
-## 1. Test commands
+## Run the checks
 
 [Install from a clone](../start/install.md#install-from-a-clone), then:
 
@@ -16,7 +16,7 @@ The benchmark starts fresh in-process services with 12 planted bugs, each paired
 
 CI runs `./scripts/check.sh`, which uses [uv](https://docs.astral.sh/uv/).
 
-## 2. Keeping modules isolated
+## Keep modules isolated
 
 Follow the boundaries in [Architecture Overview](../architecture/overview.md#modules):
 
@@ -24,7 +24,7 @@ Follow the boundaries in [Architecture Overview](../architecture/overview.md#mod
 - Pass data between modules with the dataclasses in `models.py`.
 - Keep provider-specific HTTP code inside `ai_planner.py`.
 
-## 3. Extending Percuss
+## Extend Percuss
 
 - **Decision:** copy the template in [decisions/README.md](../decisions/README.md) and link the new record from the index.
 - **Scoring component or weights:** implement a `ScoreComponent` returning `(1..5, reason)` and register it on `ScoreRegistry`, or pass `--scoring-config <file.yaml|json>`.

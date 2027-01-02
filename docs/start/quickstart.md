@@ -140,5 +140,5 @@ percuss replay \
 
 ## Next steps
 
-- [Run against your own API](../how-to/run.md), with or without an AI model.
+- [Run Percuss](../how-to/run.md) against your own API, with or without an AI model.
 - [CLI reference](../reference/cli.md) and [formats](../reference/formats.md).
