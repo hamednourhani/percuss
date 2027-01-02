@@ -45,6 +45,16 @@ pip install percuss
 
 ## Run
 
+Say what counts as broken in `LIMITS.md`:
+
+```markdown
+- error: any HTTP 5xx
+- hang: request timeout 10 s
+- slow: median of 5 sends over 500 ms
+```
+
+Then point Percuss at your service:
+
 ```bash
 percuss run \
   --schema openapi.json \
@@ -73,6 +83,8 @@ Replaying its reproducer against a fresh service:
 REPRODUCED (slow): slow: median of 5 sends was 0.164s (> 0.120s)
 ```
 
+With `rules+ai`, a summary of your schema, `LIMITS.md`, results and short error excerpts are sent to the AI provider.
+
 The run folder also records everything that was tried: status counts, response times, and what did **not** break, with the bounds tested. An interrupted run can be resumed.
 
 ## How a run works
@@ -89,6 +101,7 @@ Probes come in seven shapes: single request, growing size, burst, ordered sequen
 - It does not explain *why* something is slow, or say what to change.
 - It reads no logs, metrics or traces.
 - It speaks HTTP only, and needs the schema.
+- It sends no authentication or other custom headers, so the service under test must not require them.
 - It does not contact remote hosts or follow redirects.
 - It is not for production or shared systems, and it is not a security scanner.
 - A quiet run means no limit broke within what was tried, not that there is no problem.

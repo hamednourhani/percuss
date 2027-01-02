@@ -1,6 +1,6 @@
 # Contributing to `percuss`
 
-Thank you for helping improve `percuss`. Please read [AGENTS.md](AGENTS.md) as well - it defines the repo architecture guardrails and docs-first rules.
+Thank you for helping improve `percuss`. Please read [AGENTS.md](AGENTS.md) as well - it defines the architecture guardrails and documentation rules.
 
 ## Local Setup
 
@@ -29,5 +29,5 @@ pip install -e . pytest
    python scripts/check_docs.py
    pytest
    ```
-3. Open a pull request against `main`. CI (`check` and `pip-audit`) must pass before merge.
+3. Open a pull request against `main`. The CI `check` job (docs, tests, install check and dependency audit) must pass before merge.
 4. Keep PR descriptions concise with what changed and how you verified it.

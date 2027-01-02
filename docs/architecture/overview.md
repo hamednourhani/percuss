@@ -92,6 +92,7 @@ A run records progress while it runs:
 ## Known limits
 
 - **Confirmation runs without a reset,** so a second failure can reflect state left by the first. Use `percuss replay` on a fresh service to check.
+- **No authentication or custom headers** can be sent to the target.
 - **A failed setup step ends `unclear`,** including an AI-proposed sequence whose setup returns `404`.
 - **Narrowing can stop early:** a child idea may run out of request budget, or the depth limit may be reached before the smallest trigger is found.
 - **AI child ideas can be near duplicates** and use up part of the test budget.

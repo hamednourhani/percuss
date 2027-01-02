@@ -17,7 +17,7 @@ A hypothesis (from rules, patterns, or AI) can only request **less** than these 
 | Max parallel sends | `50` |
 | Max sequence steps | `5` |
 | Max run wall-clock | `1800 s` (`30 min` hard cap; default `600 s` in `percuss.yaml`, planning included; single `time.monotonic()` deadline) |
-| Max review rounds | `3` (`--max-rounds` clamped `1..3`) |
+| Max rounds setting | `3` (`--max-rounds` clamped `1..3`) |
 | Max `soak` duration per hypothesis | `60 s` (`duration_s` is clamped; also bounded by remaining run time) |
 | `mixed` probe parallelism | Sum of all step `parallel` values is scaled down to the `50` cap; requests are split evenly across steps |
 | Max response snippet passed to AI | `200` chars (control characters stripped; fenced as untrusted data) |
