@@ -10,7 +10,7 @@
 
 **Explore how your service actually behaves under valid stress - latency, scaling limits, bottlenecks, and hidden faults.**
 
-You give `percuss` an API schema and say what counts as broken. It probes the running service, confirms what breaks, and hands you a file that reproduces it.
+You give `percuss` an API schema and say what counts as broken. Rules find where to look, an AI model can take it further, and plain code confirms what breaks and hands you a file that reproduces it.
 
 > **Alpha.** Use it only on a throwaway service on your own machine. It sends heavy load and runs your reset command.
 

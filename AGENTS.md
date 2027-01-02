@@ -1,6 +1,6 @@
 # Percuss Agent Guide
 
-Percuss is a hypothesis-driven service stress and behavior explorer. The current version tests local HTTP services described by OpenAPI. Start with the [Architecture Overview](docs/architecture/overview.md).
+Percuss is a service behavior explorer: rules and AI propose tests, plain code runs and judges them. The current version tests local HTTP services described by OpenAPI. Start with the [Architecture Overview](docs/architecture/overview.md).
 
 ## Guardrails
 

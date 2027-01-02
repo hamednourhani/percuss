@@ -1,6 +1,6 @@
 # percuss
 
-> Hypothesis-driven service stress and behavior explorer. It uses valid requests and targeted stress to find what is slow, failing or hanging against a `LIMITS.md` contract, with hard safety limits and a replayable record. The current version tests local HTTP services described by OpenAPI.
+> Service behavior explorer. Rules find where to look, AI takes it further, and plain code confirms every finding. It uses valid requests and targeted stress to find what is slow, failing or hanging against a `LIMITS.md` contract, with hard safety limits and a replayable record. The current version tests local HTTP services described by OpenAPI.
 
 ## Get started
 - [README.md](README.md) - What Percuss does and how to run it

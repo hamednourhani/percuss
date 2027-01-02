@@ -1,6 +1,6 @@
 # Architecture Overview
 
-Percuss explores how a service behaves under valid interactions and targeted stress: latency curves, error rates, scaling limits and hidden faults, measured against a `LIMITS.md` contract. The current version tests local HTTP services described by OpenAPI.
+Percuss explores how a service behaves under valid interactions and targeted stress: latency curves, error rates, scaling limits and hidden faults, measured against a `LIMITS.md` contract. The current version tests local HTTP services described by OpenAPI. Rules find where to look, AI takes it further, and plain code confirms every finding.
 
 Load generators and fuzzers already exist. Percuss concentrates on deciding where to look, keeping hard safety limits in code, and recording an honest, replayable account of what was tried.
 
