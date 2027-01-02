@@ -34,7 +34,7 @@ from percuss.storage import (
 
 
 def _build_parser() -> argparse.ArgumentParser:
-    parser = argparse.ArgumentParser(prog="percuss", description="Percuss local HTTP failure finder")
+    parser = argparse.ArgumentParser(prog="percuss", description="See how your service behaves under valid stress")
     sub = parser.add_subparsers(dest="command", required=True)
 
     run_p = sub.add_parser("run", help="Plan, probe, judge, confirm, record, and report")
