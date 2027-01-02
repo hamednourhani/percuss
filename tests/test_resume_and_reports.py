@@ -115,7 +115,7 @@ def test_d2_d18_d20_d22_d23_stop_resume_dispositions_and_reports(tmp_path: Path)
         assert proc.returncode == 2
         assert (run_dir / "report.md").read_bytes() == report_before
 
-        # Part 2: resume the same run — finished cases must NOT run again (D17/D18)
+        # Part 2: resume the same run - finished cases must NOT run again (D17/D18)
         rc2 = execute_run(
             _base_args(
                 schema_path,
@@ -263,4 +263,4 @@ def test_d3_d14_d17_ai_traces_protected_cheap_and_case_dedupe(tmp_path: Path) ->
 
     det = (out_dir / "details.md").read_text(encoding="utf-8")
     assert "## 4. AI Traces" in det
-    assert "### Round 1 — `plan`" in det
+    assert "### Round 1 - `plan`" in det
