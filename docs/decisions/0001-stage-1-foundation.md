@@ -5,7 +5,7 @@
 
 ## Context
 
-Before writing Percuss Stage 1 code, we reviewed the staged plan and walked through every core design choice one step at a time. This ADR records the locked baseline so implementation and later stages share one source of truth. Prior review notes live in [`docs/history/staged-plan-review.md`](../history/staged-plan-review.md).
+Before writing Percuss Stage 1 code, we reviewed the staged plan and walked through every core design choice one step at a time. This ADR records the locked baseline so implementation and later stages share one source of truth.
 
 ## Decision
 

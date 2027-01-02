@@ -5,7 +5,7 @@
 
 ## Context
 
-Following [`D4`](0006-d4-engine-defects.md), we need an objective, blind-safe way inside the repo to measure how reliably Percuss finds real failures and whether it ever flags healthy endpoints ([`eval-2-review.md §7.4`](../history/eval-2-review.md#74-how-to-improve-the-process), `D5`). Testing solely against external targets violates the blind rule and mixes target changes with Percuss changes.
+Following [`D4`](0006-d4-engine-defects.md), we need an objective, blind-safe way inside the repo to measure how reliably Percuss finds real failures and whether it ever flags healthy endpoints (Eval #2 review §7.4, `D5`). Testing solely against external targets violates the blind rule and mixes target changes with Percuss changes.
 
 ## Decision
 

@@ -1,6 +1,6 @@
 # Percuss staged plan
 
-30 December 2026. Based on [draft-discussions.md](../history/draft-discussions.md) and the two reviews next to it. The numbers are proposals until the first run.
+30 December 2026. Based on early design discussions and reviews. The numbers are proposals until the first run.
 
 ## The bet and the stages
 

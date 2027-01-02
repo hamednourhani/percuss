@@ -5,7 +5,7 @@
 
 ## Context
 
-Following [PR #4](0005-resumable-scored-engine.md), we walked through the (since removed) open-decisions list one item at a time. The first item, **`D4`** (the 8 remaining verified engine defects from [`eval-2-review.md §3`](../history/eval-2-review.md#3-defects-to-fix-first)), was approved to fix immediately. *(Compatible-kind confirmation matching and Round 1 AI error fallback from the original 10 were already fixed in PR #4.)*
+Following [PR #4](0005-resumable-scored-engine.md), we walked through the (since removed) open-decisions list one item at a time. The first item, **`D4`** (the 8 remaining verified engine defects from Eval #2 review §3), was approved to fix immediately. *(Compatible-kind confirmation matching and Round 1 AI error fallback from the original 10 were already fixed in PR #4.)*
 
 ## Decision
 

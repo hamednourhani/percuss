@@ -1,4 +1,4 @@
-"""Regression tests for PR #4 review findings (C1-C4, H1-H7, D7) — §7 of pr-4-review.md."""
+"""Regression tests for PR #4 review findings (C1-C4, H1-H7, D7)."""
 
 from __future__ import annotations
 

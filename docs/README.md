@@ -37,7 +37,6 @@ Each fact has **one home**. Update the owning file when behavior or decisions ch
 | [Backlog](roadmap/backlog.md) | Blind evaluation history (Eval #1–#8) and deferred work |
 | [Release readiness](roadmap/release-readiness.md) | Alpha/beta readiness tracker and audit notes |
 | [v1 journey journal](history/v1-journey-journal.md) | Week 1 narrative: `7/13` to `13/13` blind recall, architecture, and post outline |
-| [History archive](history/) | Early design discussions, Eval #2 review, and PR #4 review (historical context) |
 
 ## Docs-first rule
 
