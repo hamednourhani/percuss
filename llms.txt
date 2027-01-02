@@ -1,6 +1,6 @@
 # percuss
 
-> See how your service actually behaves under valid stress: where it holds, gets slow, fails or hangs, with replayable proof. Today it works with HTTP APIs that have an OpenAPI schema, on localhost. Other protocols, telemetry matching and advice are planned.
+> Hypothesis-driven service stress & behavior explorer — uncover latency, scaling limits, bottlenecks, and hidden faults through valid interactions against a `LIMITS.md` contract (`crash`, `hang`, `5xx`, `slow`), with hard safety caps and a replayable SQLite ledger. v1 ships with the HTTP/OpenAPI adapter and local-first defaults (`localhost` / `127.0.0.1`).
 
 ## Get started
 - [README.md](README.md) - What Percuss does, how it works, safety posture, and links

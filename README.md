@@ -5,9 +5,11 @@
 [![Python](https://img.shields.io/badge/python-3.12%2B-blue)](https://github.com/hamednourhani/percuss/blob/main/pyproject.toml)
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/hamednourhani/percuss/blob/main/LICENSE)
 
-**How does your service actually behave under valid stress?**
+**Explore how your service actually behaves under valid stress — latency, scaling limits, bottlenecks, and hidden faults.**
 
-Percuss is a service behavior explorer. It uses a running service the way ordinary clients would, then pushes size, concurrency, repetition and order. It shows where the service holds, where it gets slow, fails or hangs, and saves a way to replay it. Fixed rules do the routine work; AI, when you enable it, helps think past them.
+`percuss` is a hypothesis-driven service stress & behavior explorer. Through valid interactions and targeted stress probes (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload`), it maps latency curves, error rates, scaling behavior, bottlenecks, and hidden internal faults against a plain-text contract (`LIMITS.md`), confirms suspected breaks *before* resetting state, and writes an honest SQLite-backed report with standalone JSON reproducers.
+
+Load generators blindly bombard one endpoint and fuzzers look for invalid input `500`s. Percuss focuses on **valid contract-conforming interactions and realistic workflows** — resource leaks, quadratic array scaling, concurrency races, deadlocks, wildcard backtracking, and state-machine bugs — while enforcing hard blast-radius safety caps in code. **v1 ships with the HTTP/OpenAPI adapter and local-first safety defaults (`localhost` / `127.0.0.1`), built on modular seams for broader service types, targets, and telemetry signals.**
 
 The name is the method: tap the surface and learn what is inside.
 
