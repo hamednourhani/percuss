@@ -1,6 +1,6 @@
 # Percuss Agent Guide
 
-Percuss tests a live local HTTP service for valid inputs and conditions that break it. Under [ADRs 0005](docs/decisions/0005-resumable-scored-engine.md)–[0020](docs/decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md), plain code loads component-nested `percuss.yaml` defaults (`config.py`), runs preflight checks with optional single-batch AI fixture repair (`fixture_repair.py`, `D6`), protects cheap baseline checks from 17 YAML-configurable rules in `rules/`, scores waiting ideas via an extendable `ScoreRegistry`, executes 7 probe kinds (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload` with `setup`/`save_collect`/`{j}`), confirms failures immediately before resetting (`D16`), persists everything in per-run `run.sqlite` (`PRAGMA synchronous=FULL`) with resume/export/`percuss report` (`D18`/`D19`/`D23`/`M3`/`M6`/`M9`), invokes pluggable deepening policies (`D21`), and renders dual reports (`report.md` with exact-match grouped findings via `grouping.py` + `details.md`) plus `ledger.jsonl` and `events.jsonl`.
+Percuss is a hypothesis-driven service stress & behavior explorer (v1 targeting live local HTTP services via OpenAPI to uncover latency curves, error rates, scaling limits, bottlenecks, and hidden faults). Under [ADRs 0005](docs/decisions/0005-resumable-scored-engine.md)–[0020](docs/decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md), plain code loads component-nested `percuss.yaml` defaults (`config.py`), runs preflight checks with optional single-batch AI fixture repair (`fixture_repair.py`, `D6`), protects cheap baseline checks from 17 YAML-configurable rules in `rules/`, scores waiting ideas via an extendable `ScoreRegistry`, executes 7 probe kinds (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload` with `setup`/`save_collect`/`{j}`), confirms failures immediately before resetting (`D16`), persists everything in per-run `run.sqlite` (`PRAGMA synchronous=FULL`) with resume/export/`percuss report` (`D18`/`D19`/`D23`/`M3`/`M6`/`M9`), invokes pluggable deepening policies (`D21`), and renders dual reports (`report.md` with exact-match grouped findings via `grouping.py` + `details.md`) plus `ledger.jsonl` and `events.jsonl`.
 
 ## Guardrails
 
@@ -34,7 +34,7 @@ Docs are a first-class deliverable and stay **one home per fact** — update the
 | Hard safety limits, failure precedence, verdict rules | [`docs/reference/judge-and-safety.md`](docs/reference/judge-and-safety.md) |
 | Running Percuss with DeepSeek / Gemini / OpenRouter or replaying | [`docs/how-to/run-stage-1.md`](docs/how-to/run-stage-1.md) |
 | Dev setup, tests, extending rules/patterns/ADRs | [`docs/how-to/develop-and-test.md`](docs/how-to/develop-and-test.md) |
-| Origin context and early reviews (read-only history) | [`docs/history/`](docs/history/) |
+| Week 1 engineering journal | [`docs/history/v1-journey-journal.md`](docs/history/v1-journey-journal.md) |
 
 ## Helpers
 

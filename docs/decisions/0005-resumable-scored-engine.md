@@ -5,7 +5,7 @@
 
 ## Context
 
-Following Blind Evaluation #2 ([`eval-2-review.md`](../history/eval-2-review.md)) and the architecture discussion ([`eval-2-discussion.md`](../history/eval-2-discussion.md)), seventeen core decisions (`D1`, `D2`, `D3`, `D6` core, `D8`, `D12`, `D13`, `D14`, `D15`, `D16`, `D17`, `D18`, `D19`, `D20`, `D21`, `D22`, `D23`) were confirmed. Remaining Proposed and Open items (`D4`, `D5`, `D6-blocked`, `D7`, `D9`, `D10`, `D11`, and the 9 open questions) were tracked in a separate open-decisions list (since resolved: see the [ADR index](README.md) and [backlog](../roadmap/backlog.md)).
+Following Blind Evaluation #2 and the architecture discussion, seventeen core decisions (`D1`, `D2`, `D3`, `D6` core, `D8`, `D12`, `D13`, `D14`, `D15`, `D16`, `D17`, `D18`, `D19`, `D20`, `D21`, `D22`, `D23`) were confirmed. Remaining Proposed and Open items (`D4`, `D5`, `D6-blocked`, `D7`, `D9`, `D10`, `D11`, and the 9 open questions) were tracked in a separate open-decisions list (since resolved: see the [ADR index](README.md) and [backlog](../roadmap/backlog.md)).
 
 ## Decision
 

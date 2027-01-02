@@ -5,11 +5,11 @@ Items intentionally kept out of scope or pending approval. Each item has a concr
 - **Decided items from PR #4 (`D1..D3, D6-core, D8, D12..D23`)** are locked in [ADR 0005](../decisions/0005-resumable-scored-engine.md).
 - **Former Proposed & Open items (`D4`–`D11`, the 9 open questions, probe upgrades)** are all resolved: see ADRs [0006](../decisions/0006-d4-engine-defects.md)–[0014](../decisions/0014-runtime-durability-and-recovery.md). `D11` is tracked below as `BL-24`.
 
-*(Note: per-hypothesis reset timing telemetry originally listed in [`staged-plan-review.md`](../history/staged-plan-review.md) was promoted into Stage 1 — see [ADR 0001](../decisions/0001-stage-1-foundation.md).)*
+*(Note: per-hypothesis reset timing telemetry from early stage reviews was promoted into Stage 1 — see [ADR 0001](../decisions/0001-stage-1-foundation.md).)*
 
 ## Completed Milestone: 13 / 13 Fault Recall Verified (Eval #8: 100% Recall, 72% Precision)
 
-Owner review of single-pass run `parcel-iter6-1`: **18 reported, 13 / 13 unique real faults found (100% recall, 72% precision/uniqueness, 0 false positives, 0 misattributions, 5 duplicates).** Next up for discussion: fresh held-out generalization (`BL-24`) and deferred architecture/hygiene items below. Issues observed in runs live in [reported-bugs.md](../../reported-bugs.md).
+Owner review of single-pass run `parcel-iter6-1`: **18 reported, 13 / 13 unique real faults found (100% recall, 72% precision/uniqueness, 0 false positives, 0 misattributions, 5 duplicates).** Next up for discussion: fresh held-out generalization (`BL-24`) and deferred architecture/hygiene items below.
 
 | ID | Missed fault (generic) | Likely lost-at stage / next hypothesis | Status / Next action |
 | --- | --- | --- | --- |
@@ -39,9 +39,9 @@ Owner review of single-pass run `parcel-iter6-1`: **18 reported, 13 / 13 unique 
 
 ## Coverage Gaps (Blind Evaluation)
 
-> **Status updated after [eval-2-review.md](../history/eval-2-review.md) and [eval-2-discussion.md](../history/eval-2-discussion.md).**
+> **Status updated after Blind Evaluation #2 review and architecture discussion.**
 > - `BL-14` is **re-opened**: Eval #2 closed it using a coverage metric that compared filled paths (`/x/123/y`) against templates (`/x/{id}/y`) — Defect #6 in `D4`.
-> - `BL-7..BL-13`, `BL-19`, `BL-20`, `BL-22` now include their **8-stage lost-at classification** from [eval-2-review.md §7.1](../history/eval-2-review.md#71-classify-every-miss-by-where-it-was-lost).
+> - `BL-7..BL-13`, `BL-19`, `BL-20`, `BL-22` now include their **8-stage lost-at classification** from the Eval #2 review (§7.1).
 > - The probe upgrades for these gaps are implemented in [ADR 0012](../decisions/0012-bl19-wildcard-search-and-rule-config.md) and [ADR 0013](../decisions/0013-coverage-probe-upgrades-and-m1.md).
 
 ### Blind Evaluation History
@@ -59,7 +59,7 @@ Recorded generically with no target-service details:
 | Eval #7 (post-[ADR 0019](../decisions/0019-eval6-iteration-4-remaining-gaps.md), run `parcel-iter5-1` resumed) | 28 | 12 / 28 verified true positives (12 unique of 13 known) | 43% (100% on unique) | 12 / 28 (43%) | 0 | 16 |
 | Eval #8 (post-[ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md), run `parcel-iter6-1`) | 18 | 13 / 18 verified true positives (13 / 13 unique, 100% recall) | 72% (100% on unique) | 13 / 18 (72%) | 0 | 5 |
 
-*(Note: per [eval-2-review.md §5](../history/eval-2-review.md#5-answers-to-the-six-questions), Eval #2's 4/7 measures uniqueness rather than correctness — all 7 reported findings were real.)*
+*(Note: per Eval #2 review §5, Eval #2's 4/7 measures uniqueness rather than correctness — all 7 reported findings were real.)*
 
 | ID | Gap Area | Lost-at Stage | Status | What to add |
 | --- | --- | --- | --- | --- |
@@ -85,7 +85,7 @@ Recorded generically with no target-service details:
 
 ## PR #4 Review Follow-Up (Cleanup / Hygiene)
 
-Optional minor cleanup items moved from the former open-decisions list (origin: [pr-4-review.md](../history/pr-4-review.md)). None block running against real services.
+Optional minor cleanup items moved from the former open-decisions list (origin: PR #4 review). None block running against real services.
 
 | ID | Summary | Origin | Status / Pull into scope when... |
 | --- | --- | --- | --- |
@@ -96,3 +96,16 @@ Optional minor cleanup items moved from the former open-decisions list (origin: 
 | `L2` | Remove or archive unused legacy helpers (`compute_round_batches`, `build_review_prompt`, `validate_review_response`, `plan_hypotheses`, `write_report`) | PR #4 review | Deferred — pull in during code cleanup pass |
 | `L5` | Export `run_meta` & `dropped_ai_items` in `percuss export`; hide `? ?` endpoint rows for invalid AI items in `report.md` | PR #4 review | Deferred — pull in if `percuss export` consumers or `report.md` review hit noise |
 | `L6` | Skip duplicate initial reset right after a successful `post_confirm` reset | PR #4 review | Deferred — pull in if `--reset` overhead becomes measurable |
+
+## Open Issues From Runs
+
+Observed in Percuss itself during an evaluation run; not yet planned.
+
+| ID | Issue | Suggested direction |
+| --- | --- | --- |
+| RB-2 | An AI sequence whose setup step returns `404` ends `unclear`, not `blocked` | Treat a failed AI setup as `blocked` |
+| RB-3 | A narrowing child can end `unclear` because it ran out of request budget | Use a smaller step or larger budget, or retry it on `--resume` |
+| RB-4 | The depth cap can stop narrowing before the smallest trigger is found | Make `max_depth` configurable per family and report such branches as not narrowed |
+| RB-5 | Near-duplicate AI children use up the test budget | Show already-run siblings to the policy prompt |
+| RB-6 | A run can stop at its test budget with ideas still waiting | Show the waiting count and a resume hint in `report.md` |
+| RB-7 | The reported model name can differ from the requested one | Record both names |
