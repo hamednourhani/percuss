@@ -9,7 +9,7 @@
 
 `percuss` is a hypothesis-driven service stress & behavior explorer. Through valid interactions and targeted stress probes (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload`), it maps latency curves, error rates, scaling behavior, bottlenecks, and hidden internal faults against a plain-text contract (`LIMITS.md`), confirms suspected breaks *before* resetting state, and writes an honest SQLite-backed report with standalone JSON reproducers.
 
-Load generators blindly bombard one endpoint and fuzzers look for invalid input `500`s. Percuss focuses on **valid contract-conforming interactions and realistic workflows** — resource leaks, quadratic array scaling, concurrency races, deadlocks, wildcard backtracking, and state-machine bugs — while enforcing hard blast-radius safety caps in code. **v1 ships with the HTTP/OpenAPI adapter and local-first safety defaults (`localhost` / `127.0.0.1`), built on modular seams for broader service types, targets, and telemetry signals.**
+Load generators blindly bombard one endpoint and fuzzers look for invalid input `500`s. Percuss focuses on **valid contract-conforming interactions and realistic workflows** - resource leaks, quadratic array scaling, concurrency races, deadlocks, wildcard backtracking, and state-machine bugs - while enforcing hard blast-radius safety caps in code. **v1 ships with the HTTP/OpenAPI adapter and local-first safety defaults (`localhost` / `127.0.0.1`), built on modular seams for broader service types, targets, and telemetry signals.**
 
 The name is the method: tap the surface and learn what is inside.
 

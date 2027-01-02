@@ -31,9 +31,9 @@ Following Blind Evaluation #2 and the architecture discussion, seventeen core de
 7. **Protected cheap sweep & extendable plain-code scoring (`D7` partial, `D8`, `D12`, `D13`, `D14`):**
    - Cheap catalog and schema checks (`is_cheap=True`) are protected, **do not count towards the 20-test per-part limit** (`D7`, decided 2026-12-31), and run **before** the Round 1 AI plan in breadth-first order so the AI cannot drop, block, delay, or starve them (`H7`). The run's wall-clock time limit still governs cheap checks (large APIs may span multiple resumed parts). AI calls are capped by remaining run time.
    - AI `stop: true` only stops AI branches.
-   - After cheap checks, a single-pick loop scores waiting ideas in plain code using an extendable `ScoreRegistry` (`chance`, `cost`, `newness`, 1–5 each, pluggable combiner, optional YAML/JSON config file). Score parts and reasons are saved on every pick.
+   - After cheap checks, a single-pick loop scores waiting ideas in plain code using an extendable `ScoreRegistry` (`chance`, `cost`, `newness`, 1-5 each, pluggable combiner, optional YAML/JSON config file). Score parts and reasons are saved on every pick.
    - The AI adds new ideas and child branches bounded by `max_depth` (default `3`), `max_children_per_idea` (default `3`), and `child_time_fraction` (default `1/3`).
-   - Deepening policies (`D21`) are governed by AI calls, depth, children, and child time — **not** by `max_rounds` (`C3`).
+   - Deepening policies (`D21`) are governed by AI calls, depth, children, and child time - **not** by `max_rounds` (`C3`).
 8. **Clean auto-stop & resume (`D18`, `D20`):**
    - State is committed after every change. Runs stop cleanly on time limit, test budget, AI call limit, empty queue, or `SIGINT`/`SIGTERM`, keeping cut-off work marked `running` and waiting work resumable.
    - `percuss run --resume <run-dir>` validates input/version fingerprints (`schema`, `limits`, `patterns`, Percuss version), skips settled cases, finishes `suspected`/`running` work, and continues waiting ideas.

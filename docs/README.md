@@ -32,9 +32,9 @@ Each fact has **one home**. Update the owning file when behavior or decisions ch
 | [Architecture overview](architecture/overview.md) | Single-pick engine flow, module isolation, where AI sits |
 | [Stage 1 blueprint](architecture/stage-1.md) | Stage 1 core layout (`models`, `safety`, `judge`, `runner`) and sample service |
 | [Stage 2 blueprint](architecture/stage-2.md) | Multi-round review (`stage2-v1`), `signals.py`, and drill-down loop |
-| [Design decisions (ADRs)](decisions/README.md) | Complete index (`0001`–`0020`) of locked architectural choices |
+| [Design decisions (ADRs)](decisions/README.md) | Complete index (`0001`-`0020`) of locked architectural choices |
 | [Staged plan](roadmap/staged-plan.md) | Evaluation stages and pass criteria |
-| [Backlog](roadmap/backlog.md) | Blind evaluation history (Eval #1–#8) and deferred work |
+| [Backlog](roadmap/backlog.md) | Blind evaluation history (Eval #1-#8) and deferred work |
 | [Release readiness](roadmap/release-readiness.md) | Alpha/beta readiness tracker and audit notes |
 | [v1 journey journal](history/v1-journey-journal.md) | Week 1 narrative: `7/13` to `13/13` blind recall, architecture, and post outline |
 

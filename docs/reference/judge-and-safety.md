@@ -4,7 +4,7 @@ Single home for the hard safety caps enforced in `safety.py` / `runner.py` and t
 
 ## 1. Hard safety limits (`safety.py`)
 
-A hypothesis (from rules, patterns, or AI) can only request **less** than these limits — never more:
+A hypothesis (from rules, patterns, or AI) can only request **less** than these limits - never more:
 
 | Guardrail | Fixed ceiling / rule |
 | --- | --- |
@@ -32,7 +32,7 @@ A hypothesis (from rules, patterns, or AI) can only request **less** than these 
 
 ## 2. Failure precedence (`check_limit_break`)
 
-Evaluated on the **final step** of a probe (or reproducer replay), from worst to mildest — first match wins:
+Evaluated on the **final step** of a probe (or reproducer replay), from worst to mildest - first match wins:
 
 | Priority | `breaks` | Condition |
 | --- | --- | --- |

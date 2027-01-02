@@ -1,4 +1,4 @@
-# 0016: Eval #3 Missed Faults — Iteration 2 (BL-25, BL-26, BL-28, BL-29, BL-30, RB-2, RB-8)
+# 0016: Eval #3 Missed Faults - Iteration 2 (BL-25, BL-26, BL-28, BL-29, BL-30, RB-2, RB-8)
 
 **Date:** 2026-12-31  
 **Status:** Accepted

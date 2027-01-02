@@ -5,7 +5,7 @@
 
 ## Context
 
-Under Blind Evaluation #2, adversarial string/pattern searches (`BL-19`) were lost at **Stage 1 (Generated)** because no deterministic rule seeded long text before searching with wildcards. At the same time, built-in rules inside `DEFAULT_RULE_REGISTRY` had no YAML toggle or per-rule settings — disabling or tuning a rule required editing Python code.
+Under Blind Evaluation #2, adversarial string/pattern searches (`BL-19`) were lost at **Stage 1 (Generated)** because no deterministic rule seeded long text before searching with wildcards. At the same time, built-in rules inside `DEFAULT_RULE_REGISTRY` had no YAML toggle or per-rule settings - disabling or tuning a rule required editing Python code.
 
 ## Decision
 

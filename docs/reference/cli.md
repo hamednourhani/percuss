@@ -21,30 +21,30 @@ percuss run \
 
 | Flag | Required | Default | Env fallback | Description |
 | --- | --- | --- | --- | --- |
-| `--schema` | Yes (fresh run) | — | — | Path to OpenAPI JSON schema (`openapi.json`); reloaded from `inputs/` on `--resume` |
-| `--limits` | Yes (fresh run) | — | — | Path to failure limits spec (`LIMITS.md`); reloaded from `inputs/` on `--resume` |
-| `--url` | Yes (fresh run) | — | — | Base URL of target service (must be `localhost` or `127.0.0.1`); `--resume` refuses a different URL |
-| `--reset` | Yes (fresh run) | — | — | Shell command run between tests and **after** immediate confirmation (`D16`); saved for `--resume` |
-| `--reset-timeout` | No | `60` | — | Max seconds to wait for `--reset` |
-| `--planner` | No | `rules` | — | `rules` (baseline, 0 AI calls) or `rules+ai` (reloaded from saved run on `--resume`) |
-| `--out` | Yes (fresh run) | — | — | Output directory (must not already contain a saved run; see `--resume`) |
-| `--name` | No | — | — | Experiment name creating monotonic folder `<out>/<name>-<n>` (`D23`) |
-| `--resume` | No | — | — | Resume an existing saved run directory (`run.sqlite` + `inputs/`); only new per-part limits are needed |
-| `--patterns` | No | bundled `patterns.yaml` | — | Path to failure-pattern catalog YAML |
-| `--config` | No | bundled `percuss.yaml`, then `./percuss.yaml` | — | Path to component-nested YAML config (`planning`, `runner`, `deepening`, `ai`, `fixture_repair`, `scoring`, `rules`; [ADR 0009](../decisions/0009-d7-component-config-yaml.md)) |
-| `--scoring-config` | No | — | — | Path to YAML/JSON scoring weights and enable flags (overrides `scoring` section in `--config`, `D12`) |
-| `--deepen-policy` | No | `ai_decides` (`rules+ai`) / `never` (`rules`) | — | Post-failure deepening policy: `never`, `fixed_depth`, or `ai_decides` (`D21`) |
-| `--max-hypotheses` | No | `planning.max_hypotheses` (`20`) | — | Max non-cheap hypotheses to run in this part (cheap checks are exempt; no longer clamped to `<= 20` by `HARD_LIMITS`) |
-| `--max-seconds` | No | `600` | — | Wall-clock budget for this part including planning/reviews (clamped to `<= 600`) |
-| `--max-rounds` | No | `1` (`rules`) / `3` (`rules+ai`) | — | Max rounds (clamped `1..3`) |
-| `--round-size` | No | auto split | — | Ideas between policy checkpoints |
-| `--max-depth` | No | `3` | — | Max branching depth (`D14`) |
-| `--max-children` | No | `3` | — | Max child ideas per parent (`D14`) |
-| `--max-ai-calls` | No | `6` | — | Max AI calls per run part (`D20`) |
-| `--max-unclear-retries` | No | `3` | — | Max retries for unclear/no-reply results (`D16`) |
-| `--api-base-url` | For `rules+ai` | — | `PERCUSS_API_BASE_URL` | OpenAI-compatible API base URL (e.g., `https://api.deepseek.com/v1`) |
-| `--api-key-env` | For `rules+ai` | — | `PERCUSS_API_KEY_ENV` | **Name** of the shell env var holding the API key (e.g., `DEEPSEEK_API_KEY`) |
-| `--model` | For `rules+ai` | — | `PERCUSS_MODEL` | Model name passed in the Chat Completions request |
+| `--schema` | Yes (fresh run) | - | - | Path to OpenAPI JSON schema (`openapi.json`); reloaded from `inputs/` on `--resume` |
+| `--limits` | Yes (fresh run) | - | - | Path to failure limits spec (`LIMITS.md`); reloaded from `inputs/` on `--resume` |
+| `--url` | Yes (fresh run) | - | - | Base URL of target service (must be `localhost` or `127.0.0.1`); `--resume` refuses a different URL |
+| `--reset` | Yes (fresh run) | - | - | Shell command run between tests and **after** immediate confirmation (`D16`); saved for `--resume` |
+| `--reset-timeout` | No | `60` | - | Max seconds to wait for `--reset` |
+| `--planner` | No | `rules` | - | `rules` (baseline, 0 AI calls) or `rules+ai` (reloaded from saved run on `--resume`) |
+| `--out` | Yes (fresh run) | - | - | Output directory (must not already contain a saved run; see `--resume`) |
+| `--name` | No | - | - | Experiment name creating monotonic folder `<out>/<name>-<n>` (`D23`) |
+| `--resume` | No | - | - | Resume an existing saved run directory (`run.sqlite` + `inputs/`); only new per-part limits are needed |
+| `--patterns` | No | bundled `patterns.yaml` | - | Path to failure-pattern catalog YAML |
+| `--config` | No | bundled `percuss.yaml`, then `./percuss.yaml` | - | Path to component-nested YAML config (`planning`, `runner`, `deepening`, `ai`, `fixture_repair`, `scoring`, `rules`; [ADR 0009](../decisions/0009-d7-component-config-yaml.md)) |
+| `--scoring-config` | No | - | - | Path to YAML/JSON scoring weights and enable flags (overrides `scoring` section in `--config`, `D12`) |
+| `--deepen-policy` | No | `ai_decides` (`rules+ai`) / `never` (`rules`) | - | Post-failure deepening policy: `never`, `fixed_depth`, or `ai_decides` (`D21`) |
+| `--max-hypotheses` | No | `planning.max_hypotheses` (`20`) | - | Max non-cheap hypotheses to run in this part (cheap checks are exempt; no longer clamped to `<= 20` by `HARD_LIMITS`) |
+| `--max-seconds` | No | `600` | - | Wall-clock budget for this part including planning/reviews (clamped to `<= 600`) |
+| `--max-rounds` | No | `1` (`rules`) / `3` (`rules+ai`) | - | Max rounds (clamped `1..3`) |
+| `--round-size` | No | auto split | - | Ideas between policy checkpoints |
+| `--max-depth` | No | `3` | - | Max branching depth (`D14`) |
+| `--max-children` | No | `3` | - | Max child ideas per parent (`D14`) |
+| `--max-ai-calls` | No | `6` | - | Max AI calls per run part (`D20`) |
+| `--max-unclear-retries` | No | `3` | - | Max retries for unclear/no-reply results (`D16`) |
+| `--api-base-url` | For `rules+ai` | - | `PERCUSS_API_BASE_URL` | OpenAI-compatible API base URL (e.g., `https://api.deepseek.com/v1`) |
+| `--api-key-env` | For `rules+ai` | - | `PERCUSS_API_KEY_ENV` | **Name** of the shell env var holding the API key (e.g., `DEEPSEEK_API_KEY`) |
+| `--model` | For `rules+ai` | - | `PERCUSS_MODEL` | Model name passed in the Chat Completions request |
 
 Percuss reads the secret value from `os.environ[api_key_env]` at runtime and never stores API keys in `ledger.jsonl`, `events.jsonl`, or `report.md`.
 

@@ -20,7 +20,7 @@ The [Evaluation](#evaluation) is kept in full as it was given; read it together 
 | RR-8 | Name and tagline | Alpha | To discuss | |
 | RR-9 | Web page | Alpha | To discuss | |
 | RR-10 | Speed up the slow tests | Alpha (before CI) | To discuss | |
-| RR-11 | Run on 2–3 open source services without tuning in between | Beta | To discuss | |
+| RR-11 | Run on 2-3 open source services without tuning in between | Beta | To discuss | |
 | RR-12 | Compare with Schemathesis and a plain coding agent ([`BL-24`](backlog.md)) | Beta | To discuss | |
 | RR-13 | Re-check duplicates and the last missed fault after [ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md) | Beta | Re-check done in Eval #8; 5 duplicates left to discuss | |
 | RR-14 | Split `runner.py`, then `orchestrator.py`; remove unused old code | After alpha | To discuss | |
@@ -34,7 +34,7 @@ Found on 2027-01-01, after the evaluation was given. They replace the matching s
 - **13 of 13, not 12.** Eval #8 (commit `83c7cad`) was recorded while the evaluation was being written. It found all 13 faults, including the one ADR 0020 targeted.
 - **Duplicates went from 16 to 5.** Eval #8 reported 18 findings for 13 real bugs.
 - **"4 of 13 in Eval #1" was wrong.** Eval #1 ran against an earlier service and has no score out of 13. The first run on the 13-fault service was Eval #3, with 7 of 13. That is the better hint of what a new user might see, and the post's story is 7 to 13.
-- **Still true:** ADRs 0015–0020 were written for faults missed on this same service, so 13 of 13 doesn't show how Percuss does on a new one (RR-11, RR-12).
+- **Still true:** ADRs 0015-0020 were written for faults missed on this same service, so 13 of 13 doesn't show how Percuss does on a new one (RR-11, RR-12).
 
 Scores for every run are in the [Backlog](backlog.md#blind-evaluation-history).
 
@@ -60,7 +60,7 @@ Scores for every run are in the [Backlog](backlog.md#blind-evaluation-history).
 
 ### Before calling it a beta
 
-1. **Run it on 2–3 open source services you didn't write**, with no tuning in between.
+1. **Run it on 2-3 open source services you didn't write**, with no tuning in between.
 2. **Compare it with Schemathesis and a plain coding agent** (BL-24). Your own plan calls this the one thing Percuss must prove, and it hasn't been done.
 3. **Re-check duplicates** after ADR 0020.
 

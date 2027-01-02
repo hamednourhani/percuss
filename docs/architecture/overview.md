@@ -1,8 +1,8 @@
 # Architecture Overview
 
-Percuss explores service behavior under valid interactions and targeted stress — surfacing latency curves, error rates, scaling limits, bottlenecks, and hidden faults against a `LIMITS.md` contract (`v1` ships with the local HTTP/OpenAPI runner; `models.py`, `runner.py`, and `observers.py` keep modular seams for additional protocols, remote targets, and side-channel telemetry). Load generators and fuzzers already exist; Percuss focuses on deciding where to look, keeping hard safety limits in code, and recording an honest, replayable ledger.
+Percuss explores service behavior under valid interactions and targeted stress - surfacing latency curves, error rates, scaling limits, bottlenecks, and hidden faults against a `LIMITS.md` contract (`v1` ships with the local HTTP/OpenAPI runner; `models.py`, `runner.py`, and `observers.py` keep modular seams for additional protocols, remote targets, and side-channel telemetry). Load generators and fuzzers already exist; Percuss focuses on deciding where to look, keeping hard safety limits in code, and recording an honest, replayable ledger.
 
-For stage goals and pass marks, see [Staged Plan](../roadmap/staged-plan.md). For locked choices and rationale, see the [ADR Index (0001–0020)](../decisions/README.md) (notably [ADR 0001](../decisions/0001-stage-1-foundation.md), [ADR 0002](../decisions/0002-stage-2-review-and-drilldown.md), [ADR 0005](../decisions/0005-resumable-scored-engine.md), [ADR 0009](../decisions/0009-d7-component-config-yaml.md), [ADR 0011](../decisions/0011-d10-unified-probe-language.md), [ADR 0013](../decisions/0013-coverage-probe-upgrades-and-m1.md), [ADR 0017](../decisions/0017-setup-attribution-and-grouping-fixes.md), [ADR 0018](../decisions/0018-eval3-iteration-3-remaining-faults.md), [ADR 0019](../decisions/0019-eval6-iteration-4-remaining-gaps.md), and [ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md)).
+For stage goals and pass marks, see [Staged Plan](../roadmap/staged-plan.md). For locked choices and rationale, see the [ADR Index (0001-0020)](../decisions/README.md) (notably [ADR 0001](../decisions/0001-stage-1-foundation.md), [ADR 0002](../decisions/0002-stage-2-review-and-drilldown.md), [ADR 0005](../decisions/0005-resumable-scored-engine.md), [ADR 0009](../decisions/0009-d7-component-config-yaml.md), [ADR 0011](../decisions/0011-d10-unified-probe-language.md), [ADR 0013](../decisions/0013-coverage-probe-upgrades-and-m1.md), [ADR 0017](../decisions/0017-setup-attribution-and-grouping-fixes.md), [ADR 0018](../decisions/0018-eval3-iteration-3-remaining-faults.md), [ADR 0019](../decisions/0019-eval6-iteration-4-remaining-gaps.md), and [ADR 0020](../decisions/0020-eval7-iteration-5-subresource-repeat-and-refinement-grouping.md)).
 
 ## Core separation
 
@@ -42,7 +42,7 @@ flowchart TD
 
 ## Module isolation
 
-Modules communicate through plain dataclasses in `models.py` so any piece — such as `runner` if Python hits concurrency limits — can be replaced or rewritten (for example in Go) without rewriting the rest of the pipeline:
+Modules communicate through plain dataclasses in `models.py` so any piece - such as `runner` if Python hits concurrency limits - can be replaced or rewritten (for example in Go) without rewriting the rest of the pipeline:
 
 ```text
                         +---------------------------------------+
@@ -113,7 +113,7 @@ Modules communicate through plain dataclasses in `models.py` so any piece — su
 | `ledger.py` | Append-only `ledger.jsonl` writer/reader + reproducer file writer | Disk only |
 | `observers.py` | Optional `Observer` hook seam (`before_hypothesis` / `after_hypothesis`) | Adapter-defined |
 | `runner.py` | Reset execution, preflight & `run_preflight_repair`, 7 HTTP probes (`single`, `ramp`, `burst`, `sequence`, `mixed`, `soak`, `workload` with `setup`), 4xx ramp bisection, safety enforcement, confirmation replay, curve/snippet capture | Target HTTP + subprocess |
-| `rules/` | Modular OpenAPI rule package (`openapi.py`, `registry.py`, `builtins.py`, `boundary.py`, `pagination.py`, `lifecycle.py`, `workloads.py`, `search.py`, `contention.py`, `references.py` — 17 YAML-configurable rules) | No |
+| `rules/` | Modular OpenAPI rule package (`openapi.py`, `registry.py`, `builtins.py`, `boundary.py`, `pagination.py`, `lifecycle.py`, `workloads.py`, `search.py`, `contention.py`, `references.py` - 17 YAML-configurable rules) | No |
 | `schema_index.py` | Compact endpoint index, baseline coverage summary, patterns catalog summary | No |
 | `patterns.py` | Load `patterns.yaml` and match against OpenAPI -> pattern hypotheses | Read file only |
 | `ai_planner.py` | OpenAI-compatible HTTP client (transport only) | AI HTTP only |
@@ -140,7 +140,7 @@ Percuss records progress **while running**, not only at the end:
 
 1. **Live `stderr` output:** timestamped progress lines for preflight, planning, each hypothesis, resets, probe steps/sizes + latency, immediate confirmation, policy checkpoints, and final verdict.
 2. **Line-flushed `events.jsonl`:** every structured event is flushed immediately so a run can be watched with `tail -f` and inspected even if interrupted.
-3. **Per-run SQLite (`run.sqlite`):** single source of truth committed after every state transition — ideas, dispositions, attempts, scores (with parts/reasons), AI traces (prompts & raw responses), policy decisions, preflight records, and stop/resume state.
+3. **Per-run SQLite (`run.sqlite`):** single source of truth committed after every state transition - ideas, dispositions, attempts, scores (with parts/reasons), AI traces (prompts & raw responses), policy decisions, preflight records, and stop/resume state.
 4. **Readable exports & dual reports:** `ledger.jsonl`, concise `report.md` (with root-to-leaf bug path trees and reproducers), detailed `details.md` (full dispositions, scores, AI traces, time split), and on-demand `percuss export <run-dir>` JSONL/CSV files.
 
 Event, ledger, and SQLite schemas live in [Formats & Schemas](../reference/formats.md).

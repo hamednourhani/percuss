@@ -32,6 +32,6 @@ Before writing Percuss Stage 1 code, we reviewed the staged plan and walked thro
 
 ## Revisit when
 
-- Python hits parallelism/throughput limits during `burst` or Stage 4 load probes (evaluate process pools or rewriting `runner` in Go — tracked in [Backlog](../roadmap/backlog.md)).
+- Python hits parallelism/throughput limits during `burst` or Stage 4 load probes (evaluate process pools or rewriting `runner` in Go - tracked in [Backlog](../roadmap/backlog.md)).
 - Mutating `POST` probes flake across sequential 5-send `slow` checks.
 - Stage 1 evaluation finishes and we move to Stage 2 multi-round review/drill-down.

@@ -1,4 +1,4 @@
-# 0015: Eval #3 Missed Faults — Iteration 1 (BL-25, BL-27, BL-31, RB-1)
+# 0015: Eval #3 Missed Faults - Iteration 1 (BL-25, BL-27, BL-31, RB-1)
 
 **Date:** 2026-12-31  
 **Status:** Accepted
